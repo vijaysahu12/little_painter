@@ -8,7 +8,7 @@ no ads, no internet, no data collected.
 
 | Path | What it is |
 |---|---|
-| `android/` | Android Studio / Gradle project (package `com.littlepainter.kids`, min SDK 23, target SDK 36) |
+| `android/` | Android Studio / Gradle project (package `com.littlepainter.kids`, min SDK 24, target SDK 36) |
 | `android/app/src/main/assets/index.html` | The whole game: HTML + JS + SVG pictures, shown in a full-screen WebView |
 | `android/app/src/main/java/.../MainActivity.java` | WebView host, text-to-speech bridge, back handling |
 | `store/` | Play Store listing text, icon, feature graphic, screenshots |
