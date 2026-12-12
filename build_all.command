@@ -9,14 +9,11 @@ echo "== phone test =="; "$ADB" devices
 if "$ADB" get-state 2>/dev/null | grep -q device; then
   "$ADB" shell dumpsys package com.littlepainter.kids | grep -E "versionName" | head -1
   "$ADB" shell am force-stop com.littlepainter.kids; "$ADB" shell am start -n com.littlepainter.kids/.MainActivity; sleep 5
-  "$ADB" shell input tap 1400 560; sleep 2
-  "$ADB" shell input tap 1080 600; sleep 2
-  "$ADB" shell input tap 190 260; sleep 2
-  "$ADB" shell input tap 1000 600; sleep 1
-  "$ADB" shell input tap 1340 600; sleep 0.55
-  "$ADB" exec-out screencap -p > phone_pour.png
-  sleep 2
-  "$ADB" exec-out screencap -p > phone_sort.png
+  "$ADB" shell input tap 650 560; sleep 2
+  "$ADB" shell input tap 250 960; sleep 3
+  "$ADB" exec-out screencap -p > phone_abc.png
+  "$ADB" shell input tap 900 300; sleep 3
+  "$ADB" exec-out screencap -p > phone_abc_paint.png
 fi
 echo "== all done =="
 } > build_all.log 2>&1
