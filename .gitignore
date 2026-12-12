@@ -18,3 +18,8 @@ Claude outputs/
 .DS_Store
 .commit_msg
 testers.txt
+
+ios/build/
+ios/*.xcodeproj/xcuserdata/
+ios/*.xcodeproj/project.xcworkspace/xcuserdata/
+probe_ios.command
