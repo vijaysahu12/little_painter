@@ -71,9 +71,23 @@ public class MainActivity extends Activity {
 
     /** Called from the page: Android.speak("Apple") */
     private class Bridge {
+        /** Same as speak, but in a high, happy "kid" voice for cheers. */
+        @JavascriptInterface
+        public void speakKid(String text) {
+            if (ttsReady && tts != null && text != null) {
+                try {
+                    tts.setPitch(1.75f);
+                    tts.setSpeechRate(1.05f);
+                    if (Build.VERSION.SDK_INT >= 21) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "lpk");
+                    else tts.speak(text, TextToSpeech.QUEUE_FLUSH, null);
+                } catch (Exception ignored) { }
+            }
+        }
+
         @JavascriptInterface
         public void speak(String text) {
             if (ttsReady && tts != null && text != null) {
+                try { tts.setPitch(1.15f); tts.setSpeechRate(0.9f); } catch (Exception ignored) { }
                 try {
                     if (Build.VERSION.SDK_INT >= 21) {
                         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "lp");

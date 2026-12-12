@@ -29,11 +29,12 @@ final class Speaker: NSObject, WKScriptMessageHandler {
             }
             return
         }
+        let kid = message.name == "speakKid"
         synth.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
-        utterance.rate = 0.42
-        utterance.pitchMultiplier = 1.15
+        utterance.rate = kid ? 0.5 : 0.42
+        utterance.pitchMultiplier = kid ? 1.9 : 1.15
         synth.speak(utterance)
     }
 }
@@ -50,7 +51,7 @@ struct GameView: UIViewRepresentable {
         config.mediaTypesRequiringUserActionForPlayback = []
 
         // Same bridge name the Android app uses, so index.html is shared unchanged.
-        let bridge = "window.Android={speak:function(t){try{window.webkit.messageHandlers.speak.postMessage(String(t))}catch(e){}},vibrate:function(k){try{window.webkit.messageHandlers.haptic.postMessage(String(k))}catch(e){}}};"
+        let bridge = "window.Android={speak:function(t){try{window.webkit.messageHandlers.speak.postMessage(String(t))}catch(e){}},vibrate:function(k){try{window.webkit.messageHandlers.haptic.postMessage(String(k))}catch(e){}},speakKid:function(t){try{window.webkit.messageHandlers.speakKid.postMessage(String(t))}catch(e){}}};"
         config.userContentController.addUserScript(
             WKUserScript(source: bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let noSelect = "var s=document.createElement('style');s.textContent='*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}';document.head.appendChild(s);"
@@ -58,6 +59,7 @@ struct GameView: UIViewRepresentable {
             WKUserScript(source: noSelect, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         config.userContentController.add(context.coordinator, name: "speak")
         config.userContentController.add(context.coordinator, name: "haptic")
+        config.userContentController.add(context.coordinator, name: "speakKid")
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.scrollView.isScrollEnabled = false

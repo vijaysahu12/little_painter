@@ -272,12 +272,12 @@ var hatch=function(cx,cy,a,b,m,cs){var o='',i,c,A,B,Cc,D,x1,x2;for(i=0;i<cs.leng
   o+='M'+(cx+x1).toFixed(1)+' '+(cy+m*x1+c).toFixed(1)+' L'+(cx+x2).toFixed(1)+' '+(cy+m*x2+c).toFixed(1)+' '}return L(o)};
 
 var CATS=[
+ {id:'abc',name:'ABC',em:'🔤',col:'#fb8c00',say:'Alphabets'},
+ {id:'num',name:'123',em:'🔢',col:'#00897b',say:'Numbers'},
  {id:'fruits', name:'Fruits', em:'🍎', col:'#e5383b'},
  {id:'animals',name:'Animals',em:'🐶', col:'#2e9e48'},
  {id:'birds',  name:'Birds',  em:'🐦', col:'#1e88e5'},
- {id:'cartoons',name:'Cartoons',em:'🤖',col:'#8e24aa'},
- {id:'abc',name:'ABC',em:'🔤',col:'#fb8c00',say:'Alphabets'},
- {id:'num',name:'123',em:'🔢',col:'#00897b',say:'Numbers'}
+ {id:'cartoons',name:'Cartoons',em:'🤖',col:'#8e24aa'}
 ];
 
 var BAN='M80 90 C70 215 220 295 345 182 L328 158 C250 202 160 166 130 80Z',BANS='M82 92 L128 80 L122 58 L86 66Z',BANT='M345 182 L328 158 L340 148 L358 170Z';
@@ -636,7 +636,7 @@ function paintAll(svg,f){var p=parts(svg),i;for(i=0;i<p.length;i++)setFill(p[i],
 
 /* ---------- home ---------- */
 var $=function(id){return document.getElementById(id)};
-var curCat='fruits',cur=null,curSvg=null,color=COLORS[0][0],hist=[],cheered=false;
+var curCat='abc',cur=null,curSvg=null,color=COLORS[0][0],hist=[],cheered=false;
 
 function buildCats(){
   CATS.forEach(function(c){
@@ -715,7 +715,7 @@ function tap(e){
   hist.push([i,f[i]||'']);if(hist.length>200)hist.shift();
   f[i]=color;setFill(t,color);save();
   if(e.clientX!==undefined)sparkle(e.clientX,e.clientY,color);
-  tone(500+Math.random()*300,0,.12);vib('tap');
+  fillFeel();
   if(!cheered&&isDone(cur)){cheered=true;party()}
   if(color==='#ffffff')cheered=false;
 }
@@ -741,7 +741,7 @@ function goHome(){
 }
 function party(){
   var box=$('party'),i,b,cs=['#e5383b','#fdd835','#43a047','#1e88e5','#f06292','#fb8c00','#8e24aa'];
-  box.innerHTML='<div id="bravo">⭐ Well done! ⭐</div>';
+  box.innerHTML='<div id="bravo">'+pick(['⭐ Well done! ⭐','🎉 Yippee! 🎉','🏆 Awesome champ! 🏆','🌈 Beautiful! 🌈','🎊 Party time! 🎊'])+'</div>';
   for(i=0;i<46;i++){
     b=document.createElement('div');b.className='bit';
     b.style.left=(Math.random()*100)+'%';b.style.background=cs[i%cs.length];
@@ -749,8 +749,8 @@ function party(){
     if(i%3===0)b.style.borderRadius='50%';
     box.appendChild(b);
   }
-  [523,659,784,1047].forEach(function(f,k){tone(f,k*.14,.3,.3)});vib('win');
-  setTimeout(function(){say(cur&&cur.cat==='abc'?cur.name+'. Well done!':'Well done!')},300);
+  partyNoise();vib('win');
+  var w=pick(WINS),nm=cur&&cur.cat==='abc'?cur.name+'! ':'';setTimeout(function(){kid(nm+w)},700);
   setTimeout(function(){if(cheered)box.innerHTML=''},3700);
 }
 
@@ -759,6 +759,62 @@ var scr='start';
 function show(id){
   ['start','home','paint','games','levels','sort','trace'].forEach(function(n){$(n).className='screen'+(n===id?'':' hidden')});
   scr=id;$('snd').className=(id==='paint'||id==='sort'||id==='trace')?'hidden':'';
+}
+
+
+/* ---------- cheer kit: happy kid voice, fill "bloop", party noise ---------- */
+var PRAISE=['Nice!','Beautiful!','Good going champ!','Wow!','Super!','Yay!','So pretty!','Keep going!'];
+var WINS=['Yippee! Awesome champ!','Hurray! Party time!','Congratulations! You did it!','Wow! Beautiful! Super star!','Yay! Good job champ!','Woohoo! Amazing!'];
+var lastP=-1;
+function pick(a){var i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===lastP);lastP=i;return a[i]}
+function kid(t){
+  if(!soundOn)return;
+  try{
+    if(window.Android&&Android.speakKid){Android.speakKid(t);return}
+    if(window.Android&&Android.speak){Android.speak(t);return}
+    if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.pitch=1.9;speechSynthesis.speak(u)}
+  }catch(e){}
+}
+/* a bubbly "bloop" plus a bright note from a happy scale: every fill sounds musical */
+var SCALE=[523,587,659,784,880,1047,1175,1319];
+function bloop(){
+  var a=ac();if(!a)return;
+  try{
+    var n=a.currentTime,o=a.createOscillator(),g=a.createGain(),f=SCALE[Math.floor(Math.random()*SCALE.length)],o2=a.createOscillator(),g2=a.createGain();
+    o.type='sine';o.frequency.setValueAtTime(260,n);o.frequency.exponentialRampToValueAtTime(720,n+.09);
+    g.gain.setValueAtTime(.35,n);g.gain.exponentialRampToValueAtTime(.001,n+.14);
+    o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+.15);
+    o2.type='triangle';o2.frequency.setValueAtTime(f,n+.05);
+    g2.gain.setValueAtTime(.001,n);g2.gain.linearRampToValueAtTime(.22,n+.07);g2.gain.exponentialRampToValueAtTime(.001,n+.42);
+    o2.connect(g2);g2.connect(a.destination);o2.start(n);o2.stop(n+.44);
+  }catch(e){}
+}
+/* crowd "yaaay": shaped noise, party whistles and a fanfare */
+function partyNoise(){
+  var a=ac();if(!a)return;
+  try{
+    var n=a.currentTime,d=1.6,len=Math.floor(a.sampleRate*d),buf=a.createBuffer(1,len,a.sampleRate),ch=buf.getChannelData(0),i,o,g,t,f;
+    for(i=0;i<len;i++)ch[i]=Math.random()*2-1;
+    var src=a.createBufferSource(),bp=a.createBiquadFilter(),ng=a.createGain();
+    src.buffer=buf;bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(900,n);bp.frequency.linearRampToValueAtTime(1500,n+.5);bp.frequency.linearRampToValueAtTime(1100,n+d);
+    ng.gain.setValueAtTime(.001,n);ng.gain.linearRampToValueAtTime(.22,n+.15);ng.gain.setValueAtTime(.2,n+.9);ng.gain.linearRampToValueAtTime(.001,n+d);
+    src.connect(bp);bp.connect(ng);ng.connect(a.destination);src.start(n);
+    for(i=0;i<4;i++){
+      o=a.createOscillator();g=a.createGain();t=n+.1+i*.28;f=900+Math.random()*500;
+      o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.1,t+.22);
+      g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.25);
+      o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.27);
+    }
+    [[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(function(x){
+      o=a.createOscillator();g=a.createGain();t=n+x[1];o.type='square';o.frequency.setValueAtTime(x[0],t);
+      g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.22);
+    });
+  }catch(e){}
+}
+var fillCount=0;
+function fillFeel(){
+  bloop();vib('ok');fillCount++;
+  if(fillCount%5===0)setTimeout(function(){kid(pick(PRAISE))},150);
 }
 
 /* ---------- colour sort game ---------- */
@@ -888,7 +944,7 @@ function tapTube(i){
   pourAnim(src,i,m,c,function(){
     if(tok!==sTok)return;
     sBusy=false;drawTubes(-1,0);vib('ok');
-    if(isFull(t)){tone(784,0,.2,.3);tone(1047,.12,.25,.3);say(SC[c][1])}else{tone(700,0,.1,.2);tone(940,.08,.14,.2)}
+    if(isFull(t)){tone(784,0,.2,.3);tone(1047,.12,.25,.3);kid(SC[c][1]+'! '+pick(['Super!','Nice!','Good going champ!','Wow!']))}else{tone(700,0,.1,.2);tone(940,.08,.14,.2)}
     checkWin();
   });
 }
@@ -911,7 +967,7 @@ function checkWin(){
   sWon=true;vib('win');
   if(sLv>sDone){sDone=sLv;try{localStorage.setItem('lp_sort',String(sDone))}catch(e){}}
   var box=$('sparty'),b,cs=['#e5383b','#fdd835','#43a047','#1e88e5','#f06292','#fb8c00','#8e24aa'],lv=sLv;
-  box.innerHTML='<div class="bravo">⭐ Well done! ⭐</div>';
+  box.innerHTML='<div class="bravo">'+pick(['⭐ Well done! ⭐','🎉 Yippee! 🎉','🏆 Awesome champ! 🏆','🎊 Party time! 🎊'])+'</div>';
   for(i=0;i<46;i++){
     b=document.createElement('div');b.className='bit';
     b.style.left=(Math.random()*100)+'%';b.style.background=cs[i%cs.length];
@@ -919,8 +975,8 @@ function checkWin(){
     if(i%3===0)b.style.borderRadius='50%';
     box.appendChild(b);
   }
-  [523,659,784,1047].forEach(function(f,k){tone(f,.45+k*.14,.3,.3)});
-  setTimeout(function(){say('Well done!')},900);
+  setTimeout(partyNoise,400);
+  var w=pick(WINS);setTimeout(function(){kid('Level '+lv+' done! '+w)},1000);
   setTimeout(function(){
     if(!sWon||sLv!==lv||scr!=='sort')return;
     var nb=document.createElement('button');nb.id='sNext';
@@ -1024,7 +1080,7 @@ function traceAt(e){
   if(Math.floor(best/7)!==Math.floor(nPi/7))tone(420+520*best/a.length,0,.07,.12);
   nPi=best;p.style.strokeDashoffset=nLen[nK]*(1-nPi/(a.length-1));
   if(nPi>=a.length-1){
-    nK++;nPi=0;vib('ok');tone(784,0,.15,.25);
+    nK++;nPi=0;vib('ok');tone(784,0,.15,.25);if(nK<nPts.length)kid(pick(['Good going!','Nice!','Keep going champ!']));
     if(nK>=nPts.length){numFinish();return}
   }
   placeDot();
@@ -1039,14 +1095,13 @@ function cheer(box,msg){
     if(i%3===0)b.style.borderRadius='50%';
     box.appendChild(b);
   }
-  [523,659,784,1047].forEach(function(f,k){tone(f,.2+k*.14,.3,.3)});
   setTimeout(function(){if(box.firstChild&&box.firstChild.className==='bravo')box.innerHTML=''},3800);
 }
 function numFinish(){
   nFin=true;placeDot();
   nDone[nCur]=nCols.slice();try{localStorage.setItem('lp_num',JSON.stringify(nDone))}catch(e){}
-  vib('win');cheer($('tparty'),'⭐ '+NUMS[nCur].w+'! ⭐');
-  var w=NUMS[nCur].w;setTimeout(function(){say(w+'! Well done!')},500);
+  vib('win');cheer($('tparty'),'🎉 '+NUMS[nCur].w+'! 🎉');partyNoise();
+  var w=NUMS[nCur].w+'! '+pick(WINS);setTimeout(function(){kid(w)},700);
 }
 function numHome(){$('tparty').innerHTML='';show('home');showCat('num');tone(440,0,.12)}
 function buildTPal(){
