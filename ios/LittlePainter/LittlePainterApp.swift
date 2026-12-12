@@ -20,6 +20,15 @@ final class Speaker: NSObject, WKScriptMessageHandler {
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let text = message.body as? String, !text.isEmpty else { return }
+        if message.name == "haptic" {
+            switch text {
+            case "bad": UINotificationFeedbackGenerator().notificationOccurred(.error)
+            case "win": UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case "ok": UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            default: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            }
+            return
+        }
         synth.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
@@ -41,13 +50,14 @@ struct GameView: UIViewRepresentable {
         config.mediaTypesRequiringUserActionForPlayback = []
 
         // Same bridge name the Android app uses, so index.html is shared unchanged.
-        let bridge = "window.Android={speak:function(t){try{window.webkit.messageHandlers.speak.postMessage(String(t))}catch(e){}}};"
+        let bridge = "window.Android={speak:function(t){try{window.webkit.messageHandlers.speak.postMessage(String(t))}catch(e){}},vibrate:function(k){try{window.webkit.messageHandlers.haptic.postMessage(String(k))}catch(e){}}};"
         config.userContentController.addUserScript(
             WKUserScript(source: bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let noSelect = "var s=document.createElement('style');s.textContent='*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}';document.head.appendChild(s);"
         config.userContentController.addUserScript(
             WKUserScript(source: noSelect, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         config.userContentController.add(context.coordinator, name: "speak")
+        config.userContentController.add(context.coordinator, name: "haptic")
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.scrollView.isScrollEnabled = false

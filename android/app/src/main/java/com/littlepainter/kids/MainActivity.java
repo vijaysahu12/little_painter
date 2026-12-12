@@ -3,6 +3,8 @@ package com.littlepainter.kids;
 import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.WindowManager;
@@ -80,6 +82,22 @@ public class MainActivity extends Activity {
                     }
                 } catch (Exception ignored) { }
             }
+        }
+
+        /** Short buzz for the games: "tap", "ok", "bad" or "win". */
+        @JavascriptInterface
+        public void vibrate(String kind) {
+            try {
+                Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+                if (v == null || !v.hasVibrator()) return;
+                long[] p;
+                if ("bad".equals(kind)) p = new long[]{0, 60, 70, 60};
+                else if ("win".equals(kind)) p = new long[]{0, 40, 60, 40, 60, 120};
+                else if ("ok".equals(kind)) p = new long[]{0, 35};
+                else p = new long[]{0, 15};
+                if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createWaveform(p, -1));
+                else v.vibrate(p, -1);
+            } catch (Exception ignored) { }
         }
     }
 
