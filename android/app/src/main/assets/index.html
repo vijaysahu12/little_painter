@@ -763,8 +763,8 @@ function show(id){
 
 
 /* ---------- cheer kit: happy kid voice, fill "bloop", party noise ---------- */
-var PRAISE=['Nice!','Beautiful!','Good going champ!','Wow!','Super!','Yay!','So pretty!','Keep going!'];
-var WINS=['Yippee! Awesome champ!','Hurray! Party time!','Congratulations! You did it!','Wow! Beautiful! Super star!','Yay! Good job champ!','Woohoo! Amazing!'];
+var PRAISE=['Nice!','Beautiful!','Good going champ!','Wow!','Super!','Yay!','So pretty!','Keep going!','Ooh yes!','It\'s fun!','I am loving it!','Ooh la la!','Wow wow wow!','Yes yes yes!','Amazing colours!','Looking great!','Hee hee, so nice!','Whoa, cool!'];
+var WINS=['Yippee! Awesome champ!','Hurray! Party time!','Congratulations! You did it!','Wow! Beautiful! Super star!','Yay! Good job champ!','Woohoo! Amazing!','Ooh yes! I am loving it!','Yay! It\'s so much fun!','Wow! You are a super artist!','Hip hip hurray!','Yahoo! You did it champ!','Ooh la la! So beautiful!'];
 var lastP=-1;
 function pick(a){var i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===lastP);lastP=i;return a[i]}
 function kid(t){
@@ -814,7 +814,7 @@ function partyNoise(){
 var fillCount=0;
 function fillFeel(){
   bloop();vib('ok');fillCount++;
-  if(fillCount%5===0)setTimeout(function(){kid(pick(PRAISE))},150);
+  if(fillCount%3===0)setTimeout(function(){kid(pick(PRAISE))},150);
 }
 
 /* ---------- colour sort game ---------- */
