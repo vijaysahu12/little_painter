@@ -16,3 +16,4 @@ phone_*.png
 _old/
 Claude outputs/
 .DS_Store
+.commit_msg

@@ -9,8 +9,9 @@ git remote -v
 git config user.name; git config user.email
 echo "== remote branches"; GIT_TERMINAL_PROMPT=0 git ls-remote --heads origin
 git add -A
+MSG_FILE=.commit_msg; [ -f "$MSG_FILE" ] && set -- "$(cat $MSG_FILE)"
 echo "== staged files"; git status --short
-git commit -m "Little Painter: kids colouring app (Android project, store listing, privacy policy)"
+git commit -m "${1:-Update Little Painter}"
 if GIT_TERMINAL_PROMPT=0 git ls-remote --heads origin | grep -q "refs/heads/main"; then
   GIT_TERMINAL_PROMPT=0 git pull origin main --allow-unrelated-histories --no-rebase --no-edit
 fi
