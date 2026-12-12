@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Little Painter</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;
+  font-family:"Comic Sans MS","Baloo 2","Chalkboard SE",Roboto,sans-serif;background:#bfe8ff;color:#3a2a1a}
+button{font:inherit;border:0;padding:0;margin:0;background:none;color:inherit;cursor:pointer;outline:none}
+.screen{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.hidden{display:none!important}
+
+/* ---------- home ---------- */
+#home{background:linear-gradient(#8fd3ff,#e9f8ff 60%,#c9f0b0)}
+#cats{width:23%;max-width:200px;min-width:120px;background:linear-gradient(160deg,#ffb347,#ff7f50);display:flex;flex-direction:column;
+  padding:1.5vh 1.6vw 2.5vh;border-radius:0 28px 28px 0;box-shadow:4px 0 0 #e17f1c}
+#cats .cat{margin-top:2.2vh}
+.logo{font-size:3.6vh;font-weight:bold;color:#fff;text-align:center;line-height:1.1;padding:.5vh 0 1vh;text-shadow:0 2px 0 #c96a0c}
+.cat{flex:1;min-height:0;display:flex;align-items:center;border-radius:20px;background:#fff7e0;
+  padding:0 1vw;font-size:3.6vh;font-weight:bold;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .1s}
+.cat .em{font-size:6.5vh;margin-right:.8vw;line-height:1}
+.cat.on{background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 0 3px #fff,0 0 0 7px #e5383b}
+.cat:active{transform:scale(.96)}
+#snd{position:absolute;right:1.5vw;top:1.5vh;width:9vh;height:9vh;border-radius:50%;background:#fff;font-size:5vh;
+  box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:2}
+#gridwrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2vh 2vw 3vh}
+#grid{display:flex;flex-wrap:wrap}
+.card{width:31.3%;margin:1%;background:#fff;border-radius:18px;padding:7px 7px 2px;box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 18px rgba(40,90,140,.25);
+  display:block;text-align:center;transition:transform .1s}
+.card:active{transform:scale(.95)}
+.card svg{display:block;width:100%;height:auto;border-radius:13px;pointer-events:none}
+.card span{display:block;font-size:3.4vh;font-weight:bold;padding:.4vh 0 .6vh}
+
+/* ---------- paint ---------- */
+#paint{background:radial-gradient(circle at 40% 30%,#9be7f0,#4bb8cf)}
+#tools{width:11vh;min-width:54px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:1vh 0}
+.tool{width:9vh;height:9vh;min-width:46px;min-height:46px;border-radius:50%;background:#fff;font-size:5vh;line-height:1;
+  box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .1s;display:flex;align-items:center;justify-content:center}
+.tool:active{transform:scale(.88)}
+.tool svg{width:60%;height:60%}
+#stage{flex:1;position:relative;min-width:0;min-height:0}
+#canvas{position:absolute;background:#fff;border-radius:16px;overflow:hidden;border:7px solid #d9a066;box-shadow:0 0 0 3px #a8703a,0 8px 0 rgba(0,0,0,.2),0 14px 24px rgba(0,0,0,.25)}
+#canvas:after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:url(data:image/png;base64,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);mix-blend-mode:multiply;opacity:.22}
+#canvas svg{display:block;width:100%;height:100%}
+#palette{width:37vh;min-width:156px;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;
+  padding:1vh 1vh;background:#fff;border-radius:28px 0 0 28px;box-shadow:-4px 0 0 rgba(0,0,0,.12)}
+.sw{width:10.5vh;height:10.5vh;min-width:42px;min-height:42px;border-radius:50%;border:2px solid rgba(0,0,0,.28);
+  background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85) 0,rgba(255,255,255,.85) 7%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.22) 100%);
+  box-shadow:0 3px 5px rgba(0,0,0,.3);transition:transform .12s}
+.sw.on{transform:scale(1.16);border-color:#222;box-shadow:0 0 0 3px #fff,0 0 0 6px #222}
+
+/* drawing styles */
+svg.art *{fill:#fff;stroke:#3a2a20;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;transition:fill .15s}
+svg.art .xl{fill:none!important;pointer-events:none}
+svg.art .xf{fill:#3a2a20!important;stroke:none;pointer-events:none}
+svg.art .xw{fill:#fff!important;stroke:none;pointer-events:none}
+svg.art .bg{stroke:none}
+svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
+.spark{position:absolute;width:2.4vh;height:2.4vh;margin:-1.2vh;border-radius:50%;pointer-events:none;z-index:6}
+
+/* celebration */
+#party{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
+.bit{position:absolute;top:-6vh;width:2.6vh;height:2.6vh;border-radius:4px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+#bravo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:11vh;font-weight:bold;color:#fff;
+  text-shadow:0 4px 0 #e5383b,0 0 18px rgba(0,0,0,.35);white-space:nowrap;animation:pop 2.6s ease forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}15%{transform:translate(-50%,-50%) scale(1.15)}25%,80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+@media (orientation:portrait){
+  #home,#paint{flex-direction:column}
+  #cats{width:auto;max-width:none;flex-direction:row;flex-wrap:wrap;border-radius:0 0 24px 24px;padding:1vh 2vw}
+  .logo{width:100%;font-size:3vh}
+  #cats .cat{margin:0 1%;height:9vh;flex:1;font-size:0;justify-content:center}
+  .cat .em{font-size:5vh;margin:0}
+  .card{width:48%}
+  .card span{font-size:2.4vh}
+  #snd{width:6vh;height:6vh;font-size:3.4vh}
+  #tools{width:auto;flex-direction:row;height:9vh;min-height:58px}
+  .tool{width:7vh;height:7vh}
+  #palette{width:auto;height:26vh;min-height:150px;border-radius:24px 24px 0 0}
+  .sw{width:7vh;height:7vh}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="lpShade" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<linearGradient id="lpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+</defs></svg>
+<div id="home" class="screen">
+  <aside id="cats"><div class="logo">🎨 Little Painter</div></aside>
+  <div id="gridwrap"><div id="grid"></div></div>
+  <button id="snd" aria-label="Sound">🔊</button>
+</div>
+
+<div id="paint" class="screen hidden">
+  <aside id="tools">
+    <button class="tool" id="bHome" aria-label="Home">🏠</button>
+    <button class="tool" id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5L3 11l6 6M3 11h11a6 6 0 0 1 0 12h-3" fill="none" stroke="#1e88e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button>
+    <button class="tool" id="bClean" aria-label="Clean">🧽</button>
+    <button class="tool" id="bPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="tool" id="bNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#43a047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </aside>
+  <div id="stage"><div id="canvas"></div></div>
+  <aside id="palette"></aside>
+  <div id="party"></div>
+</div>
+
+<script>
+/* =====================================================================
+   Little Painter - tap-to-colour game for small kids.
+   Every picture is plain SVG. Shapes WITHOUT a class can be coloured.
+   Shapes with class xl (line), xf (black), xw (white dot) are details.
+   To add a picture: add one entry to PICS below.
+   ===================================================================== */
+var C=function(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'};
+var E=function(x,y,rx,ry,rot){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"'+(rot?' transform="rotate('+rot+' '+x+' '+y+')"':'')+'/>'};
+var P=function(d){return '<path d="'+d+'"/>'};
+var R=function(x,y,w,h,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'"/>'};
+var L=function(d){return '<path class="xl" d="'+d+'"/>'};
+var K=function(x,y,rx,ry){return '<ellipse class="xf" cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+(ry||rx)+'"/>'};
+var KP=function(d){return '<path class="xf" d="'+d+'"/>'};
+var eye=function(x,y,r){r=r||8;return K(x,y,r)+'<circle class="xw" cx="'+(x+r*.3)+'" cy="'+(y-r*.35)+'" r="'+(r*.32)+'"/>'};
+var smile=function(x,y,w){w=w||22;return L('M'+(x-w)+' '+y+' Q'+x+' '+(y+w)+' '+(x+w)+' '+y)};
+var star=function(cx,cy,r){var d='',i,a,rr;for(i=0;i<10;i++){a=Math.PI/5*i-Math.PI/2;rr=i%2?r*.45:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return P(d+'Z')};
+var G=P('M-5 252 Q200 232 405 252 V305 H-5Z');
+var CLOUD=function(x,y){return P('M'+x+' '+y+' a18 18 0 0 1 32 -10 a22 22 0 0 1 40 4 a17 17 0 0 1 -2 34 h-68 a15 15 0 0 1 -2 -28Z')};
+var SUN=function(x,y){return L('M'+(x-48)+' '+y+' h-14 M'+(x+48)+' '+y+' h14 M'+x+' '+(y-48)+' v-12 M'+x+' '+(y+48)+' v12 M'+(x-34)+' '+(y-34)+' l-9 -9 M'+(x+34)+' '+(y-34)+' l9 -9 M'+(x-34)+' '+(y+34)+' l-9 9 M'+(x+34)+' '+(y+34)+' l9 9')+C(x,y,32)};
+
+/* scenery: S() marks shapes as background scenery (still colourable, not needed for "Well done") */
+var S=function(str){return str.replace(/<(\w+) (?![^>]*class=)/g,'<$1 class="s" ')};
+var PT=function(d,t){return '<path transform="'+t+'" d="'+d+'"/>'};
+var MIR='translate(400 0) scale(-1 1)';
+var HILL=P('M-5 222 Q70 150 170 200 Q260 140 405 205 V305 H-5Z');
+var TREE=function(x,y){return R(x-7,y-44,14,48,3)+P('M'+(x-30)+' '+(y-40)+' a22 22 0 0 1 8 -36 a26 26 0 0 1 44 0 a22 22 0 0 1 8 36Z')};
+var FLOWER=function(x,y){var i,a,o=L('M'+x+' '+(y+34)+' V'+(y+10)+' M'+x+' '+(y+28)+' q10 -2 12 -10');for(i=0;i<5;i++){a=i*1.2566-1.57;o+=C((x+10*Math.cos(a)).toFixed(1),(y+10*Math.sin(a)).toFixed(1),8)}return o+C(x,y,6)};
+var MEADOW=function(tree,sunx){sunx=sunx||58;return S(SUN(sunx,54)+CLOUD(sunx<200?286:40,56)+HILL+G+(tree?TREE(tree,250):'')+FLOWER(tree&&tree<200?356:38,232)+FLOWER(tree&&tree<200?322:74,246))};
+var TABLE=S(R(-5,236,410,70)+E(200,258,150,26)+E(200,256,112,16));
+var NIGHT=S(P('M330 40 a30 30 0 1 0 30 44 a24 24 0 0 1 -30 -44Z')+star(60,50,14)+star(120,110,10)+star(300,130,10)+star(52,170,11));
+var hatch=function(cx,cy,a,b,m,cs){var o='',i,c,A,B,Cc,D,x1,x2;for(i=0;i<cs.length;i++){c=cs[i];A=1/(a*a)+m*m/(b*b);B=2*m*c/(b*b);Cc=c*c/(b*b)-1;D=B*B-4*A*Cc;if(D<=0)continue;x1=(-B-Math.sqrt(D))/(2*A);x2=(-B+Math.sqrt(D))/(2*A);
+  o+='M'+(cx+x1).toFixed(1)+' '+(cy+m*x1+c).toFixed(1)+' L'+(cx+x2).toFixed(1)+' '+(cy+m*x2+c).toFixed(1)+' '}return L(o)};
+
+var CATS=[
+ {id:'fruits', name:'Fruits', em:'🍎', col:'#e5383b'},
+ {id:'animals',name:'Animals',em:'🐶', col:'#2e9e48'},
+ {id:'birds',  name:'Birds',  em:'🐦', col:'#1e88e5'},
+ {id:'cartoons',name:'Cartoons',em:'🤖',col:'#8e24aa'}
+];
+
+var BAN='M80 90 C70 215 220 295 345 182 L328 158 C250 202 160 166 130 80Z',BANS='M82 92 L128 80 L122 58 L86 66Z',BANT='M345 182 L328 158 L340 148 L358 170Z';
+var PICS=[
+/* ---------------- FRUITS ---------------- */
+{id:'apple',cat:'fruits',name:'Apple',art:
+  TABLE+P('M194 118 C192 92 198 72 210 58 L223 66 C212 78 208 96 208 118Z')
+  +P('M200 112 C170 86 98 96 98 168 C98 228 150 268 200 252 C250 268 302 228 302 168 C302 96 230 86 200 112Z')
+  +P('M216 80 C240 48 278 52 292 62 C276 92 238 96 216 80Z')+L('M226 78 Q256 68 280 64 M244 73 l6 -10 M258 69 l6 -9 M184 116 Q200 128 216 116 M122 150 Q116 180 130 206')},
+{id:'banana',cat:'fruits',name:'Banana',art:
+  TABLE+PT(BANS,'rotate(-17 105 85)')+PT(BAN,'rotate(-17 105 85)')+PT(BANT,'rotate(-17 105 85)')
+  +P(BANS)+P(BAN)+P(BANT)
+  +L('M106 100 C118 200 222 250 330 172')},
+{id:'mango',cat:'fruits',name:'Mango',art:
+  TABLE+P('M222 104 L226 74 L240 76 L236 106Z')
+  +P('M112 196 C100 134 166 88 232 100 C294 112 318 164 292 208 C266 252 180 264 138 238 C122 228 116 212 112 196Z')
+  +P('M238 80 C262 44 308 50 326 68 C304 100 262 104 238 80Z')+L('M248 80 Q284 66 316 68 M140 168 Q150 132 186 116')},
+{id:'strawberry',cat:'fruits',name:'Strawberry',art:
+  TABLE+P('M200 268 C118 232 92 150 124 114 C150 88 250 88 276 114 C308 150 282 232 200 268Z')
+  +P('M200 108 C170 70 138 84 120 102 C148 124 180 120 200 108Z')
+  +P('M200 108 C230 70 262 84 280 102 C252 124 220 120 200 108Z')
+  +P('M200 112 C184 82 190 58 200 46 C210 58 216 82 200 112Z')
+  +K(150,150,4,6)+K(250,150,4,6)+K(140,190,4,6)+K(260,190,4,6)+K(200,140,4,6)+K(170,225,4,6)+K(230,225,4,6)+K(200,245,4,6)
+  +K(175,170,4,6)+K(225,170,4,6)+K(200,200,4,6)},
+{id:'watermelon',cat:'fruits',name:'Watermelon',art:
+  TABLE+P('M50 105 A150 150 0 0 0 350 105Z')+P('M68 105 A132 132 0 0 0 332 105Z')+P('M86 105 A114 114 0 0 0 314 105Z')
+  +K(125,132,5,8)+K(275,132,5,8)+K(160,172,5,8)+K(240,172,5,8)+K(200,200,5,8)+K(200,140,5,8)},
+{id:'grapes',cat:'fruits',name:'Grapes',art:
+  TABLE+P('M193 92 V50 H207 V92Z')+P('M207 66 C236 34 278 44 294 64 C274 94 236 94 207 66Z')+L('M214 66 Q250 58 282 64 M193 60 C170 50 160 66 172 72 C182 76 184 64 176 62')
+  +C(128,112,26)+C(176,112,26)+C(224,112,26)+C(272,112,26)
+  +C(152,154,26)+C(200,154,26)+C(248,154,26)
+  +C(176,196,26)+C(224,196,26)+C(200,238,26)},
+{id:'cherry',cat:'fruits',name:'Cherry',art:
+  TABLE+L('M140 152 Q160 90 215 58 M258 162 Q252 100 215 58')
+  +P('M215 58 C246 26 292 38 308 58 C286 90 246 86 215 58Z')+L('M224 58 Q262 50 296 58')
+  +C(140,202,50)+C(258,208,50)+L('M128 158 Q140 166 152 158 M246 164 Q258 172 270 164')},
+{id:'pineapple',cat:'fruits',name:'Pineapple',art:
+  TABLE+P('M190 124 C158 118 132 102 114 82 C144 84 176 100 198 120Z')+PT('M190 124 C158 118 132 102 114 82 C144 84 176 100 198 120Z',MIR)
+  +P('M196 122 C168 100 148 70 138 46 C166 58 192 86 202 118Z')+PT('M196 122 C168 100 148 70 138 46 C166 58 192 86 202 118Z',MIR)
+  +P('M200 124 C184 92 190 50 200 28 C210 50 216 92 200 124Z')
+  +E(200,188,60,72)+hatch(200,188,60,72,1.1,[-70,-35,0,35,70])+hatch(200,188,60,72,-1.1,[-70,-35,0,35,70])},
+
+/* ---------------- ANIMALS ---------------- */
+{id:'cat',cat:'animals',name:'Cat',art:
+  MEADOW(52,330)+P('M252 248 C322 254 334 190 302 168 C290 162 280 174 290 184 C306 198 296 226 252 222Z')
+  +E(200,225,62,55)+E(200,234,34,38)+E(172,274,24,13)+E(228,274,24,13)
+  +P('M143 100 L136 36 L192 66Z')+P('M257 100 L264 36 L208 66Z')+P('M152 84 L148 54 L176 70Z')+P('M248 84 L252 54 L224 70Z')
+  +C(200,128,68)
+  +eye(174,122,8)+eye(226,122,8)+KP('M192 142 L208 142 L200 152Z')
+  +L('M200 152 Q190 168 178 158 M200 152 Q210 168 222 158 M152 146 L108 138 M152 156 L108 164 M248 146 L292 138 M248 156 L292 164 M188 66 l4 14 M200 62 v16 M212 66 l-4 14')},
+{id:'dog',cat:'animals',name:'Dog',art:
+  MEADOW(350)+P('M254 232 C300 218 314 182 302 162 C294 154 284 164 288 176 C292 196 280 208 250 212Z')
+  +E(200,232,60,50)+E(172,276,24,13)+E(228,276,24,13)
+  +P('M160 188 Q200 204 240 188 L240 200 Q200 216 160 200Z')+C(200,212,9)
+  +C(200,128,70)+C(228,116,22)
+  +E(126,138,24,54,14)+E(274,138,24,54,-14)
+  +E(200,158,36,27)
+  +eye(174,116,8)+eye(228,116,8)+K(200,146,12,8)
+  +L('M200 154 V166 M200 166 Q188 178 178 168 M200 166 Q212 178 222 168')},
+{id:'elephant',cat:'animals',name:'Elephant',art:
+  S(CLOUD(166,26)+HILL+G+FLOWER(38,236)+FLOWER(362,236))+E(200,226,88,56)+R(130,254,44,34,10)+R(226,254,44,34,10)
+  +E(102,132,56,72)+E(298,132,56,72)+E(108,136,32,46)+E(292,136,32,46)
+  +C(200,132,76)
+  +P('M178 160 C176 222 184 258 216 260 C244 262 252 234 238 226 C228 222 220 232 224 240 C212 242 214 218 222 160Z')
+  +P('M170 176 C160 196 150 206 140 208 C150 196 156 186 158 172Z')+P('M230 176 C240 196 250 206 260 208 C250 196 244 186 242 172Z')
+  +eye(168,118,8)+eye(232,118,8)+L('M186 196 h22 M188 214 h20 M150 96 q16 -10 30 0 M220 96 q16 -10 30 0 M136 284 h10 M150 284 h10 M232 284 h10 M246 284 h10')},
+{id:'lion',cat:'animals',name:'Lion',art:
+  MEADOW()+P('M248 252 C300 258 322 222 312 196 L298 202 C306 222 290 242 248 238Z')+C(306,190,15)
+  +E(200,248,58,42)+E(172,282,22,11)+E(228,282,22,11)
+  +P('M200 30 l22 14 26 -4 12 24 24 10 -2 26 18 20 -14 22 6 26 -22 14 -6 26 -26 2 -18 20 -20 -14 -20 14 -18 -20 -26 -2 -6 -26 -22 -14 6 -26 -14 -22 18 -20 -2 -26 24 -10 12 -24 26 4Z')
+  +C(148,78,22)+C(252,78,22)
+  +C(200,134,68)
+  +E(184,162,21,17)+E(216,162,21,17)
+  +eye(174,120,8)+eye(226,120,8)+KP('M188 144 L212 144 L200 158Z')
+  +K(176,160,2)+K(184,166,2)+K(216,166,2)+K(224,160,2)},
+{id:'rabbit',cat:'animals',name:'Rabbit',art:
+  MEADOW(54,340)+E(200,250,52,40)+E(176,286,20,10)+E(224,286,20,10)
+  +E(170,74,22,58,-8)+E(230,74,22,58,8)+E(170,80,9,38,-8)+E(230,80,9,38,8)
+  +C(200,165,62)
+  +R(192,190,16,15,3)
+  +eye(176,152,8)+eye(224,152,8)+K(200,176,8,6)+L('M200 182 V190 M188 190 Q200 196 212 190 M200 190 V205 M150 176 l-30 -6 M150 184 l-30 6 M250 176 l30 -6 M250 184 l30 6')
+  +P('M304 206 C294 180 300 162 306 154 C314 164 316 186 304 206Z')+P('M300 208 C280 190 276 176 278 166 C292 172 300 188 300 208Z')+P('M310 208 C326 188 334 180 340 170 C340 186 326 202 310 208Z')
+  +P('M284 212 Q305 196 328 212 L308 284Z')+L('M296 228 h14 M300 248 h12')},
+{id:'fish',cat:'animals',name:'Fish',art:
+  S(P('M-5 262 Q60 250 120 262 T250 262 T405 258 V305 H-5Z')
+   +P('M40 262 C20 230 60 215 40 180 C70 205 50 235 62 262Z')+P('M340 260 C325 225 365 205 345 165 C380 195 355 230 366 260Z')+P('M318 262 C312 240 328 228 320 205 C340 225 330 245 338 262Z')
+   +star(110,276,13)+C(62,112,11)+C(48,78,8)+C(72,52,6))
+  +P('M272 160 L346 100 C334 140 334 180 346 220Z')
+  +P('M148 106 C168 56 224 56 244 110Z')+P('M166 214 C178 248 214 248 220 216Z')
+  +E(190,160,96,62)
+  +P('M236 106 Q248 160 236 214 L262 201 Q272 160 262 119Z')
+  +P('M178 166 C204 150 226 166 214 194 C198 196 182 188 178 166Z')
+  +C(134,144,19)+K(130,144,8)+'<circle class="xw" cx="133" cy="141" r="2.6"/>'
+  +L('M98 174 Q112 186 124 172 M166 108 Q152 160 166 212')},
+{id:'butterfly',cat:'animals',name:'Butterfly',art:
+  S(HILL+G+FLOWER(40,236)+FLOWER(360,236))
+  +P('M196 138 C150 36 52 44 64 122 C70 168 150 172 196 162Z')+PT('M196 138 C150 36 52 44 64 122 C70 168 150 172 196 162Z',MIR)
+  +P('M196 166 C150 170 86 190 108 238 C128 274 186 242 196 196Z')+PT('M196 166 C150 170 86 190 108 238 C128 274 186 242 196 196Z',MIR)
+  +C(118,104,22)+C(282,104,22)+C(160,132,11)+C(240,132,11)+C(140,216,15)+C(260,216,15)
+  +L('M194 96 C186 70 176 58 164 52 M206 96 C214 70 224 58 236 52')+K(162,51,4)+K(238,51,4)
+  +E(200,164,10,50)+C(200,106,14)+L('M191 150 h18 M190 170 h20 M191 190 h18')+K(195,104,2)+K(205,104,2)},
+{id:'turtle',cat:'animals',name:'Turtle',art:
+  MEADOW(0,340)+R(128,208,32,42,12)+R(240,208,32,42,12)
+  +P('M108 204 L74 214 L110 218Z')
+  +P('M276 202 C288 182 300 168 312 160 L332 190 C316 202 300 210 286 214Z')+E(326,166,28,22)
+  +P('M104 208 C104 80 296 80 296 208Z')
+  +P('M172 138 L228 138 L242 180 L158 180Z')
+  +P('M150 146 L164 140 L150 184 L118 192 C120 172 132 156 150 146Z')+P('M250 146 L236 140 L250 184 L282 192 C280 172 268 156 250 146Z')
+  +P('M174 132 L226 132 C218 120 208 114 200 114 C192 114 182 120 174 132Z')
+  +P('M96 204 H304 Q306 224 288 224 H112 Q94 224 96 204Z')
+  +eye(334,160,5)+L('M330 176 Q342 180 350 172')},
+
+/* ---------------- BIRDS ---------------- */
+{id:'duck',cat:'birds',name:'Duck',art:
+  S(SUN(330,58)+CLOUD(40,60)+P('M-5 222 Q110 180 230 214 T405 206 V305 H-5Z'))
+  +P('M288 176 L340 146 L322 200Z')
+  +E(212,198,92,56)+C(132,118,50)
+  +P('M186 186 C216 158 272 170 288 202 C262 232 210 228 186 186Z')+L('M210 196 q26 14 54 4 M222 182 q22 10 46 4')
+  +E(76,128,32,15)+L('M48 128 H104')
+  +eye(120,104,8)
+  +S(P('M-5 240 Q30 224 60 240 T130 240 T200 240 T270 240 T340 240 T410 240 V305 H-5Z')+E(336,272,32,10)+E(44,280,26,8))},
+{id:'owl',cat:'birds',name:'Owl',art:
+  NIGHT+S(R(36,262,328,24,12)+P('M70 262 C52 240 60 226 84 232 C92 246 86 256 70 262Z')+P('M330 262 C348 240 340 226 316 232 C308 246 314 256 330 262Z'))
+  +P('M128 100 L122 40 L178 72Z')+P('M272 100 L278 40 L222 72Z')
+  +E(200,168,86,104)+E(200,208,50,54)
+  +E(116,186,24,60,10)+E(284,186,24,60,-10)
+  +C(164,122,35)+C(236,122,35)+C(164,122,22)+C(236,122,22)+K(164,122,11)+K(236,122,11)
+  +'<circle class="xw" cx="168" cy="118" r="3.5"/><circle class="xw" cx="240" cy="118" r="3.5"/>'
+  +P('M188 148 L212 148 L200 172Z')
+  +E(174,270,20,10)+E(226,270,20,10)
+  +L('M178 192 q9 9 18 0 M204 192 q9 9 18 0 M191 214 q9 9 18 0 M178 236 q9 9 18 0 M204 236 q9 9 18 0')},
+{id:'parrot',cat:'birds',name:'Parrot',art:
+  S(SUN(60,54)+CLOUD(290,60)+HILL)
+  +P('M178 232 L160 300 L200 300 L222 236Z')
+  +S(R(56,230,288,18,9)+P('M84 230 C64 206 74 190 98 196 C108 212 100 224 84 230Z')+P('M318 230 C338 206 328 190 304 196 C294 212 302 224 318 230Z')+P('M296 248 C316 272 306 288 282 282 C272 266 280 254 296 248Z'))
+  +E(196,166,54,80)
+  +P('M172 128 C144 170 156 224 196 240 C218 202 212 150 172 128Z')+P('M176 168 C162 192 170 220 194 236 C204 214 200 186 176 168Z')
+  +C(206,86,44)
+  +P('M186 48 C180 22 198 14 206 26 C216 12 232 22 226 46Z')
+  +P('M242 70 C282 64 288 102 258 116 C262 102 254 92 242 92Z')
+  +C(218,78,16)
+  +eye(218,78,7)+L('M224 226 v10 M212 228 v10')},
+{id:'penguin',cat:'birds',name:'Penguin',art:
+  S(SUN(58,54)+P('M250 262 L300 150 L330 200 L352 170 L405 262Z')+P('M-5 258 Q200 240 405 258 V305 H-5Z')+C(60,150,7)+C(110,110,6)+C(330,90,7)+C(280,60,6))
+  +E(168,278,28,12)+E(232,278,28,12)
+  +E(110,176,20,62,16)+E(290,176,20,62,-16)
+  +E(200,165,82,112)+E(200,190,56,84)
+  +C(176,104,15)+C(224,104,15)+K(178,105,6)+K(222,105,6)
+  +P('M186 124 L214 124 L200 146Z')
+  +P('M200 164 L174 150 V178Z')+P('M200 164 L226 150 V178Z')+C(200,164,8)},
+{id:'chick',cat:'birds',name:'Chick',art:
+  MEADOW(346)+E(174,274,22,10)+E(226,274,22,10)
+  +P('M200 56 C186 32 204 20 210 32 C224 24 230 44 212 56Z')
+  +C(200,188,76)
+  +E(120,188,22,40,22)+E(280,188,22,40,-22)
+  +C(200,102,54)
+  +P('M184 106 L216 106 L200 128Z')
+  +eye(178,90,8)+eye(222,90,8)+L('M186 200 q7 8 14 0 M204 200 q7 8 14 0 M195 220 q7 8 14 0')},
+{id:'sparrow',cat:'birds',name:'Bird',art:
+  S(SUN(66,62)+CLOUD(240,62)+HILL
+   +R(50,244,300,18,9)+P('M78 244 C58 220 68 204 92 210 C102 226 94 238 78 244Z')+P('M322 244 C342 220 332 204 308 210 C298 226 306 238 322 244Z')+P('M110 262 C90 286 100 302 124 296 C134 280 126 268 110 262Z'))
+  +P('M138 160 L76 128 L92 164 L72 192 L140 186Z')
+  +E(200,172,72,52)+C(266,124,40)
+  +P('M300 114 L340 126 L300 138Z')
+  +P('M158 162 C190 134 238 150 244 178 C216 204 174 198 158 162Z')+L('M178 170 q26 16 52 4 M186 158 q22 10 44 4')
+  +eye(276,116,8)+L('M188 222 V246 M214 222 V246')},
+
+/* ---------------- CARTOONS (all original) ---------------- */
+{id:'robot',cat:'cartoons',name:'Robot',art:
+  S(SUN(58,54)+CLOUD(290,56)+HILL+G)+L('M200 56 V34')+C(200,26,10)
+  +R(154,236,34,46,8)+R(212,236,34,46,8)
+  +R(92,148,30,78,13)+R(278,148,30,78,13)+C(107,234,15)+C(293,234,15)
+  +R(128,142,144,100,16)+R(144,54,112,82,16)+R(132,78,12,30,5)+R(256,78,12,30,5)
+  +R(158,160,84,40,8)+C(170,220,9)+C(200,220,9)+C(230,220,9)
+  +C(176,88,15)+C(224,88,15)+K(176,88,6)+K(224,88,6)
+  +R(172,112,56,13,5)+L('M186 112 v13 M200 112 v13 M214 112 v13 M170 180 l14 -10 10 14 12 -16 10 12 12 -8')},
+{id:'rocket',cat:'cartoons',name:'Rocket',art:
+  S(star(68,70,22)+star(336,96,18)+star(326,236,16)+star(72,214,18)+C(96,140,7)+C(300,160,6)
+   +C(60,268,46)+E(60,268,66,12,-14))
+  +P('M168 216 C162 250 184 270 200 292 C216 270 238 250 232 216Z')+P('M184 216 C182 240 192 254 200 268 C208 254 218 240 216 216Z')
+  +P('M156 168 L106 238 L160 216Z')+P('M244 168 L294 238 L240 216Z')
+  +P('M200 28 C252 80 256 160 246 216 H154 C144 160 148 80 200 28Z')
+  +P('M200 28 C224 52 236 72 241 90 H159 C164 72 176 52 200 28Z')
+  +C(200,134,28)+C(200,134,16)+R(160,186,80,14,6)},
+{id:'dino',cat:'cartoons',name:'Dino',art:
+  S(SUN(66,60)+P('M250 222 L300 120 L318 120 L360 222Z')+P('M300 120 C296 100 310 96 308 84 C322 96 320 108 318 120Z')+HILL+G)
+  +P('M112 205 C64 204 36 182 26 150 C58 176 96 170 126 164Z')
+  +R(118,226,36,54,12)+R(210,226,36,54,12)
+  +P('M232 172 C248 122 258 92 260 68 L308 80 C302 112 296 152 270 208Z')
+  +E(180,196,96,56)+E(296,66,44,30)
+  +C(146,184,13)+C(188,208,11)+C(206,172,9)
+  +P('M120 152 L134 126 L150 146Z')+P('M158 144 L176 118 L192 142Z')+P('M200 146 L216 122 L230 150Z')
+  +eye(306,58,7)+L('M298 78 Q316 86 330 74')+K(332,60,2)},
+{id:'teddy',cat:'cartoons',name:'Teddy',art:
+  S(HILL+G+E(336,84,28,34)+P('M330 118 L342 118 L336 108Z')+E(64,70,24,30)+P('M58 100 L70 100 L64 92Z'))+L('M336 118 C330 160 310 180 288 196 M64 100 C70 150 90 176 114 194')
+  +E(126,206,22,42,26)+E(274,206,22,42,-26)
+  +E(158,274,30,18)+E(242,274,30,18)+C(158,274,9)+C(242,274,9)
+  +E(200,222,64,60)+E(200,230,36,38)
+  +C(144,66,27)+C(256,66,27)+C(144,66,12)+C(256,66,12)
+  +C(200,108,66)+E(200,130,27,21)
+  +P('M200 172 L172 158 V188Z')+P('M200 172 L228 158 V188Z')+C(200,172,9)
+  +eye(174,98,8)+eye(226,98,8)+K(200,122,9,6)+L('M200 128 V136 M188 138 Q200 148 212 138')},
+{id:'monster',cat:'cartoons',name:'Monster',art:
+  NIGHT+S(G)+E(98,182,16,38,22)+E(302,182,16,38,-22)
+  +P('M148 92 L126 38 L174 76Z')+P('M252 92 L274 38 L226 76Z')
+  +P('M108 252 C88 150 118 68 200 68 C282 68 312 150 292 252 Q270 270 246 252 Q224 270 200 252 Q176 270 154 252 Q130 270 108 252Z')
+  +C(200,132,38)+C(200,132,19)+K(200,132,9)+'<circle class="xw" cx="204" cy="128" r="3"/>'
+  +P('M148 192 Q200 244 252 192Z')+P('M172 194 L183 212 L194 194Z')+P('M206 194 L217 212 L228 194Z')
+  +C(138,158,10)+C(264,164,8)+C(146,224,7)+C(258,222,9)},
+{id:'car',cat:'cartoons',name:'Car',art:
+  S(SUN(66,60)+CLOUD(236,58)+HILL+TREE(40,252)+R(-5,250,410,60))+L('M20 276 h50 M110 276 h50 M200 276 h50 M290 276 h50')
+  +P('M56 204 Q56 170 90 166 L124 166 C138 122 164 104 200 104 H240 C276 104 296 130 306 166 H322 Q348 170 348 204 V228 H56Z')
+  +P('M142 166 C152 136 170 122 198 122 V166Z')+P('M212 122 H240 C264 122 280 140 290 166 H212Z')
+  +E(338,192,8,12)+R(60,206,22,12,5)+R(52,222,300,12,6)
+  +C(126,230,31)+C(286,230,31)+C(126,230,13)+C(286,230,13)
+  +L('M205 176 V216 M218 184 h16')}
+];
+
+var COLORS=[
+ ['#e5383b','Red'],['#f06292','Pink'],['#fb8c00','Orange'],
+ ['#fdd835','Yellow'],['#ffcc99','Peach'],['#9ccc65','Light green'],
+ ['#2e9e48','Green'],['#00a99d','Teal'],['#4fc3f7','Sky blue'],
+ ['#1e56c8','Blue'],['#8e24aa','Purple'],['#b39ddb','Lavender'],
+ ['#8d5a3b','Brown'],['#d7a86e','Sand'],['#9e9e9e','Grey'],
+ ['#2b2b2b','Black'],['#fff6d8','Cream'],['#ffffff','White']
+];
+
+/* ---------- storage (kept safe if not available) ---------- */
+var fills={}, soundOn=true;
+try{fills=JSON.parse(localStorage.getItem('lp_fills2')||'{}')||{};soundOn=localStorage.getItem('lp_snd')!=='0'}catch(e){}
+function save(){try{localStorage.setItem('lp_fills2',JSON.stringify(fills))}catch(e){}}
+
+/* ---------- sound ---------- */
+var actx=null;
+function tone(f,t,d,v){
+  if(!soundOn)return;
+  try{
+    if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC()}
+    if(actx.state==='suspended')actx.resume();
+    var o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime+(t||0);
+    o.type='sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+d);
+    g.gain.setValueAtTime(v||.25,n);g.gain.exponentialRampToValueAtTime(.001,n+d);
+    o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02);
+  }catch(e){}
+}
+function say(t){
+  if(!soundOn)return;
+  try{
+    if(window.Android&&Android.speak){Android.speak(t);return}
+    if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u)}
+  }catch(e){}
+}
+
+/* ---------- drawing helpers ---------- */
+function isPart(el){var c=el.getAttribute('class')||'';return !(c==='xl'||c==='xf'||c==='xw'||c==='sh')}
+function parts(svg){var all=svg.querySelectorAll('*'),out=[],i;for(i=0;i<all.length;i++){if(isPart(all[i]))out.push(all[i])}return out}
+function svgFor(pic,f){
+  var s='<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect class="bg" x="-5" y="-5" width="410" height="310"/>'+pic.art+'</svg>';
+  var box=document.createElement('div');box.innerHTML=s;
+  var svg=box.firstChild,p=parts(svg),i,sh;
+  /* every shape gets a soft light-and-shadow layer that appears once it is coloured */
+  for(i=0;i<p.length;i++){
+    sh=p[i].cloneNode(false);sh.setAttribute('class','sh');
+    sh.style.fill=i===0?'url(#lpSky)':'url(#lpShade)';
+    if(i===0)sh.style.stroke='none';
+    p[i].parentNode.insertBefore(sh,p[i].nextSibling);
+    p[i]._sh=sh;p[i].setAttribute('data-i',i);
+  }
+  paintAll(svg,f);
+  return svg;
+}
+function setFill(el,c){el.style.fill=c||'';if(el._sh)el._sh.style.opacity=(c&&c!=='#ffffff')?1:0}
+function paintAll(svg,f){var p=parts(svg),i;for(i=0;i<p.length;i++)setFill(p[i],f&&f[i])}
+
+/* ---------- home ---------- */
+var $=function(id){return document.getElementById(id)};
+var curCat='fruits',cur=null,curSvg=null,color=COLORS[0][0],hist=[],cheered=false;
+
+function buildCats(){
+  CATS.forEach(function(c){
+    var b=document.createElement('button');b.className='cat';b.id='cat_'+c.id;
+    b.innerHTML='<span class="em">'+c.em+'</span><span>'+c.name+'</span>';
+    b.style.color=c.col;
+    b.onclick=function(){tone(520,0,.12);say(c.name);showCat(c.id)};
+    $('cats').appendChild(b);
+  });
+}
+function showCat(id){
+  curCat=id;
+  CATS.forEach(function(c){$('cat_'+c.id).className='cat'+(c.id===id?' on':'')});
+  var g=$('grid');g.innerHTML='';
+  PICS.forEach(function(p){
+    if(p.cat!==id)return;
+    var b=document.createElement('button');b.className='card';
+    b.appendChild(svgFor(p,fills[p.id]));
+    var s=document.createElement('span');s.textContent=p.name;b.appendChild(s);
+    b.onclick=function(){openPic(p)};
+    g.appendChild(b);
+  });
+  $('gridwrap').scrollTop=0;
+}
+
+/* ---------- paint ---------- */
+function buildPalette(){
+  COLORS.forEach(function(c,i){
+    var b=document.createElement('button');b.className='sw'+(i===0?' on':'');b.style.background=c[0];
+    b.setAttribute('aria-label',c[1]);
+    b.onclick=function(){
+      color=c[0];
+      var s=document.querySelectorAll('.sw'),k;for(k=0;k<s.length;k++)s[k].className='sw';
+      b.className='sw on';tone(400+i*45,0,.1);say(c[1]);
+    };
+    $('palette').appendChild(b);
+  });
+}
+function fit(){
+  var st=$('stage'),w=st.clientWidth-22,h=st.clientHeight-30,cw=w,ch=w*3/4;
+  if(ch>h){ch=h;cw=h*4/3}
+  var c=$('canvas');c.style.width=cw+'px';c.style.height=ch+'px';
+  c.style.left=((st.clientWidth-cw)/2)+'px';c.style.top=((st.clientHeight-ch)/2-5)+'px';
+}
+function openPic(p){
+  cur=p;hist=[];cheered=isDone(p);
+  $('home').className='screen hidden';$('paint').className='screen';
+  var c=$('canvas');c.innerHTML='';
+  curSvg=svgFor(p,fills[p.id]);curSvg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  c.appendChild(curSvg);fit();
+  tone(660,0,.15);say(p.name);
+}
+function isDone(p){
+  var f=fills[p.id];if(!f)return false;
+  var ps=parts(curSvg&&cur===p?curSvg:svgFor(p)),i;
+  for(i=1;i<ps.length;i++){if(ps[i].getAttribute('class')==='s')continue;if(!f[i]||f[i]==='#ffffff')return false}
+  return true;
+}
+function sparkle(x,y,c){
+  var i,d,a,r;
+  for(i=0;i<7;i++){
+    d=document.createElement('div');d.className='spark';d.style.left=x+'px';d.style.top=y+'px';
+    d.style.background=(i%2||c==='#ffffff')?'#fff':c;d.style.boxShadow='0 0 6px rgba(255,255,255,.9)';
+    $('paint').appendChild(d);a=i/7*6.283;r=40+Math.random()*30;
+    try{d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*r)+'px,'+(Math.sin(a)*r)+'px) scale(.2)',opacity:0}],{duration:480,easing:'ease-out'})}catch(e){}
+    (function(n){setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},470)})(d);
+  }
+}
+function tap(e){
+  var t=e.target;if(!t||!t.getAttribute)return;
+  var i=t.getAttribute('data-i');if(i===null||!cur)return;
+  e.preventDefault();
+  i=+i;var f=fills[cur.id]||(fills[cur.id]=[]);
+  if((f[i]||'#ffffff')===color)return;
+  hist.push([i,f[i]||'']);if(hist.length>200)hist.shift();
+  f[i]=color;setFill(t,color);save();
+  if(e.clientX!==undefined)sparkle(e.clientX,e.clientY,color);
+  tone(500+Math.random()*300,0,.12);
+  if(!cheered&&isDone(cur)){cheered=true;party()}
+  if(color==='#ffffff')cheered=false;
+}
+function undo(){
+  if(!hist.length||!cur)return;
+  var h=hist.pop();
+  if(h[0]==='all'){fills[cur.id]=h[1]}else{fills[cur.id][h[0]]=h[1]}
+  paintAll(curSvg,fills[cur.id]);save();cheered=isDone(cur);tone(300,0,.12);
+}
+function clean(){
+  if(!cur)return;
+  hist.push(['all',(fills[cur.id]||[]).slice()]);
+  fills[cur.id]=[];paintAll(curSvg,[]);save();cheered=false;tone(250,0,.2);
+}
+function step(d){
+  var list=PICS.filter(function(p){return p.cat===cur.cat}),i=list.indexOf(cur);
+  openPic(list[(i+d+list.length)%list.length]);
+}
+function goHome(){
+  $('party').innerHTML='';
+  $('paint').className='screen hidden';$('home').className='screen';
+  cur=null;curSvg=null;showCat(curCat);tone(440,0,.12);
+}
+function party(){
+  var box=$('party'),i,b,cs=['#e5383b','#fdd835','#43a047','#1e88e5','#f06292','#fb8c00','#8e24aa'];
+  box.innerHTML='<div id="bravo">⭐ Well done! ⭐</div>';
+  for(i=0;i<46;i++){
+    b=document.createElement('div');b.className='bit';
+    b.style.left=(Math.random()*100)+'%';b.style.background=cs[i%cs.length];
+    b.style.animationDelay=(Math.random()*.9)+'s';
+    if(i%3===0)b.style.borderRadius='50%';
+    box.appendChild(b);
+  }
+  [523,659,784,1047].forEach(function(f,k){tone(f,k*.14,.3,.3)});
+  setTimeout(function(){say('Well done!')},300);
+  setTimeout(function(){if(cheered)box.innerHTML=''},3700);
+}
+/* Android back button: returns true when the page handled it */
+window.onBack=function(){if(cur){goHome();return true}return false};
+
+/* ---------- start ---------- */
+buildCats();buildPalette();showCat(curCat);
+$('canvas').addEventListener(window.PointerEvent?'pointerdown':'touchstart',tap,false);
+if(!window.PointerEvent)$('canvas').addEventListener('mousedown',tap,false);
+$('bHome').onclick=goHome;$('bUndo').onclick=undo;$('bClean').onclick=clean;
+$('bPrev').onclick=function(){step(-1)};$('bNext').onclick=function(){step(1)};
+function sndIcon(){$('snd').textContent=soundOn?'🔊':'🔇'}
+$('snd').onclick=function(){soundOn=!soundOn;try{localStorage.setItem('lp_snd',soundOn?'1':'0')}catch(e){}sndIcon();tone(600,0,.12)};
+sndIcon();
+window.addEventListener('resize',function(){if(cur)fit()});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+</script>
+</body>
+</html>

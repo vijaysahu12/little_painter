@@ -1,0 +1,18 @@
+# signing key and passwords - never commit
+*.keystore
+*.jks
+keystore.properties
+# build output
+*.apk
+*.aab
+*.idsig
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# local files
+*.log
+phone_*.png
+_old/
+Claude outputs/
+.DS_Store

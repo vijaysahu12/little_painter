@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+// Signing details live in ../keystore.properties (not committed to git)
+def ksFile = rootProject.file('../keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) { ksFile.withInputStream { ks.load(it) } }
+
+android {
+    namespace 'com.littlepainter.kids'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.littlepainter.kids'
+        minSdk 23
+        targetSdk 36
+        versionCode 3
+        versionName '2.1'
+    }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file('../' + ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.release : null
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
