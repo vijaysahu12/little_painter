@@ -14,14 +14,18 @@ button{font:inherit;border:0;padding:0;margin:0;background:none;color:inherit;cu
 
 /* ---------- home ---------- */
 #home{background:linear-gradient(#8fd3ff,#e9f8ff 60%,#c9f0b0)}
-#cats{width:23%;max-width:200px;min-width:120px;background:linear-gradient(160deg,#ffb347,#ff7f50);display:flex;flex-direction:column;
-  padding:1.5vh 1.6vw 2.5vh;border-radius:0 28px 28px 0;box-shadow:4px 0 0 #e17f1c}
-#cats .cat{margin-top:2.2vh}
-.logo{font-size:3.6vh;font-weight:bold;color:#fff;text-align:center;line-height:1.1;padding:.5vh 0 1vh;text-shadow:0 2px 0 #c96a0c}
-.cat{flex:1;min-height:0;display:flex;align-items:center;border-radius:20px;background:#fff7e0;
-  padding:0 1vw;font-size:3.6vh;font-weight:bold;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .1s}
-.cat .em{font-size:6.5vh;margin-right:.8vw;line-height:1}
-.cat.on{background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 0 3px #fff,0 0 0 7px #e5383b}
+#cats{width:46vh;max-width:28vw;min-width:150px;flex:none;background:linear-gradient(170deg,#ffbe5c,#ff7f50);display:flex;flex-direction:column;
+  padding:1.6vh 2vh 2.4vh;border-radius:0 4vh 4vh 0;box-shadow:.6vh 0 0 #e17f1c,1.4vh 0 3vh rgba(0,0,0,.12)}
+.chead{display:flex;align-items:center;flex:none;padding:0 .4vh 1.2vh;border-bottom:.4vh solid rgba(255,255,255,.45);margin-bottom:.4vh}
+.logo{flex:1;min-width:0;font-size:3.5vh;font-weight:bold;color:#fff;line-height:1.1;padding-left:1.4vh;text-shadow:0 .3vh 0 #c96a0c}
+#cats .cat{margin-top:1.5vh}
+.cat{flex:1;min-height:0;max-height:13.5vh;display:flex;align-items:center;border-radius:2.6vh;background:#fff7e0;text-align:left;
+  padding:0 1.4vh;font-size:3.7vh;font-weight:bold;box-shadow:0 .6vh 0 rgba(0,0,0,.16);transition:transform .1s,background .15s}
+.cat .em{flex:none;width:8.6vh;height:8.6vh;max-height:86%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:5.2vh;line-height:1;margin-right:1.6vh;box-shadow:inset 0 0 0 .35vh rgba(0,0,0,.06)}
+.cat span+span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat.on{background:#fff;box-shadow:0 .6vh 0 rgba(0,0,0,.2),inset 0 0 0 .7vh currentColor}
+.cat.on .em{background:#fff3d6}
 .cat:active{transform:scale(.96)}
 #snd{position:absolute;right:1.5vw;right:calc(1.5vw + env(safe-area-inset-right));top:1.5vh;width:9vh;height:9vh;border-radius:50%;background:#fff;font-size:5vh;
   box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:2}
@@ -82,7 +86,7 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 #goPaint{color:#e5383b;border:1vh solid #ffb347}
 #goGames{color:#1e56c8;border:1vh solid #7cc4ff}
 .backb{position:absolute;left:2vh;left:calc(2vh + env(safe-area-inset-left));top:1.5vh;z-index:2}
-#hBack{flex:none;align-self:center;width:8vh;height:8vh;min-width:40px;min-height:40px;font-size:4.6vh}
+#hBack{flex:none;width:8.6vh;height:8.6vh;min-width:0;min-height:0;font-size:4.8vh}
 #glist{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding-bottom:5vh}
 .gcard{width:52vh;height:56vh;border-radius:32px;background:linear-gradient(#1d6b6b,#0f3d4a);display:flex;flex-direction:column;align-items:center;justify-content:center;
   color:#fff;font-size:6vh;font-weight:bold;box-shadow:0 8px 0 rgba(0,0,0,.2),0 16px 26px rgba(40,90,140,.3);border:1vh solid #fff;transition:transform .1s}
@@ -124,10 +128,28 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
   padding:2vh 7vh;border-radius:99px;box-shadow:0 6px 0 #2b6e2f,0 0 0 .8vh #fff}
 #sNext:active{transform:translate(-50%,-50%) scale(.94)}
 
+/* ---------- numbers: trace 1 to 10 ---------- */
+#trace{background:radial-gradient(circle at 40% 30%,#ffe9a8,#ffb347)}
+#ttools{width:11vh;min-width:54px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:1vh 0}
+#tleft{width:42vh;max-width:26vw;flex:none;display:flex;align-items:center;justify-content:center;padding:2vh 0 2vh 1vh}
+#tcard{width:100%;background:#fff;border-radius:4vh;padding:2vh 2vh 2.4vh;box-shadow:0 .8vh 0 rgba(0,0,0,.16),0 1.6vh 3vh rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center}
+#tbig{width:74%;aspect-ratio:1/1}
+#tbig svg,#tcanvas svg{display:block;width:100%;height:100%}
+#tword{font-size:6.6vh;font-weight:bold;color:#e5383b;line-height:1.1;padding:.5vh 0 1vh}
+#tcount{font-size:3.9vh;line-height:1.25;display:grid;grid-template-columns:repeat(5,1.3em);justify-content:center;text-align:center}
+#tstage{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:2vh 1vh}
+#tcanvas{width:88vh;max-width:100%;aspect-ratio:1/1;background:#fff;border-radius:16px;border:7px solid #d9a066;touch-action:none;overflow:hidden;
+  box-shadow:0 0 0 3px #a8703a,0 8px 0 rgba(0,0,0,.2),0 14px 24px rgba(0,0,0,.25)}
+#ndot{fill:#fff;stroke:#43a047;stroke-width:6;pointer-events:none;animation:blink .9s infinite}
+@keyframes blink{50%{opacity:.3}}
+#tpal{width:37vh;width:calc(37vh + env(safe-area-inset-right));min-width:156px;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;
+  padding:1vh 1vh;padding-right:calc(1vh + env(safe-area-inset-right));background:#fff;border-radius:28px 0 0 28px;box-shadow:-4px 0 0 rgba(0,0,0,.12)}
+#tparty{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
+
 @media (orientation:portrait){
   #home,#paint{flex-direction:column}
   #cats{width:auto;max-width:none;flex-direction:row;flex-wrap:wrap;border-radius:0 0 24px 24px;padding:1vh 2vw}
-  .logo{width:100%;font-size:3vh}
+  .chead{width:100%;border:0}
   #cats .cat{margin:0 1%;height:9vh;flex:1;font-size:0;justify-content:center}
   .cat .em{font-size:5vh;margin:0}
   .card{width:48%}
@@ -162,7 +184,7 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 </div>
 
 <div id="home" class="screen hidden">
-  <aside id="cats"><button class="tool" id="hBack" aria-label="Back">🏠</button><div class="logo">🎨 Little Painter</div></aside>
+  <aside id="cats"><div class="chead"><button class="tool" id="hBack" aria-label="Back">🏠</button><div class="logo">Little Painter</div></div></aside>
   <div id="gridwrap"><div id="grid"></div></div>
 </div>
 
@@ -200,6 +222,19 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
   <div id="stage"><div id="canvas"></div></div>
   <aside id="palette"></aside>
   <div id="party"></div>
+</div>
+
+<div id="trace" class="screen hidden">
+  <aside id="ttools">
+    <button class="tool" id="tHome" aria-label="Home">🏠</button>
+    <button class="tool" id="tClean" aria-label="Clean">🧽</button>
+    <button class="tool" id="tPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="tool" id="tNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#43a047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </aside>
+  <div id="tleft"><div id="tcard"><div id="tbig"></div><div id="tword"></div><div id="tcount"></div></div></div>
+  <div id="tstage"><div id="tcanvas"></div></div>
+  <aside id="tpal"></aside>
+  <div id="tparty"></div>
 </div>
 
 <script>
@@ -241,7 +276,8 @@ var CATS=[
  {id:'animals',name:'Animals',em:'🐶', col:'#2e9e48'},
  {id:'birds',  name:'Birds',  em:'🐦', col:'#1e88e5'},
  {id:'cartoons',name:'Cartoons',em:'🤖',col:'#8e24aa'},
- {id:'abc',name:'ABC',em:'🔤',col:'#fb8c00',say:'Alphabets'}
+ {id:'abc',name:'ABC',em:'🔤',col:'#fb8c00',say:'Alphabets'},
+ {id:'num',name:'123',em:'🔢',col:'#00897b',say:'Numbers'}
 ];
 
 var BAN='M80 90 C70 215 220 295 345 182 L328 158 C250 202 160 166 130 80Z',BANS='M82 92 L128 80 L122 58 L86 66Z',BANT='M345 182 L328 158 L340 148 L358 170Z';
@@ -615,6 +651,7 @@ function showCat(id){
   curCat=id;
   CATS.forEach(function(c){$('cat_'+c.id).className='cat'+(c.id===id?' on':'')});
   var g=$('grid');g.innerHTML='';
+  if(id==='num'){numCards(g);$('gridwrap').scrollTop=0;return}
   PICS.forEach(function(p){
     if(p.cat!==id)return;
     var b=document.createElement('button');b.className='card';
@@ -633,7 +670,7 @@ function buildPalette(){
     b.setAttribute('aria-label',c[1]);
     b.onclick=function(){
       color=c[0];
-      var s=document.querySelectorAll('.sw'),k;for(k=0;k<s.length;k++)s[k].className='sw';
+      var s=document.querySelectorAll('#palette .sw'),k;for(k=0;k<s.length;k++)s[k].className='sw';
       b.className='sw on';tone(400+i*45,0,.1);say(c[1]);
     };
     $('palette').appendChild(b);
@@ -720,8 +757,8 @@ function party(){
 /* ---------- screens ---------- */
 var scr='start';
 function show(id){
-  ['start','home','paint','games','levels','sort'].forEach(function(n){$(n).className='screen'+(n===id?'':' hidden')});
-  scr=id;$('snd').className=(id==='paint'||id==='sort')?'hidden':'';
+  ['start','home','paint','games','levels','sort','trace'].forEach(function(n){$(n).className='screen'+(n===id?'':' hidden')});
+  scr=id;$('snd').className=(id==='paint'||id==='sort'||id==='trace')?'hidden':'';
 }
 
 /* ---------- colour sort game ---------- */
@@ -920,9 +957,131 @@ function buildGames(){
   $('glist').appendChild(b);
 }
 
+
+/* ---------- numbers: trace 1 to 10 with a finger ----------
+   Each number is one or more strokes, in the order and direction a person writes them. */
+var NUMS=[null,
+ {w:'One',  s:['M118 84 L156 46 L156 256']},
+ {w:'Two',  s:['M94 98 C98 38 206 34 206 100 C206 150 122 198 92 256 L214 256']},
+ {w:'Three',s:['M94 72 C130 30 212 44 206 100 C202 136 162 148 140 148 C176 148 216 166 212 206 C208 266 120 270 90 226']},
+ {w:'Four', s:['M124 46 L92 178 L220 178','M182 62 L182 256']},
+ {w:'Five', s:['M112 46 L100 136 C140 110 212 126 210 190 C208 260 122 270 90 226','M112 46 L208 46']},
+ {w:'Six',  s:['M196 54 C130 50 92 130 96 196 C100 266 200 270 206 200 C210 138 120 136 98 186']},
+ {w:'Seven',s:['M90 46 L212 46 L130 256']},
+ {w:'Eight',s:['M190 78 C172 34 100 40 106 96 C112 142 200 150 200 206 C200 268 100 268 100 206 C100 150 196 142 190 78']},
+ {w:'Nine', s:['M200 98 C196 36 100 40 100 100 C100 160 196 160 200 98 L200 196 C200 250 142 266 106 236']},
+ {w:'Ten',  s:['M60 84 L98 46 L98 256','M208 46 C140 46 140 256 208 256 C274 256 274 46 208 46'],sw:30}
+];
+var nDone={};try{nDone=JSON.parse(localStorage.getItem('lp_num')||'{}')||{}}catch(e){}
+var nCur=1,nK=0,nPi=0,nPts=[],nLen=[],nEls=[],nCols=[],nFin=false,nDown=false,tColor=COLORS[0][0];
+function numSvg(n,cols,wide){
+  var N=NUMS[n],w=N.sw||36,o='<svg class="num" viewBox="'+(wide?'-50 0 400 300':'0 0 300 300')+'">';
+  N.s.forEach(function(d,i){o+='<path d="'+d+'" fill="none" stroke="'+(cols&&cols[i]?cols[i]:'#d5dbe4')+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'});
+  return o+'</svg>';
+}
+function numCards(g){
+  var n;for(n=1;n<=10;n++)(function(n){
+    var b=document.createElement('button'),s=document.createElement('span');b.className='card';
+    b.innerHTML=numSvg(n,nDone[n],true);s.textContent=n+'  '+NUMS[n].w;b.appendChild(s);
+    b.onclick=function(){openNum(n)};g.appendChild(b);
+  })(n);
+}
+function openNum(n){
+  var N=NUMS[n],w=N.sw||36,o='<svg class="num" viewBox="0 0 300 300">',st='',i;
+  nCur=n;nK=0;nPi=0;nFin=false;nDown=false;nCols=[];
+  N.s.forEach(function(d){o+='<path d="'+d+'" fill="none" stroke="#e3e7ee" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'});
+  N.s.forEach(function(d){o+='<path class="nink" d="'+d+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'});
+  N.s.forEach(function(d){o+='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="1 13" stroke-linecap="round"/>'});
+  $('tcanvas').innerHTML=o+'<circle id="ndot" r="13"/></svg>';
+  nEls=[].slice.call($('tcanvas').querySelectorAll('.nink'));nPts=[];nLen=[];
+  nEls.forEach(function(p){
+    var len=p.getTotalLength(),a=[],x,q;
+    for(x=0;x<len;x+=3){q=p.getPointAtLength(x);a.push([q.x,q.y])}
+    q=p.getPointAtLength(len);a.push([q.x,q.y]);
+    nPts.push(a);nLen.push(len);
+    p.style.strokeDasharray=len+' '+(len+w*2);p.style.strokeDashoffset=len;p.style.visibility='hidden';
+  });
+  $('tbig').innerHTML=numSvg(n,N.s.map(function(){return '#fb8c00'}));
+  $('tword').textContent=N.w;
+  for(i=0;i<n;i++)st+='<span>⭐</span>';$('tcount').innerHTML=st;
+  $('tparty').innerHTML='';
+  show('trace');placeDot();tone(660,0,.15);say(N.w);
+}
+function placeDot(){
+  var d=$('ndot');if(!d)return;
+  if(nFin){d.style.display='none';return}
+  d.setAttribute('cx',nPts[nK][nPi][0]);d.setAttribute('cy',nPts[nK][nPi][1]);
+}
+function traceAt(e){
+  if(nFin||scr!=='trace')return;
+  var svg=$('tcanvas').firstChild,r=svg.getBoundingClientRect(),
+      x=(e.clientX-r.left)/r.width*300,y=(e.clientY-r.top)/r.height*300,
+      a=nPts[nK],end=Math.min(a.length-1,nPi+22),best=-1,bd=1e9,i,d,p;
+  /* only the next little piece of the stroke can be filled, so the finger has to follow the writing direction */
+  for(i=nPi;i<=end;i++){d=Math.sqrt((a[i][0]-x)*(a[i][0]-x)+(a[i][1]-y)*(a[i][1]-y));if(d<bd){bd=d;best=i}}
+  if(bd>42||best<=nPi)return;
+  p=nEls[nK];nCols[nK]=tColor;p.style.stroke=tColor;p.style.visibility='visible';
+  if(Math.floor(best/7)!==Math.floor(nPi/7))tone(420+520*best/a.length,0,.07,.12);
+  nPi=best;p.style.strokeDashoffset=nLen[nK]*(1-nPi/(a.length-1));
+  if(nPi>=a.length-1){
+    nK++;nPi=0;vib('ok');tone(784,0,.15,.25);
+    if(nK>=nPts.length){numFinish();return}
+  }
+  placeDot();
+}
+function cheer(box,msg){
+  var i,b,cs=['#e5383b','#fdd835','#43a047','#1e88e5','#f06292','#fb8c00','#8e24aa'];
+  box.innerHTML='<div class="bravo">'+msg+'</div>';
+  for(i=0;i<46;i++){
+    b=document.createElement('div');b.className='bit';
+    b.style.left=(Math.random()*100)+'%';b.style.background=cs[i%cs.length];
+    b.style.animationDelay=(Math.random()*.9)+'s';
+    if(i%3===0)b.style.borderRadius='50%';
+    box.appendChild(b);
+  }
+  [523,659,784,1047].forEach(function(f,k){tone(f,.2+k*.14,.3,.3)});
+  setTimeout(function(){if(box.firstChild&&box.firstChild.className==='bravo')box.innerHTML=''},3800);
+}
+function numFinish(){
+  nFin=true;placeDot();
+  nDone[nCur]=nCols.slice();try{localStorage.setItem('lp_num',JSON.stringify(nDone))}catch(e){}
+  vib('win');cheer($('tparty'),'⭐ '+NUMS[nCur].w+'! ⭐');
+  var w=NUMS[nCur].w;setTimeout(function(){say(w+'! Well done!')},500);
+}
+function numHome(){$('tparty').innerHTML='';show('home');showCat('num');tone(440,0,.12)}
+function buildTPal(){
+  COLORS.forEach(function(c){
+    if(c[0]==='#ffffff'||c[0]==='#fff6d8')return;
+    var b=document.createElement('button');b.className='sw'+(c[0]===tColor?' on':'');b.style.backgroundColor=c[0];
+    b.onclick=function(){
+      tColor=c[0];[].forEach.call($('tpal').children,function(x){x.className='sw'});b.className='sw on';
+      tone(600,0,.1);say(c[1]);
+    };
+    $('tpal').appendChild(b);
+  });
+}
+function initTrace(){
+  var c=$('tcanvas');
+  if(window.PointerEvent){
+    c.addEventListener('pointerdown',function(e){e.preventDefault();nDown=true;traceAt(e)},false);
+    c.addEventListener('pointermove',function(e){if(nDown)traceAt(e)},false);
+    window.addEventListener('pointerup',function(){nDown=false},false);
+    window.addEventListener('pointercancel',function(){nDown=false},false);
+  }else{
+    c.addEventListener('touchstart',function(e){e.preventDefault();traceAt(e.touches[0])},false);
+    c.addEventListener('touchmove',function(e){e.preventDefault();traceAt(e.touches[0])},false);
+  }
+  $('tHome').onclick=numHome;
+  $('tClean').onclick=function(){openNum(nCur)};
+  $('tPrev').onclick=function(){openNum(nCur>1?nCur-1:10)};
+  $('tNext').onclick=function(){openNum(nCur<10?nCur+1:1)};
+  buildTPal();
+}
+
 /* Android back button: returns true when the page handled it */
 window.onBack=function(){
   if(scr==='paint'){goHome();return true}
+  if(scr==='trace'){numHome();return true}
   if(scr==='sort'){openLevels();return true}
   if(scr==='levels'){show('games');return true}
   if(scr==='games'||scr==='home'){show('start');return true}
@@ -930,7 +1089,7 @@ window.onBack=function(){
 };
 
 /* ---------- start ---------- */
-buildCats();buildPalette();showCat(curCat);buildGames();
+buildCats();buildPalette();showCat(curCat);buildGames();initTrace();
 $('goPaint').onclick=function(){tone(520,0,.12);say('Painting');show('home')};
 $('goGames').onclick=function(){tone(520,0,.12);say('Games');show('games')};
 $('hBack').onclick=$('gBack').onclick=function(){tone(440,0,.12);show('start')};
