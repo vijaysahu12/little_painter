@@ -23,3 +23,5 @@ ios/build/
 ios/*.xcodeproj/xcuserdata/
 ios/*.xcodeproj/project.xcworkspace/xcuserdata/
 probe_ios.command
+.appstore/
+*.p8

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Little Painter</title>
+<title>Rainbow Champs</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;
@@ -166,6 +166,20 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
   #sort{flex-direction:column}
 }
 </style>
+<script>
+/* Squarer screens (iPad, 4:3 tablets): the layout is sized for wide phones, so shrink it to fit the width. */
+(function(){
+  function fitZoom(){
+    var r=window.innerWidth/window.innerHeight,z=Math.min(1,r/1.95),b=document.body;
+    if(!b)return;
+    if(z<0.999){b.style.zoom=z;b.style.width=(100/z)+'vw';b.style.height=(100/z)+'vh';}
+    else{b.style.zoom='';b.style.width='';b.style.height='';}
+    window.lpZoom=z<0.999?z:1;
+  }
+  document.addEventListener('DOMContentLoaded',fitZoom);
+  window.addEventListener('resize',fitZoom);
+})();
+</script>
 </head>
 <body>
 
@@ -176,7 +190,7 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 <button id="snd" aria-label="Sound">🔊</button>
 
 <div id="start" class="screen">
-  <div class="logo2">🎨 Little Painter</div>
+  <div class="logo2">🌈 Rainbow Champs</div>
   <div id="pick">
     <button class="big" id="goPaint"><span class="bem">🖌️</span><span>Painting</span></button>
     <button class="big" id="goGames"><span class="bem">🎮</span><span>Games</span></button>
@@ -184,7 +198,7 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 </div>
 
 <div id="home" class="screen hidden">
-  <aside id="cats"><div class="chead"><button class="tool" id="hBack" aria-label="Back">🏠</button><div class="logo">Little Painter</div></div></aside>
+  <aside id="cats"><div class="chead"><button class="tool" id="hBack" aria-label="Back">🏠</button><div class="logo">Rainbow Champs</div></div></aside>
   <div id="gridwrap"><div id="grid"></div></div>
 </div>
 
@@ -239,7 +253,7 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 
 <script>
 /* =====================================================================
-   Little Painter - tap-to-colour game for small kids.
+   Rainbow Champs - paint and play for kids.
    Every picture is plain SVG. Shapes WITHOUT a class can be coloured.
    Shapes with class xl (line), xf (black), xw (white dot) are details.
    To add a picture: add one entry to PICS below.
