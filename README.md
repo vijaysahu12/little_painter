@@ -10,11 +10,18 @@ no ads, no internet, no data collected.
 |---|---|
 | `android/` | Android Studio / Gradle project (package `com.littlepainter.kids`, min SDK 24, target SDK 36) |
 | `android/app/src/main/assets/index.html` | The whole game: HTML + JS + SVG pictures, shown in a full-screen WebView |
-| `android/app/src/main/java/.../MainActivity.java` | WebView host, text-to-speech bridge, back handling |
+| `android/app/src/main/java/.../MainActivity.java` | WebView host, text-to-speech bridge (English + Hindi), back handling, pause on background |
+| `ios/` | iOS SwiftUI + WKWebView wrapper that loads the same `index.html` |
+| `games/shooting_star/` | Source, tests and build script for the Shooting Star game (built into `index.html`; see its README) |
 | `store/` | Play Store listing text, icon, feature graphic, screenshots |
 | `docs/index.html` | Privacy policy (served by GitHub Pages) |
 | `build_play.command` | macOS: builds `LittlePainter.aab` + `LittlePainter.apk` and installs on a connected phone |
 | `install_on_phone.command` | macOS: installs `LittlePainter.apk` on a connected phone with adb |
+
+## Games
+
+Under **Games** there are two games: **Colour Sort** (50 levels) and **Shooting Star** (100 levels, three skill tracks,
+Endless and daily modes, ships, Parents' Zone with a daily play limit). See `games/shooting_star/README.md`.
 
 ## Build
 

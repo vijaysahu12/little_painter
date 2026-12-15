@@ -1,0 +1,62 @@
+<!-- ==================== SHOOTING STAR screens ==================== -->
+<div id="ssHome" class="screen hidden">
+  <button class="tool backb" id="ssHBack" aria-label="Back to games">🏠</button>
+  <div class="ssTop"><button class="ssPill" id="ssTrackPill" aria-label="Change player"></button><span class="ssPill" id="ssCoins" aria-label="Coins">🪙 0</span></div>
+  <div class="ssTitle">⭐ Shooting Star</div>
+  <div id="ssHomeBtns">
+    <button class="ssPlayB" id="ssGoPlay" aria-label="Play"><span>🚀</span><b data-t="play">Play</b></button>
+    <div class="ssSide">
+      <button class="ssMode" id="ssGoEndless" aria-label="Endless"><span>♾️</span><b data-t="endless">Endless</b></button>
+      <button class="ssMode" id="ssGoDaily" aria-label="Today's challenge"><span>📅</span><b data-t="daily">Today</b><i id="ssDailyMark"></i></button>
+      <button class="ssMode" id="ssGoShips" aria-label="Ships"><span>🛸</span><b data-t="ships">Ships</b></button>
+      <button class="ssMode" id="ssGoAch" aria-label="Trophies"><span>🏅</span><b data-t="ach">Trophies</b></button>
+    </div>
+  </div>
+  <button class="ssParentBtn" id="ssGoParent" aria-label="Parents' zone">👪 <span data-t="parents">Parents</span></button>
+</div>
+
+<div id="ssTrack" class="screen hidden">
+  <button class="tool backb" id="ssTBack" aria-label="Back">🏠</button>
+  <div class="ttl" data-t="pick">Who is playing today?</div>
+  <div id="ssTrackList"></div>
+</div>
+
+<div id="ssMap" class="screen hidden">
+  <button class="tool backb" id="ssMBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="ssTop"><span class="ssPill" id="ssMapStars">⭐ 0</span></div>
+  <div class="ttl" id="ssMapTtl">🚀</div>
+  <div id="ssMapWrap"><div id="ssMapList"></div></div>
+</div>
+
+<div id="ssPlay" class="screen hidden">
+  <canvas id="ssCv" role="img" aria-label="Shooting Star game"></canvas>
+  <div id="ssHud">
+    <button class="tool" id="ssPause" aria-label="Pause">⏸️</button>
+    <div id="ssStat"><div id="ssScore">0</div><div id="ssLives" aria-label="Lives"></div><div id="ssPow" aria-label="Power-ups"></div></div>
+  </div>
+  <div id="ssLive" aria-live="polite"></div>
+  <div id="ssTipLayer"></div>
+  <div id="ssOv" class="ssOver hidden"></div>
+</div>
+
+<div id="ssShips" class="screen hidden">
+  <button class="tool backb" id="ssSBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="ssTop"><span class="ssPill" id="ssCoins2">🪙 0</span></div>
+  <div class="ttl">🛸 <span data-t="ships">Ships</span></div>
+  <div id="ssShipList"></div>
+</div>
+
+<div id="ssAch" class="screen hidden">
+  <button class="tool backb" id="ssABack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="ttl">🏅 <span data-t="ach">Trophies</span></div>
+  <div id="ssAchList"></div>
+</div>
+
+<div id="ssParent" class="screen hidden">
+  <button class="tool backb" id="ssPBack" aria-label="Close parents' zone">✖️</button>
+  <div class="ttl">👪 Parents' Zone</div>
+  <div id="ssGate"></div>
+  <div id="ssPZ" class="hidden"></div>
+</div>
+
+<div id="ssBreak" class="ssOver hidden" role="dialog" aria-label="Break time"></div>

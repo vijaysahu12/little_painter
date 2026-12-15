@@ -2,8 +2,28 @@ import SwiftUI
 import WebKit
 import AVFoundation
 
+/// Which ways the screen may turn. Sideways everywhere, except Shooting Star which may also be upright.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    static var orientationLock: UIInterfaceOrientationMask = .landscape
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        AppDelegate.orientationLock
+    }
+
+    static func set(_ mask: UIInterfaceOrientationMask) {
+        orientationLock = mask
+        for scene in UIApplication.shared.connectedScenes {
+            guard let ws = scene as? UIWindowScene else { continue }
+            ws.windows.first?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+            ws.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { _ in }
+        }
+    }
+}
+
 @main
 struct LittlePainterApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
     var body: some Scene {
         WindowGroup {
             GameView()
@@ -17,9 +37,42 @@ struct LittlePainterApp: App {
 /// Speaks the words the game sends through window.Android.speak(text).
 final class Speaker: NSObject, WKScriptMessageHandler {
     private let synth = AVSpeechSynthesizer()
+    weak var web: WKWebView?
+
+    override init() {
+        super.init()
+        // Tell the page when the app goes to the background / comes back, so games pause and save.
+        NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.synth.stopSpeaking(at: .immediate)
+            self?.web?.evaluateJavaScript("window.onAppPause&&window.onAppPause()", completionHandler: nil)
+        }
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.web?.evaluateJavaScript("window.onAppResume&&window.onAppResume()", completionHandler: nil)
+        }
+    }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let text = message.body as? String, !text.isEmpty else { return }
+        if message.name == "stopSpeech" { synth.stopSpeaking(at: .immediate); return }
+        if message.name == "orient" {
+            AppDelegate.set(text == "any" ? [.landscape, .portrait] : .landscape)
+            return
+        }
+        if message.name == "speakLang" {
+            // body: {"t": text, "l": "hi-IN", "f": English fallback}
+            guard let data = text.data(using: .utf8),
+                  let obj = try? JSONSerialization.jsonObject(with: data) as? [String: String],
+                  let t = obj["t"] else { return }
+            let voice = AVSpeechSynthesisVoice(language: obj["l"] ?? "en-US")
+            let say = voice != nil ? t : (obj["f"] ?? t)
+            synth.stopSpeaking(at: .immediate)
+            let u = AVSpeechUtterance(string: say)
+            u.voice = voice ?? AVSpeechSynthesisVoice(language: "en-US")
+            u.rate = 0.42
+            u.pitchMultiplier = 1.15
+            synth.speak(u)
+            return
+        }
         if message.name == "haptic" {
             switch text {
             case "bad": UINotificationFeedbackGenerator().notificationOccurred(.error)
@@ -51,7 +104,7 @@ struct GameView: UIViewRepresentable {
         config.mediaTypesRequiringUserActionForPlayback = []
 
         // Same bridge name the Android app uses, so index.html is shared unchanged.
-        let bridge = "window.Android={speak:function(t){try{window.webkit.messageHandlers.speak.postMessage(String(t))}catch(e){}},vibrate:function(k){try{window.webkit.messageHandlers.haptic.postMessage(String(k))}catch(e){}},speakKid:function(t){try{window.webkit.messageHandlers.speakKid.postMessage(String(t))}catch(e){}}};"
+        let bridge = "window.Android={speak:function(t){try{window.webkit.messageHandlers.speak.postMessage(String(t))}catch(e){}},vibrate:function(k){try{window.webkit.messageHandlers.haptic.postMessage(String(k))}catch(e){}},speakKid:function(t){try{window.webkit.messageHandlers.speakKid.postMessage(String(t))}catch(e){}},speakLang:function(t,l,f){try{window.webkit.messageHandlers.speakLang.postMessage(JSON.stringify({t:String(t),l:String(l||'en-US'),f:String(f||'')}))}catch(e){}return true},stopSpeech:function(){try{window.webkit.messageHandlers.stopSpeech.postMessage('stop')}catch(e){}},setOrientation:function(m){try{window.webkit.messageHandlers.orient.postMessage(String(m))}catch(e){}}};"
         config.userContentController.addUserScript(
             WKUserScript(source: bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let noSelect = "var s=document.createElement('style');s.textContent='*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}';document.head.appendChild(s);"
@@ -60,6 +113,9 @@ struct GameView: UIViewRepresentable {
         config.userContentController.add(context.coordinator, name: "speak")
         config.userContentController.add(context.coordinator, name: "haptic")
         config.userContentController.add(context.coordinator, name: "speakKid")
+        config.userContentController.add(context.coordinator, name: "speakLang")
+        config.userContentController.add(context.coordinator, name: "stopSpeech")
+        config.userContentController.add(context.coordinator, name: "orient")
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.scrollView.isScrollEnabled = false
@@ -70,6 +126,7 @@ struct GameView: UIViewRepresentable {
         web.isOpaque = false
         web.backgroundColor = UIColor(red: 1.0, green: 0.62, blue: 0.26, alpha: 1)
 
+        context.coordinator.web = web
         if let url = Bundle.main.url(forResource: "index", withExtension: "html") {
             web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
         }
