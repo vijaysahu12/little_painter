@@ -1,6 +1,6 @@
 /* ---------- lessons ---------- */
 #rcLearn{flex-direction:column;align-items:center;background:linear-gradient(#8fd3ff,#e9f8ff 60%,#c9f0b0);padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
-#rcLearn .ttl{flex:none;padding-left:126px;padding-right:126px}
+#rcLearn .ttl{flex:none;display:flex;align-items:center;justify-content:center;min-height:max(60px,13vh);padding:0 118px}
 #rcLearnMsg{flex:none;margin:2px 0;font-size:20px;font-weight:bold;color:#3b2a8a;text-align:center}
 #rcLearnMsg:empty{display:none}
 #rcClasses{flex:none;display:flex;gap:10px;margin:0 0 8px}

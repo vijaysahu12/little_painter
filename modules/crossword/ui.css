@@ -1,6 +1,6 @@
 /* ---------- crossword ---------- */
 #rcCross{flex-direction:column;align-items:center;background:linear-gradient(#8fd3ff,#e9f8ff 60%,#c9f0b0);padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
-#rcCross .ttl{flex:none;padding-left:126px;padding-right:126px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rcCross .ttl{flex:none;display:flex;align-items:center;justify-content:center;min-height:max(60px,13vh);padding:0 118px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #rcCrossSnd{position:absolute;top:1.5vh;right:2vh;right:calc(2vh + env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.18);z-index:3}
 #rcCrossList{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:760px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start}
 #rcCrossList.hidden,#rcCrossPlay.hidden{display:none}

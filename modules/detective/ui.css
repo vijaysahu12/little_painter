@@ -1,6 +1,6 @@
 /* ---------- little detective ---------- */
 #rcDet{flex-direction:column;align-items:center;background:linear-gradient(#ffe6a7,#fff6e0 60%,#cdeac0);padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
-#rcDet .ttl{flex:none;padding-left:126px;padding-right:126px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rcDet .ttl{flex:none;display:flex;align-items:center;justify-content:center;min-height:max(60px,13vh);padding:0 118px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #rcDetSnd{position:absolute;top:1.5vh;right:2vh;right:calc(2vh + env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.18);z-index:3}
 #rcDetList{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start}
 #rcDetList.hidden,#rcDetPlay.hidden,#rcDetNext.hidden{display:none}
