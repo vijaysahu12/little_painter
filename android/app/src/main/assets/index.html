@@ -405,6 +405,17 @@ button.ssPill:active{transform:scale(.94)}
   #rcSettings .rcGrid{gap:6px;justify-content:space-between}
   #rcSettings .rcGrid .rcBtn{min-height:44px;font-size:15px;padding:0 9px}
 }
+
+/* drawn icons: they take the colour and size of the text beside them */
+.rcI{width:1.15em;height:1.15em;vertical-align:-.19em;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+i[data-ic]{display:inline-flex;line-height:0}
+.rcRound .rcI,.rcMute .rcI,#rcCrossSnd .rcI,#rcDetSnd .rcI{width:1.35em;height:1.35em;vertical-align:-.26em}
+#rcDetTitle .rcI{width:1.1em;height:1.1em;vertical-align:-.16em}
+.ssPrev .rcI{width:46%;height:46%;stroke-width:1.9}
+.tool .rcI,.tool i[data-ic]{width:60%;height:60%}
+.tool i[data-ic]{display:block;margin:auto}
+#snd .rcI{width:58%;height:58%}
 /* RC-SHELL-CSS-END */
 /* RC-QUIZ-CSS-BEGIN */
 /* ---------- homework ---------- */
@@ -618,7 +629,7 @@ button.ssPill:active{transform:scale(.94)}
 <radialGradient id="lpShade" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
 <linearGradient id="lpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
 </defs></svg>
-<button id="snd" aria-label="Sound">🔊</button>
+<button id="snd" aria-label="Sound"></button>
 
 <div id="start" class="screen">
   <div class="logo2">🌈 Rainbow Champs</div>
@@ -650,9 +661,9 @@ button.ssPill:active{transform:scale(.94)}
   <aside id="stools">
     <button class="rcBack" id="sBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
     <button class="tool" id="sUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5L3 11l6 6M3 11h11a6 6 0 0 1 0 12h-3" fill="none" stroke="#1e88e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button>
-    <button class="tool" id="sAgain" aria-label="Start again">🔄</button>
-    <button class="tool" id="sPlus" aria-label="Extra tube">➕</button>
-    <button class="tool rcMute" aria-label="Sound">🔊</button>
+    <button class="tool" id="sAgain" aria-label="Start again"><i data-ic="again"></i></button>
+    <button class="tool" id="sPlus" aria-label="Extra tube"><i data-ic="plus"></i></button>
+    <button class="tool rcMute" aria-label="Sound"></button>
   </aside>
   <div id="sarea"><div id="slabel">Level 1</div><div id="sboard"></div></div>
   <div id="sparty"></div>
@@ -662,10 +673,10 @@ button.ssPill:active{transform:scale(.94)}
   <aside id="tools">
     <button class="rcBack" id="bHome" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
     <button class="tool" id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5L3 11l6 6M3 11h11a6 6 0 0 1 0 12h-3" fill="none" stroke="#1e88e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button>
-    <button class="tool" id="bClean" aria-label="Clean">🧽</button>
+    <button class="tool" id="bClean" aria-label="Clean"><i data-ic="clean"></i></button>
     <button class="tool rcPic" id="bPrev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M10 17l-3 3 3 3M7 20h10"/></g></svg></button>
     <button class="tool rcPic" id="bNext" aria-label="Next picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M14 17l3 3-3 3M17 20H7"/></g></svg></button>
-    <button class="tool rcMute" aria-label="Sound">🔊</button>
+    <button class="tool rcMute" aria-label="Sound"></button>
   </aside>
   <div id="stage"><div id="canvas"></div></div>
   <aside id="palette"></aside>
@@ -675,10 +686,10 @@ button.ssPill:active{transform:scale(.94)}
 <div id="trace" class="screen hidden">
   <aside id="ttools">
     <button class="rcBack" id="tHome" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
-    <button class="tool" id="tClean" aria-label="Clean">🧽</button>
+    <button class="tool" id="tClean" aria-label="Clean"><i data-ic="clean"></i></button>
     <button class="tool rcPic" id="tPrev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M10 17l-3 3 3 3M7 20h10"/></g></svg></button>
     <button class="tool rcPic" id="tNext" aria-label="Next picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M14 17l3 3-3 3M17 20H7"/></g></svg></button>
-    <button class="tool rcMute" aria-label="Sound">🔊</button>
+    <button class="tool rcMute" aria-label="Sound"></button>
   </aside>
   <div id="tleft"><div id="tcard"><div id="tbig"></div><div id="tword"></div><div id="tcount"></div></div></div>
   <div id="tstage"><div id="tcanvas"></div></div>
@@ -751,22 +762,22 @@ button.ssPill:active{transform:scale(.94)}
 <!-- SS-HTML-END -->
 <!-- RC-SHELL-HTML-BEGIN -->
 <!-- shell: exit, settings, questions -->
-<button id="rcExit" class="rcTopBtn hidden" aria-label="Exit">✖ Exit</button>
-<button id="rcGear" class="rcRound" aria-label="Settings">⚙️</button>
+<button id="rcExit" class="rcTopBtn hidden" aria-label="Exit"><i data-ic="close"></i> Exit</button>
+<button id="rcGear" class="rcRound" aria-label="Settings"><i data-ic="gear"></i></button>
 <div id="rcSettings" class="rcOver hidden" role="dialog" aria-label="Settings">
   <div class="rcPanel">
     <div class="rcHead"><button class="rcBack" id="rcSetBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Settings</b></div>
-    <div class="rcRow"><span>🔊 Sound</span><button class="rcSwitch" id="rcSound"></button></div>
+    <div class="rcRow"><span><i data-ic="sound"></i> Sound</span><button class="rcSwitch" id="rcSound"></button></div>
     <div class="rcRow"><span>Volume</span><input type="range" id="rcVol" min="0" max="100" step="5" aria-label="Volume"><b id="rcVolN"></b></div>
-    <div class="rcRow"><span>🗣️ Read aloud</span><button class="rcSwitch" id="rcNarr"></button></div>
-    <div class="rcRow"><span>📳 Vibration</span><button class="rcSwitch" id="rcVib"></button></div>
+    <div class="rcRow"><span><i data-ic="speak"></i> Read aloud</span><button class="rcSwitch" id="rcNarr"></button></div>
+    <div class="rcRow"><span><i data-ic="buzz"></i> Vibration</span><button class="rcSwitch" id="rcVib"></button></div>
     <div class="rcNote">For grown-ups</div>
     <div class="rcGrid">
-      <button class="rcBtn plain" id="rcParents">👪 Parents' area</button>
-      <button class="rcBtn plain hidden" id="rcRate">⭐ Rate the app</button>
-      <button class="rcBtn plain" id="rcFeed">✉️ Feedback</button>
-      <button class="rcBtn plain" id="rcPriv">🔒 Privacy policy</button>
-      <span class="hidden" id="rcExitRow"><button class="rcBtn plain" id="rcExit2">✖ Exit app</button></span>
+      <button class="rcBtn plain" id="rcParents"><i data-ic="family"></i> Parents' area</button>
+      <button class="rcBtn plain hidden" id="rcRate"><i data-ic="star"></i> Rate the app</button>
+      <button class="rcBtn plain" id="rcFeed"><i data-ic="mail"></i> Feedback</button>
+      <button class="rcBtn plain" id="rcPriv"><i data-ic="lock"></i> Privacy policy</button>
+      <span class="hidden" id="rcExitRow"><button class="rcBtn plain" id="rcExit2"><i data-ic="close"></i> Exit app</button></span>
     </div>
   </div>
 </div>
@@ -779,7 +790,7 @@ button.ssPill:active{transform:scale(.94)}
 <div id="rcUpdate" class="rcOver hidden" role="dialog" aria-modal="true" aria-labelledby="rcUpT">
   <div class="rcBox"><h2 id="rcUpT">A new version is ready! 🎉</h2>
     <p>Ask a grown-up to update Rainbow Champs.</p>
-    <div class="rcBtns"><button class="rcBtn go" id="rcUpGo">⬇️ Update</button><button class="rcBtn plain" id="rcUpLater">Later</button></div>
+    <div class="rcBtns"><button class="rcBtn go" id="rcUpGo"><i data-ic="down"></i> Update</button><button class="rcBtn plain" id="rcUpLater">Later</button></div>
   </div>
 </div>
 
@@ -811,7 +822,7 @@ button.ssPill:active{transform:scale(.94)}
   <div class="rcqTop">
     <button class="rcBack" id="rcqBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
     <div class="rcqProgress"><b id="rcqCount"></b><span id="rcqDots"></span></div>
-    <button class="rcqMute rcMute" aria-label="Sound">🔊</button>
+    <button class="rcqMute rcMute" aria-label="Sound"></button>
   </div>
   <div id="rcqAsk">
     <p id="rcqText"></p>
@@ -825,7 +836,7 @@ button.ssPill:active{transform:scale(.94)}
   <div id="rcqDone" class="hidden">
     <div id="rcqStars"></div>
     <p id="rcqScore"></p>
-    <div class="rcBtns"><button class="rcBtn plain" id="rcqAgain">🔄 Try again</button><button class="rcBtn go" id="rcqTopics">📚 Topics</button></div>
+    <div class="rcBtns"><button class="rcBtn plain" id="rcqAgain"><i data-ic="again"></i> Try again</button><button class="rcBtn go" id="rcqTopics">📚 Topics</button></div>
   </div>
 </div>
 <!-- RC-QUIZ-HTML-END -->
@@ -853,7 +864,7 @@ button.ssPill:active{transform:scale(.94)}
     <div id="rcsDots"></div>
   </div>
   <div class="rcsSide">
-    <button class="rcsRound rcMute" aria-label="Sound">🔊</button>
+    <button class="rcsRound rcMute" aria-label="Sound"></button>
     <button class="rcsArrow" id="rcsNext" aria-label="Next picture">▶</button>
     <button class="rcsRound" id="rcsSay" aria-label="Read it again">🗣️</button>
   </div>
@@ -866,7 +877,7 @@ button.ssPill:active{transform:scale(.94)}
 <!-- crossword: a list of puzzles, then the grid with its clue and letters -->
 <div id="rcCross" class="screen hidden">
   <button class="rcBack rcCorner" id="rcCrossBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
-  <button id="rcCrossSnd" aria-label="Sound">🔊</button>
+  <button id="rcCrossSnd" class="rcMute" aria-label="Sound"></button>
   <div class="ttl" id="rcCrossTitle">✏️ Crossword</div>
   <div id="rcCrossList"></div>
   <div id="rcCrossPlay" class="hidden">
@@ -885,8 +896,8 @@ button.ssPill:active{transform:scale(.94)}
 <!-- little detective: a list of cases, then the picture with its clues and suspects -->
 <div id="rcDet" class="screen hidden">
   <button class="rcBack rcCorner" id="rcDetBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
-  <button id="rcDetSnd" aria-label="Sound">🔊</button>
-  <div class="ttl" id="rcDetTitle">🔍 Detective VJ</div>
+  <button id="rcDetSnd" class="rcMute" aria-label="Sound"></button>
+  <div class="ttl" id="rcDetTitle"><i data-ic="find"></i> Detective VJ</div>
   <div id="rcDetList"></div>
   <div id="rcDetPlay" class="hidden">
     <div id="rcDetStageBox"><div id="rcDetStage"></div></div>
@@ -2936,7 +2947,7 @@ function intro(){
   G.ov=true;
   var lvl=typeof G.L.id==='number'?T('levelWord')+' '+G.L.id:G.mode==='daily'?'📅 '+T('daily'):'♾️ '+T('endless');
   ov.innerHTML='<div class="ssBox" id="ssIntroBox"><p style="font-size:4vmin;margin:0">'+lvl+'</p><canvas id="ssIntroIcon" width="300" height="300"></canvas><div id="ssIntroTxt">'+L2(p)+'</div>'+
-    '<div class="ssRow"><button class="ssBtn go" id="ssIntroGo">▶ '+T('play')+'</button></div></div>';
+    '<div class="ssRow"><button class="ssBtn go" id="ssIntroGo">'+RC.icon('play')+' '+T('play')+'</button></div></div>';
   ov.className='ssOver';
   var ic=$('ssIntroIcon'),save2=cx,sW=W,sH=H,sS=S;cx=ic.getContext('2d');W=300;H=300;S=300;
   var smp=g.ob.type==='pattern'?{kind:'emoji',e:C.OB.pattern.want(g.ob,0)}:g.ob.type==='sequence'?{kind:'star',col:g.ob.seq[0]}:goalSample(g.ob)||{kind:'star',col:1};
@@ -2971,9 +2982,9 @@ function pauseGame(silent){
   G.paused=true;hush();musicOff();save();
   if(silent==='quiet')return;
   var ov=$('ssOv'),endless=G.mode==='endless';
-  ov.innerHTML='<div class="ssBox"><h2>⏸️ '+T('paused')+'</h2><div class="ssRow"><button class="ssBtn go" id="ssRes">▶ '+T('resume')+'</button></div>'+
-    '<div class="ssRow"><button class="ssBtn soft" id="ssRst">🔄 '+T('restart')+'</button>'+(endless?'<button class="ssBtn" id="ssFin">🏁 '+T('finish')+'</button>':'<button class="ssBtn" id="ssMapB">🗺️ '+T('map')+'</button>')+
-    '<button class="ssBtn grey" id="ssHomeB">🏠 '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+(soundOn?'🔊':'🔇')+'</button><button class="ssBtn grey" id="ssSet" aria-label="Settings">⚙️</button></div></div>';
+  ov.innerHTML='<div class="ssBox"><h2>'+RC.icon('pause')+' '+T('paused')+'</h2><div class="ssRow"><button class="ssBtn go" id="ssRes">'+RC.icon('play')+' '+T('resume')+'</button></div>'+
+    '<div class="ssRow"><button class="ssBtn soft" id="ssRst">'+RC.icon('again')+' '+T('restart')+'</button>'+(endless?'<button class="ssBtn" id="ssFin">'+RC.icon('flag')+' '+T('finish')+'</button>':'<button class="ssBtn" id="ssMapB">'+RC.icon('map')+' '+T('map')+'</button>')+
+    '<button class="ssBtn grey" id="ssHomeB">'+RC.icon('home')+' '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+RC.icon(soundOn?'sound':'mute')+'</button><button class="ssBtn grey" id="ssSet" aria-label="Settings">'+RC.icon('gear')+'</button></div></div>';
   ov.className='ssOver';ov.onclick=null;
   $('ssRes').onclick=resume;
   $('ssRst').onclick=function(){ov.className='ssOver hidden';G.paused=false;play(G.realL&&G.tut?G.realL:G.L,G.mode)};
@@ -2981,7 +2992,7 @@ function pauseGame(silent){
   else $('ssMapB').onclick=function(){leave();openMap()};
   $('ssHomeB').onclick=function(){leave();openHome()};
   $('ssSet').onclick=function(){RC.ui.openSettings()};
-  $('ssMute').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());this.textContent=soundOn?'🔊':'🔇';if(soundOn)tone(600,0,.12)};
+  $('ssMute').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());this.innerHTML=RC.icon(soundOn?'sound':'mute');if(soundOn)tone(600,0,.12)};
 }
 function resume(){if(overLimit()){showBreak();return}var ov=$('ssOv');ov.className='ssOver hidden';ov.innerHTML='';G.paused=false;G.last=performance.now();G.acc=0;G.touch=null;musicOn();startLoop()}
 function leave(){if(G.tut){G.tut=0;$('ssTipLayer').innerHTML=''}$('ssOv').className='ssOver hidden';stopLoop();hush();if(G.g&&G.g.state==='playing'&&G.mode==='endless'){var gg=G.g;C.recordEndless(ST,G.L.skillTrack,gg.score,gg.stats.good)}G.g=null;G.paused=false;save()}
@@ -3005,8 +3016,8 @@ function endAttempt(){
   ach.forEach(function(x){html+='<p>'+x.a.e+' '+(hi()?x.a.hi:x.a.en)+'</p>'});
   var next=null;
   if(G.mode==='classic'&&typeof L.id==='number'&&L.id<C.TRACKS[tid].last&&(sum.won||ST.skipped[L.id]))next=L.id+1;
-  html+='<div class="ssRow"><button class="ssBtn soft" id="ssAgain">🔄 '+T('replay')+'</button>'+(next?'<button class="ssBtn go" id="ssNext">▶ '+T('next')+'</button>':'')+
-    '<button class="ssBtn" id="ssToMap">'+(G.mode==='classic'?'🗺️ '+T('map'):'🏠 '+T('home'))+'</button></div>';
+  html+='<div class="ssRow"><button class="ssBtn soft" id="ssAgain">'+RC.icon('again')+' '+T('replay')+'</button>'+(next?'<button class="ssBtn go" id="ssNext">▶ '+T('next')+'</button>':'')+
+    '<button class="ssBtn" id="ssToMap">'+(G.mode==='classic'?RC.icon('map')+' '+T('map'):RC.icon('home')+' '+T('home'))+'</button></div>';
   if(adapt&&adapt.offerHelp&&!sum.won)html+='<div class="ssRow"><button class="ssBtn grey" id="ssHelp">🤝 '+T('help')+'</button><button class="ssBtn grey" id="ssSkip">⏭️ '+T('skip')+'</button></div>';
   html+='</div>';
   ov.innerHTML=html;ov.className='ssOver';ov.onclick=null;
@@ -3406,11 +3417,43 @@ RC.hush=function(){
   try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
   try{if(window.Android&&Android.stopSpeech)Android.stopSpeech()}catch(e){}
 };
+/* ---------- drawn icons ----------
+   One line each, drawn in the current text colour, so every control in the app
+   is the same family instead of a mix of the phone's emoji fonts. */
+var ICONS={
+  close:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  gear:'<circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="7.3"/><path d="M12 1.9v2.8M12 19.3v2.8M1.9 12h2.8M19.3 12h2.8M4.9 4.9l2 2M17.1 17.1l2 2M19.1 4.9l-2 2M6.9 17.1l-2 2"/>',
+  sound:'<path d="M4 9.3h3.3L12 5.2v13.6L7.3 14.7H4z" stroke-linejoin="round"/><path d="M15.6 9.4a3.8 3.8 0 010 5.2M18.3 6.8a7.5 7.5 0 010 10.4"/>',
+  mute:'<path d="M4 9.3h3.3L12 5.2v13.6L7.3 14.7H4z" stroke-linejoin="round"/><path d="M16 9.8l5 4.4M21 9.8l-5 4.4"/>',
+  speak:'<path d="M4 5.5h16v10H10l-5 4v-4H4z" stroke-linejoin="round"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/>',
+  buzz:'<rect x="8.4" y="3" width="7.2" height="18" rx="1.8"/><path d="M5 9v6M2.4 10.5v3M19 9v6M21.6 10.5v3"/>',
+  family:'<circle cx="8.6" cy="7.4" r="2.9"/><circle cx="16" cy="8.6" r="2.3"/><path d="M3.4 19.4c0-3.3 2.3-5.5 5.2-5.5s5.2 2.2 5.2 5.5M14.6 19.4c0-2.7 1.6-4.5 3.6-4.5s3.4 1.8 3.4 4.5"/>',
+  star:'<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z" stroke-linejoin="round"/>',
+  mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 7l8.2 5.6L20.2 7"/>',
+  lock:'<rect x="4.6" y="10.4" width="14.8" height="9.6" rx="2.4"/><path d="M7.8 10.4V8a4.2 4.2 0 018.4 0v2.4"/>',
+  down:'<path d="M12 4v10.4M7.8 11l4.2 4.2L16.2 11M5 19.4h14"/>',
+  home:'<path d="M3.6 11.2L12 4.2l8.4 7" stroke-linejoin="round"/><path d="M6.4 10.2v9.4h11.2v-9.4"/>',
+  find:'<circle cx="10.6" cy="10.6" r="5.9"/><path d="M14.9 14.9l5 5"/>',
+  again:'<path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20.4 3.4v4.2h-4.2" stroke-linejoin="round"/>',
+  plus:'<path d="M12 5.2v13.6M5.2 12h13.6"/>',
+  clean:'<rect x="3.2" y="12.6" width="13.4" height="7.4" rx="1.8" transform="rotate(-38 9.9 16.3)"/><path d="M9.6 10.2l5.6 5"/>',
+  pause:'<path d="M9.2 5.5v13M14.8 5.5v13" stroke-width="2.6"/>',
+  play:'<path d="M7.6 5.2l11 6.8-11 6.8z" stroke-linejoin="round"/>',
+  flag:'<path d="M6 21V4.2M6 5.2h11.6l-2.2 3.6 2.2 3.6H6" stroke-linejoin="round"/>',
+  map:'<path d="M3.4 6.4l5.8-2.2 5.6 2.2 5.8-2.2v13.4l-5.8 2.2-5.6-2.2-5.8 2.2z" stroke-linejoin="round"/><path d="M9.2 4.2v15.4M14.8 6.4v15.4"/>'
+};
+RC.icon=function(n){return '<svg class="rcI" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'};
+/* turn every <i data-ic="name"> inside root into its drawn icon */
+RC.paintIcons=function(root){
+  var all=(root||document).querySelectorAll('i[data-ic]'),i;
+  for(i=0;i<all.length;i++)all[i].innerHTML=RC.icon(all[i].getAttribute('data-ic'));
+};
+
 /* every mute button and the settings rows show the same state */
 function showSound(){
-  var icon=soundOn?'🔊':'🔇',i,all=document.querySelectorAll('.rcMute');
-  for(i=0;i<all.length;i++)all[i].textContent=icon;
-  if($('ssMute'))$('ssMute').textContent=icon;
+  var icon=RC.icon(soundOn?'sound':'mute'),i,all=document.querySelectorAll('.rcMute');
+  for(i=0;i<all.length;i++)all[i].innerHTML=icon;
+  if($('ssMute'))$('ssMute').innerHTML=icon;
   onOff('rcSound',soundOn);onOff('rcNarr',RC.settings.narration);onOff('rcVib',RC.settings.vibration);
   var n=soundOn?Math.round(RC.settings.volume*100):0;
   $('rcVol').value=n;$('rcVolN').textContent=n;
@@ -3589,7 +3632,7 @@ function wireSettings(){
   topButtons('start');
 }
 
-RC.init=function(){wireNav();wireSettings();wireGrownUps();wireUpdate();for(var i=0;i<RC.inits.length;i++)RC.inits[i]();soundChanged();RCReview.session(RC.store,Date.now())};
+RC.init=function(){RC.paintIcons();wireNav();wireSettings();wireGrownUps();wireUpdate();for(var i=0;i<RC.inits.length;i++)RC.inits[i]();soundChanged();RCReview.session(RC.store,Date.now())};
 })();
 /* RC-SHELL-UI-END */
 /* RC-QUIZ-CORE-BEGIN */
@@ -4565,7 +4608,7 @@ var RCCross=(function(){
     reveal('rcCrossList',name==='list');reveal('rcCrossPlay',name==='play');
     $('rcCrossParty').innerHTML='';
   }
-  function sound(){$('rcCrossSnd').textContent=RC.settings.muted?'🔇':'🔊'}
+  function sound(){$('rcCrossSnd').innerHTML=RC.icon(RC.settings.muted?'mute':'sound')}
 
   function list(){
     var box=$('rcCrossList'),done=saved(),count={};
@@ -4766,7 +4809,7 @@ var RCDet=(function(){
     if(typeof SS==='object'&&SS.overLimit&&SS.overLimit()){SS.showBreak();return true}
     return false;
   }
-  function sound(){$('rcDetSnd').textContent=RC.settings.muted?'🔇':'🔊'}
+  function sound(){$('rcDetSnd').innerHTML=RC.icon(RC.settings.muted?'mute':'sound')}
   function speak(text){told=text;$('rcDetSay').textContent=text;say(text)}
   function show_(name){
     view=name;reveal('rcDetList',name==='list');reveal('rcDetPlay',name==='play');
@@ -4775,7 +4818,7 @@ var RCDet=(function(){
 
   function list(){
     var box=$('rcDetList'),done=saved();
-    game=null;box.textContent='';show_('list');$('rcDetTitle').textContent='🔍 Detective VJ';
+    game=null;box.textContent='';show_('list');$('rcDetTitle').innerHTML=RC.icon('find')+' Detective VJ';
     cases.forEach(function(c,i){
       var b=el('button','rcCase'),n=done[c.id]||0,s=el('span','rcStarsBit','★★★'.slice(0,n));
       s.appendChild(el('i','','★★★'.slice(n)));
@@ -4886,7 +4929,7 @@ var RCDet=(function(){
 
   RC.inits.push(function(){
     RC.addScreen('rcDet','games',leave);
-    var card=el('button','gcard'),pic=el('div','ssPrev','🔍');
+    var card=el('button','gcard'),pic=el('div','ssPrev');pic.innerHTML=RC.icon('find');
     card.setAttribute('aria-label','Detective VJ');
     card.appendChild(pic);card.appendChild(el('span','','Detective VJ'));
     card.onclick=function(){tone(520,0,.12);say('Detective VJ');open()};
@@ -4979,7 +5022,7 @@ $('sAgain').onclick=function(){startLevel(sLv)};
 })();
 $('bHome').onclick=goHome;$('bUndo').onclick=undo;$('bClean').onclick=clean;
 $('bPrev').onclick=function(){step(-1)};$('bNext').onclick=function(){step(1)};
-function sndIcon(){$('snd').textContent=soundOn?'🔊':'🔇'}
+function sndIcon(){$('snd').innerHTML=RC.icon(soundOn?'sound':'mute')}
 $('snd').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());tone(600,0,.12)};
 sndIcon();
 window.addEventListener('resize',function(){if(cur)fit()});

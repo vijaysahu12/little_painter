@@ -18,7 +18,7 @@
     reveal('rcCrossList',name==='list');reveal('rcCrossPlay',name==='play');
     $('rcCrossParty').innerHTML='';
   }
-  function sound(){$('rcCrossSnd').textContent=RC.settings.muted?'🔇':'🔊'}
+  function sound(){$('rcCrossSnd').innerHTML=RC.icon(RC.settings.muted?'mute':'sound')}
 
   function list(){
     var box=$('rcCrossList'),done=saved(),count={};

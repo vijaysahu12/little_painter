@@ -369,7 +369,7 @@ function intro(){
   G.ov=true;
   var lvl=typeof G.L.id==='number'?T('levelWord')+' '+G.L.id:G.mode==='daily'?'📅 '+T('daily'):'♾️ '+T('endless');
   ov.innerHTML='<div class="ssBox" id="ssIntroBox"><p style="font-size:4vmin;margin:0">'+lvl+'</p><canvas id="ssIntroIcon" width="300" height="300"></canvas><div id="ssIntroTxt">'+L2(p)+'</div>'+
-    '<div class="ssRow"><button class="ssBtn go" id="ssIntroGo">▶ '+T('play')+'</button></div></div>';
+    '<div class="ssRow"><button class="ssBtn go" id="ssIntroGo">'+RC.icon('play')+' '+T('play')+'</button></div></div>';
   ov.className='ssOver';
   var ic=$('ssIntroIcon'),save2=cx,sW=W,sH=H,sS=S;cx=ic.getContext('2d');W=300;H=300;S=300;
   var smp=g.ob.type==='pattern'?{kind:'emoji',e:C.OB.pattern.want(g.ob,0)}:g.ob.type==='sequence'?{kind:'star',col:g.ob.seq[0]}:goalSample(g.ob)||{kind:'star',col:1};
@@ -404,9 +404,9 @@ function pauseGame(silent){
   G.paused=true;hush();musicOff();save();
   if(silent==='quiet')return;
   var ov=$('ssOv'),endless=G.mode==='endless';
-  ov.innerHTML='<div class="ssBox"><h2>⏸️ '+T('paused')+'</h2><div class="ssRow"><button class="ssBtn go" id="ssRes">▶ '+T('resume')+'</button></div>'+
-    '<div class="ssRow"><button class="ssBtn soft" id="ssRst">🔄 '+T('restart')+'</button>'+(endless?'<button class="ssBtn" id="ssFin">🏁 '+T('finish')+'</button>':'<button class="ssBtn" id="ssMapB">🗺️ '+T('map')+'</button>')+
-    '<button class="ssBtn grey" id="ssHomeB">🏠 '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+(soundOn?'🔊':'🔇')+'</button><button class="ssBtn grey" id="ssSet" aria-label="Settings">⚙️</button></div></div>';
+  ov.innerHTML='<div class="ssBox"><h2>'+RC.icon('pause')+' '+T('paused')+'</h2><div class="ssRow"><button class="ssBtn go" id="ssRes">'+RC.icon('play')+' '+T('resume')+'</button></div>'+
+    '<div class="ssRow"><button class="ssBtn soft" id="ssRst">'+RC.icon('again')+' '+T('restart')+'</button>'+(endless?'<button class="ssBtn" id="ssFin">'+RC.icon('flag')+' '+T('finish')+'</button>':'<button class="ssBtn" id="ssMapB">'+RC.icon('map')+' '+T('map')+'</button>')+
+    '<button class="ssBtn grey" id="ssHomeB">'+RC.icon('home')+' '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+RC.icon(soundOn?'sound':'mute')+'</button><button class="ssBtn grey" id="ssSet" aria-label="Settings">'+RC.icon('gear')+'</button></div></div>';
   ov.className='ssOver';ov.onclick=null;
   $('ssRes').onclick=resume;
   $('ssRst').onclick=function(){ov.className='ssOver hidden';G.paused=false;play(G.realL&&G.tut?G.realL:G.L,G.mode)};
@@ -414,7 +414,7 @@ function pauseGame(silent){
   else $('ssMapB').onclick=function(){leave();openMap()};
   $('ssHomeB').onclick=function(){leave();openHome()};
   $('ssSet').onclick=function(){RC.ui.openSettings()};
-  $('ssMute').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());this.textContent=soundOn?'🔊':'🔇';if(soundOn)tone(600,0,.12)};
+  $('ssMute').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());this.innerHTML=RC.icon(soundOn?'sound':'mute');if(soundOn)tone(600,0,.12)};
 }
 function resume(){if(overLimit()){showBreak();return}var ov=$('ssOv');ov.className='ssOver hidden';ov.innerHTML='';G.paused=false;G.last=performance.now();G.acc=0;G.touch=null;musicOn();startLoop()}
 function leave(){if(G.tut){G.tut=0;$('ssTipLayer').innerHTML=''}$('ssOv').className='ssOver hidden';stopLoop();hush();if(G.g&&G.g.state==='playing'&&G.mode==='endless'){var gg=G.g;C.recordEndless(ST,G.L.skillTrack,gg.score,gg.stats.good)}G.g=null;G.paused=false;save()}
@@ -438,8 +438,8 @@ function endAttempt(){
   ach.forEach(function(x){html+='<p>'+x.a.e+' '+(hi()?x.a.hi:x.a.en)+'</p>'});
   var next=null;
   if(G.mode==='classic'&&typeof L.id==='number'&&L.id<C.TRACKS[tid].last&&(sum.won||ST.skipped[L.id]))next=L.id+1;
-  html+='<div class="ssRow"><button class="ssBtn soft" id="ssAgain">🔄 '+T('replay')+'</button>'+(next?'<button class="ssBtn go" id="ssNext">▶ '+T('next')+'</button>':'')+
-    '<button class="ssBtn" id="ssToMap">'+(G.mode==='classic'?'🗺️ '+T('map'):'🏠 '+T('home'))+'</button></div>';
+  html+='<div class="ssRow"><button class="ssBtn soft" id="ssAgain">'+RC.icon('again')+' '+T('replay')+'</button>'+(next?'<button class="ssBtn go" id="ssNext">▶ '+T('next')+'</button>':'')+
+    '<button class="ssBtn" id="ssToMap">'+(G.mode==='classic'?RC.icon('map')+' '+T('map'):RC.icon('home')+' '+T('home'))+'</button></div>';
   if(adapt&&adapt.offerHelp&&!sum.won)html+='<div class="ssRow"><button class="ssBtn grey" id="ssHelp">🤝 '+T('help')+'</button><button class="ssBtn grey" id="ssSkip">⏭️ '+T('skip')+'</button></div>';
   html+='</div>';
   ov.innerHTML=html;ov.className='ssOver';ov.onclick=null;

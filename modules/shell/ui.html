@@ -1,20 +1,20 @@
 <!-- shell: exit, settings, questions -->
-<button id="rcExit" class="rcTopBtn hidden" aria-label="Exit">✖ Exit</button>
-<button id="rcGear" class="rcRound" aria-label="Settings">⚙️</button>
+<button id="rcExit" class="rcTopBtn hidden" aria-label="Exit"><i data-ic="close"></i> Exit</button>
+<button id="rcGear" class="rcRound" aria-label="Settings"><i data-ic="gear"></i></button>
 <div id="rcSettings" class="rcOver hidden" role="dialog" aria-label="Settings">
   <div class="rcPanel">
     <div class="rcHead"><button class="rcBack" id="rcSetBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Settings</b></div>
-    <div class="rcRow"><span>🔊 Sound</span><button class="rcSwitch" id="rcSound"></button></div>
+    <div class="rcRow"><span><i data-ic="sound"></i> Sound</span><button class="rcSwitch" id="rcSound"></button></div>
     <div class="rcRow"><span>Volume</span><input type="range" id="rcVol" min="0" max="100" step="5" aria-label="Volume"><b id="rcVolN"></b></div>
-    <div class="rcRow"><span>🗣️ Read aloud</span><button class="rcSwitch" id="rcNarr"></button></div>
-    <div class="rcRow"><span>📳 Vibration</span><button class="rcSwitch" id="rcVib"></button></div>
+    <div class="rcRow"><span><i data-ic="speak"></i> Read aloud</span><button class="rcSwitch" id="rcNarr"></button></div>
+    <div class="rcRow"><span><i data-ic="buzz"></i> Vibration</span><button class="rcSwitch" id="rcVib"></button></div>
     <div class="rcNote">For grown-ups</div>
     <div class="rcGrid">
-      <button class="rcBtn plain" id="rcParents">👪 Parents' area</button>
-      <button class="rcBtn plain hidden" id="rcRate">⭐ Rate the app</button>
-      <button class="rcBtn plain" id="rcFeed">✉️ Feedback</button>
-      <button class="rcBtn plain" id="rcPriv">🔒 Privacy policy</button>
-      <span class="hidden" id="rcExitRow"><button class="rcBtn plain" id="rcExit2">✖ Exit app</button></span>
+      <button class="rcBtn plain" id="rcParents"><i data-ic="family"></i> Parents' area</button>
+      <button class="rcBtn plain hidden" id="rcRate"><i data-ic="star"></i> Rate the app</button>
+      <button class="rcBtn plain" id="rcFeed"><i data-ic="mail"></i> Feedback</button>
+      <button class="rcBtn plain" id="rcPriv"><i data-ic="lock"></i> Privacy policy</button>
+      <span class="hidden" id="rcExitRow"><button class="rcBtn plain" id="rcExit2"><i data-ic="close"></i> Exit app</button></span>
     </div>
   </div>
 </div>
@@ -27,7 +27,7 @@
 <div id="rcUpdate" class="rcOver hidden" role="dialog" aria-modal="true" aria-labelledby="rcUpT">
   <div class="rcBox"><h2 id="rcUpT">A new version is ready! 🎉</h2>
     <p>Ask a grown-up to update Rainbow Champs.</p>
-    <div class="rcBtns"><button class="rcBtn go" id="rcUpGo">⬇️ Update</button><button class="rcBtn plain" id="rcUpLater">Later</button></div>
+    <div class="rcBtns"><button class="rcBtn go" id="rcUpGo"><i data-ic="down"></i> Update</button><button class="rcBtn plain" id="rcUpLater">Later</button></div>
   </div>
 </div>
 

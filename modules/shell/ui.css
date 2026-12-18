@@ -91,3 +91,14 @@
   #rcSettings .rcGrid{gap:6px;justify-content:space-between}
   #rcSettings .rcGrid .rcBtn{min-height:44px;font-size:15px;padding:0 9px}
 }
+
+/* drawn icons: they take the colour and size of the text beside them */
+.rcI{width:1.15em;height:1.15em;vertical-align:-.19em;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+i[data-ic]{display:inline-flex;line-height:0}
+.rcRound .rcI,.rcMute .rcI,#rcCrossSnd .rcI,#rcDetSnd .rcI{width:1.35em;height:1.35em;vertical-align:-.26em}
+#rcDetTitle .rcI{width:1.1em;height:1.1em;vertical-align:-.16em}
+.ssPrev .rcI{width:46%;height:46%;stroke-width:1.9}
+.tool .rcI,.tool i[data-ic]{width:60%;height:60%}
+.tool i[data-ic]{display:block;margin:auto}
+#snd .rcI{width:58%;height:58%}
