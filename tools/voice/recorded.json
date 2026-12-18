@@ -9595,5 +9595,439 @@
 "score": 0.55,
 "heard": "Matthew Bonnie",
 "take": 0
+},
+"apple red": {
+"file": "8ecb7b574102.m4a",
+"text": "Apple red",
+"score": 0.89,
+"heard": "An apple red.",
+"take": 0
+},
+"deep red": {
+"file": "9b5aa944109f.m4a",
+"text": "Deep red",
+"score": 0.88,
+"heard": "in deep red",
+"take": 0
+},
+"sunny yellow": {
+"file": "391bd8082a6f.m4a",
+"text": "Sunny yellow",
+"score": 0.96,
+"heard": "A Sunny Yellow.",
+"take": 1
+},
+"leaf green": {
+"file": "bcc29bb4ad67.m4a",
+"text": "Leaf green",
+"score": 0.86,
+"heard": "the leaf green",
+"take": 0
+},
+"stalk brown": {
+"file": "1927e11e271c.m4a",
+"text": "Stalk brown",
+"score": 0.76,
+"heard": "A stock brown.",
+"take": 2
+},
+"banana yellow": {
+"file": "381c7afbcb17.m4a",
+"text": "Banana yellow",
+"score": 1.0,
+"heard": "Banana yellow.",
+"take": 0
+},
+"ripe yellow": {
+"file": "875b2d854189.m4a",
+"text": "Ripe yellow",
+"score": 1.0,
+"heard": "Ripe yellow.",
+"take": 0
+},
+"raw green": {
+"file": "f586b513733f.m4a",
+"text": "Raw green",
+"score": 0.8,
+"heard": "We're raw green",
+"take": 0
+},
+"mango orange": {
+"file": "527058afb97f.m4a",
+"text": "Mango orange",
+"score": 1.0,
+"heard": "Mango Orange.",
+"take": 1
+},
+"golden": {
+"file": "ec30adc79e73.m4a",
+"text": "Golden",
+"score": 0.8,
+"heard": "The golden",
+"take": 1
+},
+"blushed red": {
+"file": "fbb707fa6b97.m4a",
+"text": "Blushed red",
+"score": 0.95,
+"heard": "One blushed red.",
+"take": 0
+},
+"berry red": {
+"file": "6d71378bdb0e.m4a",
+"text": "Berry red",
+"score": 1.0,
+"heard": "Berry Red",
+"take": 0
+},
+"seed yellow": {
+"file": "45604167ea77.m4a",
+"text": "Seed yellow",
+"score": 0.7,
+"heard": "Acid Yellow.",
+"take": 0
+},
+"melon red": {
+"file": "3b71436c1e8f.m4a",
+"text": "Melon red",
+"score": 1.0,
+"heard": "Melon Red",
+"take": 0
+},
+"rind green": {
+"file": "235585b25458.m4a",
+"text": "Rind green",
+"score": 0.86,
+"heard": "The rind green.",
+"take": 2
+},
+"pale green": {
+"file": "934e61733ce6.m4a",
+"text": "Pale green",
+"score": 0.95,
+"heard": "A pale green.",
+"take": 0
+},
+"seed black": {
+"file": "627b0ded4f06.m4a",
+"text": "Seed black",
+"score": 0.95,
+"heard": "A seed black",
+"take": 0
+},
+"grape purple": {
+"file": "591c416810fb.m4a",
+"text": "Grape purple",
+"score": 0.86,
+"heard": "Gray purple",
+"take": 2
+},
+"light purple": {
+"file": "fd54bbc806fc.m4a",
+"text": "Light purple",
+"score": 1.0,
+"heard": "Light purple",
+"take": 0
+},
+"stem brown": {
+"file": "1dd17b31bac5.m4a",
+"text": "Stem brown",
+"score": 0.9,
+"heard": "Is them brown?",
+"take": 1
+},
+"cherry red": {
+"file": "e887fd479139.m4a",
+"text": "Cherry red",
+"score": 1.0,
+"heard": "Cherry Red",
+"take": 0
+},
+"bright red": {
+"file": "1e69a76bad5a.m4a",
+"text": "Bright red",
+"score": 1.0,
+"heard": "Bright red.",
+"take": 0
+},
+"stem green": {
+"file": "49465200f7de.m4a",
+"text": "Stem green",
+"score": 0.95,
+"heard": "a stem green",
+"take": 0
+},
+"golden yellow": {
+"file": "3f60469c795d.m4a",
+"text": "Golden yellow",
+"score": 1.0,
+"heard": "Golden Yellow",
+"take": 0
+},
+"crown green": {
+"file": "045a7ff81b17.m4a",
+"text": "Crown green",
+"score": 0.95,
+"heard": "A crown green.",
+"take": 0
+},
+"ginger": {
+"file": "92119e2c63e9.m4a",
+"text": "Ginger",
+"score": 0.92,
+"heard": "A ginger",
+"take": 0
+},
+"nose pink": {
+"file": "fc7e6b2e4e0d.m4a",
+"text": "Nose pink",
+"score": 1.0,
+"heard": "Nose pink.",
+"take": 0
+},
+"light brown": {
+"file": "2b932a93bdb1.m4a",
+"text": "Light brown",
+"score": 1.0,
+"heard": "Light brown.",
+"take": 0
+},
+"elephant grey": {
+"file": "a93a752dc7dd.m4a",
+"text": "Elephant grey",
+"score": 0.92,
+"heard": "An elephant grey",
+"take": 0
+},
+"light grey": {
+"file": "82dc76621156.m4a",
+"text": "Light grey",
+"score": 0.89,
+"heard": "Light Gray",
+"take": 0
+},
+"ear pink": {
+"file": "443e69d0fa9c.m4a",
+"text": "Ear pink",
+"score": 0.88,
+"heard": "in ear pink",
+"take": 0
+},
+"tusk white": {
+"file": "5f2f186706c5.m4a",
+"text": "Tusk white",
+"score": 0.63,
+"heard": "In task wide,",
+"take": 1
+},
+"parrot green": {
+"file": "33b17cc73780.m4a",
+"text": "Parrot green",
+"score": 0.96,
+"heard": "A parrot green",
+"take": 0
+},
+"beak red": {
+"file": "a1f17c2c5fcb.m4a",
+"text": "Beak red",
+"score": 0.62,
+"heard": "Bambiq red",
+"take": 0
+},
+"eye yellow": {
+"file": "276b575d98dd.m4a",
+"text": "Eye yellow",
+"score": 0.63,
+"heard": "And I yellow.",
+"take": 1
+},
+"rice white": {
+"file": "eb6b162b7139.m4a",
+"text": "Rice white",
+"score": 0.8,
+"heard": "We rise white.",
+"take": 1
+},
+"earth red": {
+"file": "ff37fcaf0df3.m4a",
+"text": "Earth red",
+"score": 0.63,
+"heard": "Uncle Thread",
+"take": 0
+},
+"turmeric yellow": {
+"file": "3b8adfa590dd.m4a",
+"text": "Turmeric yellow",
+"score": 0.9,
+"heard": "and turmeric yellow",
+"take": 0
+},
+"kumkum red": {
+"file": "39cb380d8126.m4a",
+"text": "Kumkum red",
+"score": 0.86,
+"heard": "and kumkum red",
+"take": 0
+},
+"chalk white": {
+"file": "8575c65495bc.m4a",
+"text": "Chalk white",
+"score": 0.91,
+"heard": "in chalk white",
+"take": 0
+},
+"clay red": {
+"file": "c94d9e4e0519.m4a",
+"text": "Clay red",
+"score": 0.93,
+"heard": "a clay red",
+"take": 0
+},
+"geru red": {
+"file": "b1c77ab4f018.m4a",
+"text": "Geru red",
+"score": 0.75,
+"heard": "NG dieu red",
+"take": 1
+},
+"mud brown": {
+"file": "f3920d32083a.m4a",
+"text": "Mud brown",
+"score": 1.0,
+"heard": "Mud brown",
+"take": 1
+},
+"marigold yellow": {
+"file": "db7df788c975.m4a",
+"text": "Marigold yellow",
+"score": 0.84,
+"heard": "Numeric Gold Yellow",
+"take": 1
+},
+"marigold orange": {
+"file": "7364acac88b9.m4a",
+"text": "Marigold orange",
+"score": 1.0,
+"heard": "Marigold Orange",
+"take": 0
+},
+"peacock blue": {
+"file": "cf6ecca15384.m4a",
+"text": "Peacock blue",
+"score": 0.88,
+"heard": "and peacock blue.",
+"take": 0
+},
+"clay white": {
+"file": "b9b4f9691d67.m4a",
+"text": "Clay white",
+"score": 0.9,
+"heard": "in clay white",
+"take": 0
+},
+"soot black": {
+"file": "81060e8eaf54.m4a",
+"text": "Soot black",
+"score": 0.7,
+"heard": "We suit black.",
+"take": 1
+},
+"ochre": {
+"file": "27b1106f205f.m4a",
+"text": "Ochre",
+"score": 0.46,
+"heard": "A low curl.",
+"take": 1
+},
+"lamp orange": {
+"file": "4a162d5980a3.m4a",
+"text": "Lamp orange",
+"score": 1.0,
+"heard": "Lamp orange.",
+"take": 0
+},
+"pookalam from kerala": {
+"file": "b04eb9aeb7b3.m4a",
+"text": "Pookalam from Kerala",
+"score": 0.86,
+"heard": "Bukalam from Kerala",
+"take": 0
+},
+"pookalam": {
+"file": "af9a3fd81bff.m4a",
+"text": "Pookalam",
+"score": 0.59,
+"heard": "EPUCALAMB",
+"take": 2
+},
+"muggu from andhra pradesh": {
+"file": "f0abf61c79a1.m4a",
+"text": "Muggu from Andhra Pradesh",
+"score": 0.89,
+"heard": "Nnmagu from Andhra Pradesh",
+"take": 1
+},
+"muggu": {
+"file": "54fc0c0799bf.m4a",
+"text": "Muggu",
+"score": 0.36,
+"heard": "my girl",
+"take": 1
+},
+"phulkari from punjab": {
+"file": "464cedd509b6.m4a",
+"text": "Phulkari from Punjab",
+"score": 0.81,
+"heard": "Iflal Kari from Punjab",
+"take": 0
+},
+"phulkari": {
+"file": "6825351078e8.m4a",
+"text": "Phulkari",
+"score": 0.26,
+"heard": "with little curry",
+"take": 2
+},
+"gond from madhya pradesh": {
+"file": "17f33333922e.m4a",
+"text": "Gond from Madhya Pradesh",
+"score": 0.91,
+"heard": "Gagand from Madhya Pradesh",
+"take": 0
+},
+"gond": {
+"file": "61b789ce31bb.m4a",
+"text": "Gond",
+"score": 0.67,
+"heard": "G-K-A-N-D",
+"take": 2
+},
+"sohrai from jharkhand": {
+"file": "90c1ec25d016.m4a",
+"text": "Sohrai from Jharkhand",
+"score": 0.81,
+"heard": "A sorai from jar candy.",
+"take": 0
+},
+"sohrai": {
+"file": "d52abaa39126.m4a",
+"text": "Sohrai",
+"score": 0.25,
+"heard": "It's alright.",
+"take": 0
+},
+"sathiya from gujarat": {
+"file": "9abfb29caf66.m4a",
+"text": "Sathiya from Gujarat",
+"score": 0.94,
+"heard": "A Sathya from Gujarat",
+"take": 0
+},
+"sathiya": {
+"file": "01243e00820f.m4a",
+"text": "Sathiya",
+"score": 0.59,
+"heard": "I saw the air.",
+"take": 0
 }
 }
