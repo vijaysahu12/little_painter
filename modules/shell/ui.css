@@ -40,7 +40,8 @@
 #home .chead .logo{flex:none;padding:1vh 0 0 4px}
 /* the tool rails are wide enough to hold Back */
 #tools,#ttools,#stools{width:11vh;min-width:116px}
-.tool.rcPic{background:#7b4fd6}
+.tool.rcPic{background:var(--rcCard)}
+.tool.rcPic svg g{stroke:var(--rcBrand)}
 .tool.rcPic svg{width:70%;height:70%}
 @media (orientation:portrait){#tools,#stools{width:auto;min-width:0}}
 #ssPause.rcBack{width:auto;height:var(--rcCtl);font-size:var(--rcCtlFont)}
