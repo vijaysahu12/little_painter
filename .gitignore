@@ -25,3 +25,8 @@ ios/*.xcodeproj/project.xcworkspace/xcuserdata/
 probe_ios.command
 .appstore/
 *.p8
+
+# voice recording scratch
+tools/voice/raw/
+tools/voice/samples/
+tools/voice/_to_delete/

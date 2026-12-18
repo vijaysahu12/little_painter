@@ -1,0 +1,54 @@
+<!-- shell: exit, settings, questions -->
+<button id="rcExit" class="rcTopBtn hidden" aria-label="Exit">✖ Exit</button>
+<button id="rcGear" class="rcRound" aria-label="Settings">⚙️</button>
+<div id="rcSettings" class="rcOver hidden" role="dialog" aria-label="Settings">
+  <div class="rcPanel">
+    <div class="rcHead"><button class="rcBack" id="rcSetBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Settings</b></div>
+    <div class="rcRow"><span>🔊 Sound</span><button class="rcSwitch" id="rcSound"></button></div>
+    <div class="rcRow"><span>Volume</span><input type="range" id="rcVol" min="0" max="100" step="5" aria-label="Volume"><b id="rcVolN"></b></div>
+    <div class="rcRow"><span>🗣️ Read aloud</span><button class="rcSwitch" id="rcNarr"></button></div>
+    <div class="rcRow"><span>📳 Vibration</span><button class="rcSwitch" id="rcVib"></button></div>
+    <div class="rcNote">For grown-ups</div>
+    <div class="rcGrid">
+      <button class="rcBtn plain" id="rcParents">👪 Parents' area</button>
+      <button class="rcBtn plain hidden" id="rcRate">⭐ Rate the app</button>
+      <button class="rcBtn plain" id="rcFeed">✉️ Feedback</button>
+      <button class="rcBtn plain" id="rcPriv">🔒 Privacy policy</button>
+      <span class="hidden" id="rcExitRow"><button class="rcBtn plain" id="rcExit2">✖ Exit app</button></span>
+    </div>
+  </div>
+</div>
+<div id="rcDialog" class="rcOver hidden" role="dialog" aria-modal="true" aria-labelledby="rcDlgT">
+  <div class="rcBox"><h2 id="rcDlgT"></h2>
+    <div class="rcBtns"><button class="rcBtn go" id="rcNo"></button><button class="rcBtn plain" id="rcYes"></button></div>
+  </div>
+</div>
+
+<div id="rcUpdate" class="rcOver hidden" role="dialog" aria-modal="true" aria-labelledby="rcUpT">
+  <div class="rcBox"><h2 id="rcUpT">A new version is ready! 🎉</h2>
+    <p>Ask a grown-up to update Rainbow Champs.</p>
+    <div class="rcBtns"><button class="rcBtn go" id="rcUpGo">⬇️ Update</button><button class="rcBtn plain" id="rcUpLater">Later</button></div>
+  </div>
+</div>
+
+<div id="rcFeedback" class="rcOver hidden" role="dialog" aria-label="Feedback">
+  <div class="rcPanel">
+    <div class="rcHead"><button class="rcBack" id="rcFbBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Feedback</b></div>
+    <div id="rcStars"><button class="rcStar" data-n="1" aria-label="1 stars">★</button><button class="rcStar" data-n="2" aria-label="2 stars">★</button><button class="rcStar" data-n="3" aria-label="3 stars">★</button><button class="rcStar" data-n="4" aria-label="4 stars">★</button><button class="rcStar" data-n="5" aria-label="5 stars">★</button></div>
+    <textarea id="rcFbText" maxlength="500" rows="3" aria-label="Your feedback" placeholder="What did your child like? What should we fix?"></textarea>
+    <div class="rcBtns"><button class="rcBtn go" id="rcFbSave">Save</button><button class="rcBtn plain hidden" id="rcFbSend">Send by email</button></div>
+    <p class="rcNote" id="rcFbNote" aria-live="polite"></p>
+  </div>
+</div>
+<div id="rcPrivacy" class="rcOver hidden" role="dialog" aria-label="Privacy policy">
+  <div class="rcPanel">
+    <div class="rcHead"><button class="rcBack" id="rcPvBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Privacy policy</b></div>
+    <p>Rainbow Champs does not collect or send us any personal information. It has no accounts, no advertising and no analytics, and it works offline.</p>
+    <p><b>Saved on this device:</b> coloured pictures and tracing, game progress, homework scores and where you are in a story, your settings, the Parents' Zone PIN in scrambled form, any feedback you write, and counts used to decide when to show the store's rating window. Your phone's own backup may include this data. Removing the app deletes it from the phone.</p>
+    <p><b>Updates:</b> to tell you when a new version of the app is out, it asks Google Play (Android) or Apple's App Store (iPhone and iPad). It sends nothing about you or your child.</p>
+    <p><b>Permissions:</b> vibration only, for gentle buzzes.</p>
+    <p><b>Voice:</b> the phone's own text-to-speech reads words aloud. The app never records or listens.</p>
+    <p><b>Rating and feedback:</b> the rating window and store page are provided by Google or Apple under their own policies. Feedback leaves the phone only if you send the email yourself.</p>
+    <p>Full policy: vijaysahu12.github.io/little_painter</p>
+  </div>
+</div>

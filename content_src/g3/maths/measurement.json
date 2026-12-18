@@ -1,0 +1,879 @@
+{
+ "id": "g3-maths-measurement",
+ "grade": 3,
+ "subject": "maths",
+ "order": 4,
+ "title": {
+  "en": "Measurement",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "100 centimetres make 1 metre",
+  "f2": "1000 metres make 1 kilometre",
+  "f3": "1000 grams make 1 kilogram",
+  "f4": "1000 millilitres make 1 litre"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "To grandma's house"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎒",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Riya sets off to visit her grandma."
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📏",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Her scarf is 100 cm long. That is 1 metre."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🛣️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The walk is 1000 metres: 1 kilometre."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍎",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "She buys 1000 grams of apples: 1 kilogram."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🥛",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "And 1000 mL of milk. That is 1 litre."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "grandmother",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏡",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Grandma cheers: you measured everything!"
+     },
+     "facts": []
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Baking day"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧁",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Mum and Aman bake a cake today."
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⚖️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Flour: 1 kg is the same as 1000 g."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🥛",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Milk: 1 litre is the same as 1000 mL."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📏",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The ribbon for the cake: 100 cm, that is 1 metre."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "city",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🚲",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The candle shop is 1 km away: 1000 metres."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎂",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The cake is ready!"
+     },
+     "facts": []
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "Whose bag is it?"
+   },
+   "panels": [
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "👜",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A lost bag! Measure the clues to find the owner."
+     },
+     "facts": []
+    },
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📏",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The strap is 100 cm, exactly 1 metre."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⚖️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The bag weighs 1000 g. That is 1 kg."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧴",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Inside: a 1 litre bottle, or 1000 mL."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "city",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🗺️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A bus ticket for 1 km: that is 1000 metres."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "city",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏃",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The runner 1 km away owns it. Case closed!"
+     },
+     "facts": []
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "____ cm make 1 metre."
+   },
+   "options": [
+    "100",
+    "10",
+    "1000",
+    "50"
+   ],
+   "answer": "100",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "100 cm make 1 m."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "____ metres make 1 kilometre."
+   },
+   "options": [
+    "1000",
+    "100",
+    "10",
+    "500"
+   ],
+   "answer": "1000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "1000 m make 1 km."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "____ grams make 1 kilogram."
+   },
+   "options": [
+    "1000",
+    "100",
+    "10",
+    "60"
+   ],
+   "answer": "1000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "1000 g make 1 kg."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "____ mL make 1 litre."
+   },
+   "options": [
+    "1000",
+    "100",
+    "10",
+    "250"
+   ],
+   "answer": "1000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "1000 mL make 1 L."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "We measure the length of a pencil in ____."
+   },
+   "options": [
+    "centimetres",
+    "kilometres",
+    "litres",
+    "kilograms"
+   ],
+   "answer": "centimetres",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "A pencil is short."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "We measure the distance between two towns in ____."
+   },
+   "options": [
+    "kilometres",
+    "centimetres",
+    "grams",
+    "millilitres"
+   ],
+   "answer": "kilometres",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Long distances use km."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "We measure the weight of rice in ____."
+   },
+   "options": [
+    "kilograms",
+    "metres",
+    "litres",
+    "hours"
+   ],
+   "answer": "kilograms",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Weight uses g and kg."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "We measure the milk in a jug in ____."
+   },
+   "options": [
+    "litres",
+    "metres",
+    "grams",
+    "kilometres"
+   ],
+   "answer": "litres",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Liquids use mL and L."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "2 metres are ____ cm."
+   },
+   "options": [
+    "200",
+    "20",
+    "2000",
+    "102"
+   ],
+   "answer": "200",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "2 × 100 = 200."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "3 kilometres are ____ metres."
+   },
+   "options": [
+    "3000",
+    "300",
+    "30",
+    "1003"
+   ],
+   "answer": "3000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 × 1000 = 3000."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "Half a kilogram is ____ grams."
+   },
+   "options": [
+    "500",
+    "50",
+    "5",
+    "1000"
+   ],
+   "answer": "500",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Half of 1000 is 500."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "Half a litre is ____ mL."
+   },
+   "options": [
+    "500",
+    "50",
+    "100",
+    "5"
+   ],
+   "answer": "500",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Half of 1000 is 500."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "The heavier one is ____."
+   },
+   "options": [
+    "1 kilogram",
+    "100 grams",
+    "10 grams",
+    "500 grams"
+   ],
+   "answer": "1 kilogram",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "1 kg is 1000 g."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 1 metre = ____ cm."
+   },
+   "answer": "100",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "100 cm."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 1 kilometre = ____ metres."
+   },
+   "answer": "1000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "1000 metres."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 2 kg = ____ grams."
+   },
+   "answer": "2000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "2 × 1000."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 3 litres = ____ mL."
+   },
+   "answer": "3000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 × 1000."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 5 metres = ____ cm."
+   },
+   "answer": "500",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "5 × 100."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 4 km = ____ metres."
+   },
+   "answer": "4000",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "4 × 1000."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "1000 grams make 1 ____."
+   },
+   "answer": "kilogram",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is 1 kilogram."
+   }
+  }
+ ]
+}

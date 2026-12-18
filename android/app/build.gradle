@@ -13,8 +13,8 @@ android {
         applicationId 'com.littlepainter.kids'
         minSdk 24
         targetSdk 36
-        versionCode 10
-        versionName '2.8'
+        versionCode 12
+        versionName '3.0'
     }
     signingConfigs {
         release {
@@ -37,4 +37,11 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
     lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    // Google Play's in-app rating sheet
+    implementation 'com.google.android.play:review:2.0.2'
+    // Google Play's "update this app" page
+    implementation 'com.google.android.play:app-update:2.1.0'
 }

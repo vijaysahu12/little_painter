@@ -1,7 +1,9 @@
 package com.littlepainter.kids;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
@@ -15,6 +17,14 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import com.google.android.play.core.appupdate.AppUpdateManager;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.appupdate.AppUpdateOptions;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.UpdateAvailability;
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
+
 import java.util.Locale;
 
 /** Full-screen WebView that shows the colouring game stored in assets/index.html. */
@@ -22,6 +32,19 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private boolean ttsReady = false;
+    /** Volume of the spoken words, 0 to 1, set from the page's volume setting. */
+    private volatile float voiceVolume = 1f;
+
+    private static final int UPDATE_REQUEST = 41;
+    private AppUpdateManager updates;
+    /** The update page is offered once each time the app is opened, not after every return. */
+    private boolean updateOffered = false;
+
+    private Bundle voiceParams() {
+        Bundle b = new Bundle();
+        b.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, voiceVolume);
+        return b;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,7 +104,7 @@ public class MainActivity extends Activity {
                     useLang(Locale.US);
                     tts.setPitch(1.75f);
                     tts.setSpeechRate(1.05f);
-                    if (Build.VERSION.SDK_INT >= 21) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "lpk");
+                    if (Build.VERSION.SDK_INT >= 21) tts.speak(text, TextToSpeech.QUEUE_FLUSH, voiceParams(), "lpk");
                     else tts.speak(text, TextToSpeech.QUEUE_FLUSH, null);
                 } catch (Exception ignored) { }
             }
@@ -93,7 +116,7 @@ public class MainActivity extends Activity {
                 try { useLang(Locale.US); tts.setPitch(1.15f); tts.setSpeechRate(0.9f); } catch (Exception ignored) { }
                 try {
                     if (Build.VERSION.SDK_INT >= 21) {
-                        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "lp");
+                        tts.speak(text, TextToSpeech.QUEUE_FLUSH, voiceParams(), "lp");
                     } else {
                         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null);
                     }
@@ -114,7 +137,7 @@ public class MainActivity extends Activity {
                 tts.setPitch(1.15f);
                 tts.setSpeechRate(0.9f);
                 String say = ok ? text : (fallback != null && fallback.length() > 0 ? fallback : text);
-                if (Build.VERSION.SDK_INT >= 21) tts.speak(say, TextToSpeech.QUEUE_FLUSH, null, "lpl");
+                if (Build.VERSION.SDK_INT >= 21) tts.speak(say, TextToSpeech.QUEUE_FLUSH, voiceParams(), "lpl");
                 else tts.speak(say, TextToSpeech.QUEUE_FLUSH, null);
                 return ok;
             } catch (Exception e) {
@@ -134,6 +157,54 @@ public class MainActivity extends Activity {
                             : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
                 }
             });
+        }
+
+        @JavascriptInterface
+        public void setVoiceVolume(float volume) {
+            voiceVolume = Math.max(0f, Math.min(1f, volume));
+        }
+
+        /** The Exit button on the start screen, after the player confirms. */
+        @JavascriptInterface
+        public void exitApp() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() { finishAndRemoveTask(); }
+            });
+        }
+
+        /** Google Play's own rating sheet. Play decides whether it really appears. */
+        @JavascriptInterface
+        public void requestReview() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        final ReviewManager manager = ReviewManagerFactory.create(MainActivity.this);
+                        manager.requestReviewFlow().addOnCompleteListener(task -> {
+                            if (task.isSuccessful()) manager.launchReviewFlow(MainActivity.this, task.getResult());
+                        });
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** The "Rate the app" button (behind the parent gate). */
+        @JavascriptInterface
+        public void openStorePage() {
+            String id = getPackageName();
+            if (!open(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + id)))) {
+                open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + id)));
+            }
+        }
+
+        /** Opens the parent's email app with the feedback filled in. False if there is none. */
+        @JavascriptInterface
+        public boolean composeEmail(String to, String subject, String body) {
+            Intent mail = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(to, "@")));
+            mail.putExtra(Intent.EXTRA_SUBJECT, subject);
+            mail.putExtra(Intent.EXTRA_TEXT, body);
+            return open(mail);
         }
 
         /** Stops any speech right away (used when a game pauses). */
@@ -157,6 +228,10 @@ public class MainActivity extends Activity {
                 else v.vibrate(p, -1);
             } catch (Exception ignored) { }
         }
+    }
+
+    private boolean open(Intent intent) {
+        try { startActivity(intent); return true; } catch (Exception e) { return false; }
     }
 
     private Locale curLang = null;
@@ -184,6 +259,28 @@ public class MainActivity extends Activity {
             web.onResume();
             web.evaluateJavascript("window.onAppResume&&window.onAppResume()", null);
         }
+        checkForUpdate();
+    }
+
+    /** A newer version on Google Play: show Play's own full-screen update page.
+     *  An update that was interrupted is always picked up again. */
+    private void checkForUpdate() {
+        try {
+            if (updates == null) updates = AppUpdateManagerFactory.create(this);
+            updates.getAppUpdateInfo().addOnSuccessListener(info -> {
+                boolean resume = info.updateAvailability()
+                        == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS;
+                boolean fresh = !updateOffered
+                        && info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
+                        && info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE);
+                if (!resume && !fresh) return;
+                updateOffered = true;
+                try {
+                    updates.startUpdateFlowForResult(info, MainActivity.this,
+                            AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build(), UPDATE_REQUEST);
+                } catch (Exception ignored) { }
+            });
+        } catch (Exception ignored) { }
     }
 
     private void hideBars() {
@@ -202,7 +299,7 @@ public class MainActivity extends Activity {
         if (hasFocus) hideBars();
     }
 
-    /** Back button: picture screen goes to the menu, menu closes the app. */
+    /** Back button: the page handles it (it asks before exiting from the start screen). */
     @Override
     public void onBackPressed() { handleBack(); }
 

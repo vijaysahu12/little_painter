@@ -1,0 +1,968 @@
+{
+ "id": "g3-gk-sports",
+ "grade": 3,
+ "subject": "gk",
+ "order": 5,
+ "title": {
+  "en": "Players in a team",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "A cricket team has 11 players",
+  "f2": "A football team has 11 players",
+  "f3": "A kabaddi team has 7 players on the mat",
+  "f4": "A basketball team has 5 players on the court",
+  "f5": "A volleyball team has 6 players on the court",
+  "f6": "A hockey team has 11 players"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "Sports day"
+   },
+   "panels": [
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎽",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "It is sports day! Riya visits every game."
+     },
+     "facts": []
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏏",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Cricket: each team has 11 players on the field."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⚽",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Football: each team has 11 players too."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏑",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Hockey: again, 11 players in a team."
+     },
+     "facts": [
+      "f6"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🤼",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Kabaddi: 7 players of each team are on the mat."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏀",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Basketball: 5 players of each team are on the court."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏐",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Volleyball: 6 players of each team are on the court."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Picking teams"
+   },
+   "panels": [
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "👧👦",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Aman and his friends want to play. How many in a team?"
+     },
+     "facts": []
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏀",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "For basketball they pick 5 players for each side."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏐",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "For volleyball they need 6 players on each side."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🤼",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Kabaddi time: 7 players on each side of the mat."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏏",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "For cricket a full team is 11 players."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⚽",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Football needs 11 players in a team."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏑",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Hockey also needs 11. More friends, please!"
+     },
+     "facts": [
+      "f6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "The missing player"
+   },
+   "panels": [
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "❓",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A coach cries: one player is missing! Which team?"
+     },
+     "facts": []
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏏",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Cricket has 11 players: all 11 are here."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⚽",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Football has 11 players: all here too."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏑",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Hockey has 11 players. Nobody is missing."
+     },
+     "facts": [
+      "f6"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏀",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Basketball needs 5 on court: 5 are playing."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏐",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Volleyball needs 6 on court: 6 are playing."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🤼",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Kabaddi needs 7 but has 6. Found the team!"
+     },
+     "facts": [
+      "f3"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "A cricket team has ____ players on the field."
+   },
+   "options": [
+    "11",
+    "5",
+    "7",
+    "9"
+   ],
+   "answer": "11",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "A cricket team has 11 players."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "A football team has ____ players on the field."
+   },
+   "options": [
+    "11",
+    "6",
+    "7",
+    "12"
+   ],
+   "answer": "11",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "A football team has 11 players."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "A kabaddi team has ____ players on the mat."
+   },
+   "options": [
+    "7",
+    "5",
+    "11",
+    "9"
+   ],
+   "answer": "7",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Kabaddi uses 7 players."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "A basketball team has ____ players on the court."
+   },
+   "options": [
+    "5",
+    "7",
+    "11",
+    "6"
+   ],
+   "answer": "5",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Basketball uses 5 players."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "A volleyball team has ____ players on the court."
+   },
+   "options": [
+    "6",
+    "5",
+    "11",
+    "4"
+   ],
+   "answer": "6",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Volleyball uses 6 players."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f6",
+   "type": "mcq",
+   "text": {
+    "en": "A hockey team has ____ players on the field."
+   },
+   "options": [
+    "11",
+    "10",
+    "6",
+    "8"
+   ],
+   "answer": "11",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "A hockey team has 11 players."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "A game in which a team of 11 uses a bat is ____."
+   },
+   "options": [
+    "cricket",
+    "football",
+    "kabaddi",
+    "basketball"
+   ],
+   "answer": "cricket",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Cricket is played with a bat."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "A game where 11 players kick the ball is ____."
+   },
+   "options": [
+    "football",
+    "hockey",
+    "volleyball",
+    "cricket"
+   ],
+   "answer": "football",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "In football we kick."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "The game with 7 players on the mat is ____."
+   },
+   "options": [
+    "kabaddi",
+    "hockey",
+    "cricket",
+    "basketball"
+   ],
+   "answer": "kabaddi",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That is kabaddi."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The game with 5 players on each side of a court is ____."
+   },
+   "options": [
+    "basketball",
+    "volleyball",
+    "football",
+    "cricket"
+   ],
+   "answer": "basketball",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That is basketball."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "The game with 6 players hitting a ball over a net is ____."
+   },
+   "options": [
+    "volleyball",
+    "basketball",
+    "hockey",
+    "kabaddi"
+   ],
+   "answer": "volleyball",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That is volleyball."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f6",
+   "type": "mcq",
+   "text": {
+    "en": "The game with 11 players using curved sticks is ____."
+   },
+   "options": [
+    "hockey",
+    "cricket",
+    "kabaddi",
+    "volleyball"
+   ],
+   "answer": "hockey",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That is hockey."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "Five players and a tall basket: this is ____."
+   },
+   "options": [
+    "basketball",
+    "football",
+    "cricket",
+    "hockey"
+   ],
+   "answer": "basketball",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Basketball has a basket."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: a cricket team has ____ players."
+   },
+   "answer": "11",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It has 11 players."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: kabaddi puts ____ players of a team on the mat."
+   },
+   "answer": "7",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It puts 7 players."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: basketball puts ____ players of a team on court."
+   },
+   "answer": "5",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It puts 5 players."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f5",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: volleyball puts ____ players of a team on court."
+   },
+   "answer": "6",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It puts 6 players."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "The game where 7 players try to tag or catch is ____."
+   },
+   "answer": "kabaddi",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That is kabaddi."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f6",
+   "type": "recall",
+   "text": {
+    "en": "Players use curved sticks in the game of ____."
+   },
+   "answer": "hockey",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That is hockey."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: a football team has ____ players."
+   },
+   "answer": "11",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It has 11 players."
+   }
+  }
+ ]
+}

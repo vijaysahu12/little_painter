@@ -1,0 +1,879 @@
+{
+ "id": "g3-maths-place-value",
+ "grade": 3,
+ "subject": "maths",
+ "order": 1,
+ "title": {
+  "en": "Place value",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "The third digit from the right is in the hundreds place: in 352 the 3 means 300",
+  "f2": "The second digit from the right is in the tens place: in 352 the 5 means 50",
+  "f3": "10 ones make 1 ten",
+  "f4": "10 tens make 1 hundred"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "The number train"
+   },
+   "panels": [
+    {
+     "bg": "train",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🚂",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Riya sees a train with number 352 on it."
+     },
+     "facts": []
+    },
+    {
+     "bg": "train",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "2️⃣",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The last coach, 2, is in the ones place. It means 2."
+     },
+     "facts": []
+    },
+    {
+     "bg": "train",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "5️⃣",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The 5 is in the tens place. It means 50."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "train",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "3️⃣",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The 3 is in the hundreds place. It means 300."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔵🔵🔵",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "She counts beads: 10 ones make 1 ten."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "💯",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "And 10 tens make 1 hundred!"
+     },
+     "facts": [
+      "f4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Money in the shop"
+   },
+   "panels": [
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🛒",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Mum has to pay 352 rupees at the shop."
+     },
+     "facts": []
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "💵💵💵",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "She gives 3 notes of 100. The 3 means 300."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔟",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Then 5 notes of 10. The 5 means 50."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🪙🪙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "And 2 coins of 1 rupee for the ones."
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🪙🔟",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Aman learns: 10 one-rupee coins make one 10."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔟💯",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "And 10 notes of 10 make one 100 note."
+     },
+     "facts": [
+      "f4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "The locker code"
+   },
+   "panels": [
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔒",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A locker needs a 3-digit code. Find it!"
+     },
+     "facts": []
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🕵️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 1: the hundreds digit is worth 300. It is 3."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📝",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 2: the tens digit is worth 50. It is 5."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧱",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 3: ones blocks. 10 ones make 1 ten."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧱🧱",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 4: 10 tens make 1 hundred. Only 2 ones are left."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔓",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The code is 352. The locker opens!"
+     },
+     "facts": []
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "In 352, the digit 3 means ____."
+   },
+   "options": [
+    "300",
+    "3",
+    "30",
+    "3000"
+   ],
+   "answer": "300",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 is in the hundreds place."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "In 352, the digit 5 means ____."
+   },
+   "options": [
+    "50",
+    "5",
+    "500",
+    "15"
+   ],
+   "answer": "50",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "5 is in the tens place."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "10 ones make ____."
+   },
+   "options": [
+    "1 ten",
+    "1 hundred",
+    "1 thousand",
+    "2 tens"
+   ],
+   "answer": "1 ten",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "10 ones make 1 ten."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "10 tens make ____."
+   },
+   "options": [
+    "1 hundred",
+    "1 ten",
+    "1 thousand",
+    "10 hundreds"
+   ],
+   "answer": "1 hundred",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "10 tens make 1 hundred."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "In 718, the hundreds digit is ____."
+   },
+   "options": [
+    "7",
+    "1",
+    "8",
+    "0"
+   ],
+   "answer": "7",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "7 is third from the right."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "In 468, the tens digit is ____."
+   },
+   "options": [
+    "6",
+    "4",
+    "8",
+    "0"
+   ],
+   "answer": "6",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "6 is second from the right."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "In 905, the digit 9 means ____."
+   },
+   "options": [
+    "900",
+    "90",
+    "9",
+    "950"
+   ],
+   "answer": "900",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "9 is in the hundreds place."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "In 274, the digit 7 means ____."
+   },
+   "options": [
+    "70",
+    "7",
+    "700",
+    "74"
+   ],
+   "answer": "70",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "7 is in the tens place."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "4 hundreds, 2 tens and 6 ones make ____."
+   },
+   "options": [
+    "426",
+    "462",
+    "246",
+    "624"
+   ],
+   "answer": "426",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Hundreds, then tens, then ones."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "6 tens and 3 ones make ____."
+   },
+   "options": [
+    "63",
+    "36",
+    "603",
+    "9"
+   ],
+   "answer": "63",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "6 tens are 60, and 3 more."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The smallest 3-digit number is ____."
+   },
+   "options": [
+    "100",
+    "99",
+    "101",
+    "111"
+   ],
+   "answer": "100",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "10 tens make 100."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "The number that comes after 99 is ____."
+   },
+   "options": [
+    "100",
+    "90",
+    "109",
+    "1000"
+   ],
+   "answer": "100",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "9 tens and 10 ones make 100."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "The biggest 3-digit number is ____."
+   },
+   "options": [
+    "999",
+    "900",
+    "990",
+    "100"
+   ],
+   "answer": "999",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "999 is the biggest."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "In 586, the digit 5 means ____."
+   },
+   "answer": "500",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Five hundreds are 500."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "In 586, the digit 8 means ____."
+   },
+   "answer": "80",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Eight tens are 80."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "How many ones make 1 ten? ____"
+   },
+   "answer": "10",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "10 ones make 1 ten."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "How many tens make 1 hundred? ____"
+   },
+   "answer": "10",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "10 tens make 1 hundred."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 2 hundreds and 9 ones. ____"
+   },
+   "answer": "209",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "There are no tens, so put 0."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 7 tens and 4 ones. ____"
+   },
+   "answer": "74",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "70 and 4."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 3 hundreds, 0 tens, 0 ones. ____"
+   },
+   "answer": "300",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Three hundreds."
+   }
+  }
+ ]
+}

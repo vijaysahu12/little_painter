@@ -1,0 +1,26 @@
+/* ---------- stories ---------- */
+#rcStory{flex-direction:row;align-items:stretch;background:linear-gradient(#eee8ff,#d9f0ff);color:#2d2170;padding:6px calc(8px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left))}
+.rcsSide{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:none;width:108px}
+.rcsGap{height:48px}
+.rcsMid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:0 8px}
+#rcsStage{flex:1;min-height:0;width:100%;position:relative}
+#rcsStage svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#rcsCap{flex:none;margin:6px 0 2px;min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:max(17px,4.6vh);line-height:1.25;font-weight:bold}
+#rcsDots{flex:none;height:12px}
+#rcsDots i{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:#c3bbe8}
+#rcsDots i.on{background:#5a37c8}
+.rcsArrow{width:76px;height:76px;flex:none;border-radius:50%;background:#5a37c8;color:#fff;font-size:34px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.rcsArrow:active,.rcsRound:active{transform:scale(.92)}
+.rcsArrow:disabled{opacity:.25}
+.rcsArrow.go{background:#2e9e45;font-size:22px;font-weight:bold;font-family:inherit;width:96px;height:96px}
+.rcsRound{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.rcA-slide{animation:rcSlide .6s ease-out}
+.rcA-hop{animation:rcHop .7s ease-in-out 2}
+.rcA-float{animation:rcFloat 2.4s ease-in-out infinite}
+.rcA-zoom{animation:rcZoom .5s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes rcSlide{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rcHop{50%{transform:translateY(-18px)}}
+@keyframes rcFloat{50%{transform:translateY(-9px)}}
+@keyframes rcZoom{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rcA-slide,.rcA-hop,.rcA-float,.rcA-zoom{animation:none}}
+@media (min-height:600px){.rcsSide{width:150px}.rcsArrow{width:110px;height:110px;font-size:48px}.rcsArrow.go{width:136px;height:136px;font-size:30px}.rcsRound{width:76px;height:76px;font-size:38px}#rcsCap{font-size:28px}}

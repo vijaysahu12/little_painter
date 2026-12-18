@@ -1,0 +1,886 @@
+{
+ "id": "g3-maths-multiplication",
+ "grade": 3,
+ "subject": "maths",
+ "order": 2,
+ "title": {
+  "en": "Multiplication",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "Multiplication adds equal groups: 3 groups of 4 is 12",
+  "f2": "Changing the order gives the same answer",
+  "f3": "Any number times 0 is 0",
+  "f4": "Any number times 1 stays the same",
+  "f5": "To multiply by 10, write a 0 at the end"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "Ladoos for the trip"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍬",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Riya packs ladoos for the trip: 3 boxes."
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📦📦📦",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "4 in each box. 4 + 4 + 4 is 3 × 4 = 12."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "bus",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔁",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "4 boxes of 3 is also 12. So 4 × 3 = 3 × 4."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "bus",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🫙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "5 empty boxes hold nothing: 5 × 0 = 0."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎁",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "One box of 7 ladoos: 7 × 1 = 7."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔟",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "10 boxes of 6: write 0 after 6. 6 × 10 = 60."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Chairs for the party"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "man",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎉",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Dad sets chairs for a party."
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "man",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🪑🪑🪑🪑",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "3 rows of 4 chairs make 3 × 4 = 12 chairs."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "man",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔁",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Turn them: 4 rows of 3. Still 12!"
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍽️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "2 plates with 0 puris each: 2 × 0 = 0 puris."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍰",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "1 tray of 8 cakes: 1 × 8 = 8 cakes."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎈",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "10 packs of 5 balloons: 5 × 10 = 50 balloons."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "The missing mangoes"
+   },
+   "panels": [
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🥭",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A farmer asks: how many mangoes should I have?"
+     },
+     "facts": []
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧺🧺🧺",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "3 baskets with 4 each. That is 3 × 4 = 12."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔁",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He counted 4 × 3. Also 12, so that is right."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🕳️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The last 6 baskets are empty: 6 × 0 = 0."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧺",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "One big basket holds 9: 1 × 9 = 9."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🚚",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The truck had 10 sacks of 2: 2 × 10 = 20. Solved!"
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "3 × 4 = ____"
+   },
+   "options": [
+    "12",
+    "7",
+    "34",
+    "16"
+   ],
+   "answer": "12",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "4 + 4 + 4 = 12."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "5 × 3 = ____"
+   },
+   "options": [
+    "15",
+    "8",
+    "53",
+    "12"
+   ],
+   "answer": "15",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 five times is 15."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "4 + 4 + 4 is the same as ____."
+   },
+   "options": [
+    "3 × 4",
+    "4 × 4",
+    "3 + 4",
+    "4 × 1"
+   ],
+   "answer": "3 × 4",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Three groups of 4."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "6 × 2 is the same as ____."
+   },
+   "options": [
+    "2 × 6",
+    "6 + 2",
+    "6 × 6",
+    "2 + 2"
+   ],
+   "answer": "2 × 6",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The order can change."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "9 × 0 = ____"
+   },
+   "options": [
+    "0",
+    "9",
+    "90",
+    "1"
+   ],
+   "answer": "0",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Anything times 0 is 0."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "8 × 1 = ____"
+   },
+   "options": [
+    "8",
+    "1",
+    "9",
+    "81"
+   ],
+   "answer": "8",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Times 1 stays the same."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "7 × 10 = ____"
+   },
+   "options": [
+    "70",
+    "17",
+    "710",
+    "7"
+   ],
+   "answer": "70",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Write 0 after 7."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "2 × 9 = ____"
+   },
+   "options": [
+    "18",
+    "11",
+    "29",
+    "16"
+   ],
+   "answer": "18",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "9 + 9 = 18."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "4 × 6 = ____"
+   },
+   "options": [
+    "24",
+    "10",
+    "46",
+    "20"
+   ],
+   "answer": "24",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "6 four times is 24."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "7 × 5 = ____"
+   },
+   "options": [
+    "35",
+    "12",
+    "75",
+    "30"
+   ],
+   "answer": "35",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "5 seven times is 35."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "23 × 2 = ____"
+   },
+   "options": [
+    "46",
+    "25",
+    "43",
+    "232"
+   ],
+   "answer": "46",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "20 × 2 and 3 × 2."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "12 × 3 = ____"
+   },
+   "options": [
+    "36",
+    "15",
+    "123",
+    "33"
+   ],
+   "answer": "36",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "10 × 3 and 2 × 3."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "10 boxes of 4 toys hold ____ toys."
+   },
+   "options": [
+    "40",
+    "14",
+    "104",
+    "4"
+   ],
+   "answer": "40",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "4 × 10 = 40."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "6 × 3 = ____"
+   },
+   "answer": "18",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 six times is 18."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "8 × 4 = ____"
+   },
+   "answer": "32",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "4 eight times is 32."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "45 × 0 = ____"
+   },
+   "answer": "0",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Anything times 0 is 0."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "67 × 1 = ____"
+   },
+   "answer": "67",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Times 1 stays the same."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f5",
+   "type": "recall",
+   "text": {
+    "en": "25 × 10 = ____"
+   },
+   "answer": "250",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Write 0 after 25."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "5 × 7 = 35, so 7 × 5 = ____"
+   },
+   "answer": "35",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The order can change."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "9 × 6 = ____"
+   },
+   "answer": "54",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "6 nine times is 54."
+   }
+  }
+ ]
+}

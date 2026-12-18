@@ -1,0 +1,885 @@
+{
+ "id": "g3-maths-division",
+ "grade": 3,
+ "subject": "maths",
+ "order": 3,
+ "title": {
+  "en": "Division",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "Division shares equally: 12 shared among 3 gives 4 each",
+  "f2": "Division undoes multiplication",
+  "f3": "What is left after sharing equally is the remainder",
+  "f4": "A number divided by 1 stays the same"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "Sharing on the road"
+   },
+   "panels": [
+    {
+     "bg": "bus",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍪",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Riya has 12 biscuits for the bus ride."
+     },
+     "facts": []
+    },
+    {
+     "bg": "bus",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "👧👦👧",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "3 friends share 12: each gets 4. 12 ÷ 3 = 4."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "bus",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "✖️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Check: 3 × 4 = 12. Division undoes multiplication."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍪",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "13 biscuits for 3: 4 each and 1 left over."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "1️⃣",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The one left over is called the remainder."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎒",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "One friend alone gets all: 12 ÷ 1 = 12."
+     },
+     "facts": [
+      "f4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Pencils in class"
+   },
+   "panels": [
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "✏️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Teacher has 20 pencils for 5 tables."
+     },
+     "facts": []
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "✏️✏️✏️✏️",
+       "x": 262,
+       "y": 196,
+       "size": 34,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Shared equally, each table gets 4. 20 ÷ 5 = 4."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "✖️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Aman checks: 5 × 4 = 20. It works backwards!"
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "✏️✏️",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "22 pencils: 4 each, and 2 are left."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "woman",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📦",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Those 2 are the remainder. Back in the box."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "school",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏆",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "With 1 table, it gets all 20: 20 ÷ 1 = 20."
+     },
+     "facts": [
+      "f4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "The treasure coins"
+   },
+   "panels": [
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "💰",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Pirates hid 15 coins. How many did each take?"
+     },
+     "facts": []
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "👣👣👣",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Three pirates! 15 shared by 3 is 5 each."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "✖️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Proof: 3 × 5 = 15. Divide undoes multiply."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🪙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "But with 16 coins, 5 each leaves 1 behind."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔎",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "That 1 coin is the remainder. Found it!"
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧓",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "One old pirate alone: 15 ÷ 1 = 15."
+     },
+     "facts": [
+      "f4"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "12 ÷ 3 = ____"
+   },
+   "options": [
+    "4",
+    "9",
+    "15",
+    "3"
+   ],
+   "answer": "4",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 × 4 = 12."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "20 ÷ 5 = ____"
+   },
+   "options": [
+    "4",
+    "5",
+    "15",
+    "25"
+   ],
+   "answer": "4",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "5 × 4 = 20."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "18 ÷ 2 = ____"
+   },
+   "options": [
+    "9",
+    "8",
+    "16",
+    "20"
+   ],
+   "answer": "9",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "2 × 9 = 18."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "24 ÷ 4 = ____"
+   },
+   "options": [
+    "6",
+    "8",
+    "20",
+    "28"
+   ],
+   "answer": "6",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "4 × 6 = 24."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "If 4 × 7 = 28, then 28 ÷ 7 = ____."
+   },
+   "options": [
+    "4",
+    "7",
+    "28",
+    "21"
+   ],
+   "answer": "4",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Division undoes multiplication."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "What is left over after sharing is called the ____."
+   },
+   "options": [
+    "remainder",
+    "total",
+    "group",
+    "product"
+   ],
+   "answer": "remainder",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is the remainder."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "9 ÷ 1 = ____"
+   },
+   "options": [
+    "9",
+    "1",
+    "0",
+    "10"
+   ],
+   "answer": "9",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Divided by 1 stays the same."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "When 13 is shared among 3, the remainder is ____."
+   },
+   "options": [
+    "1",
+    "0",
+    "3",
+    "4"
+   ],
+   "answer": "1",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 × 4 = 12, 1 left."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "When 17 is shared among 5, the remainder is ____."
+   },
+   "options": [
+    "2",
+    "3",
+    "5",
+    "0"
+   ],
+   "answer": "2",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "5 × 3 = 15, 2 left."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "Sharing equally is called ____."
+   },
+   "options": [
+    "division",
+    "addition",
+    "subtraction",
+    "rounding"
+   ],
+   "answer": "division",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That is division."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "To check 30 ÷ 6 = 5, work out ____."
+   },
+   "options": [
+    "6 × 5",
+    "30 × 6",
+    "30 + 5",
+    "6 + 5"
+   ],
+   "answer": "6 × 5",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "6 × 5 = 30."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "16 sweets for 4 children: each gets ____."
+   },
+   "options": [
+    "4",
+    "12",
+    "20",
+    "8"
+   ],
+   "answer": "4",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "16 ÷ 4 = 4."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "35 ÷ 1 = ____"
+   },
+   "options": [
+    "35",
+    "1",
+    "0",
+    "36"
+   ],
+   "answer": "35",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Divided by 1 stays the same."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "15 ÷ 3 = ____"
+   },
+   "answer": "5",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 × 5 = 15."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "36 ÷ 4 = ____"
+   },
+   "answer": "9",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "4 × 9 = 36."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "40 ÷ 5 = ____"
+   },
+   "answer": "8",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "5 × 8 = 40."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Fill in: 6 × ____ = 42"
+   },
+   "answer": "7",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "42 ÷ 6 = 7."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "When 14 is shared among 4, ____ are left over."
+   },
+   "answer": "2",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "4 × 3 = 12, 2 left."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "58 ÷ 1 = ____"
+   },
+   "answer": "58",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Divided by 1 stays the same."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "The part left over is called the ____."
+   },
+   "answer": "remainder",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is the remainder."
+   }
+  }
+ ]
+}

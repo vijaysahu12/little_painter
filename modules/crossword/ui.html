@@ -1,0 +1,17 @@
+<!-- crossword: a list of puzzles, then the grid with its clue and letters -->
+<div id="rcCross" class="screen hidden">
+  <button class="rcBack rcCorner" id="rcCrossBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
+  <button id="rcCrossSnd" aria-label="Sound">🔊</button>
+  <div class="ttl" id="rcCrossTitle">✏️ Crossword</div>
+  <div id="rcCrossList"></div>
+  <div id="rcCrossPlay" class="hidden">
+    <div id="rcGridBox"><div id="rcGrid"></div></div>
+    <div id="rcCrossSide">
+      <p id="rcClue" aria-live="polite"></p>
+      <div id="rcBank"></div>
+      <div id="rcCrossBtns"><button id="rcHint">💡 Hint</button><button id="rcNextPuzzle" class="hidden">Next ▶</button></div>
+    </div>
+  </div>
+  <div id="rcCrossParty"></div>
+</div>
+<script src="content/crossword.js"></script>

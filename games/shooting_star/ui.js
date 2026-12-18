@@ -34,19 +34,25 @@ function applyLang(){var n=document.querySelectorAll('[data-t]'),i;for(i=0;i<n.l
 var hiVoiceWeb=null;
 function webHindi(){if(hiVoiceWeb!==null)return hiVoiceWeb;try{var v=speechSynthesis.getVoices();hiVoiceWeb=v.some(function(x){return /^hi/i.test(x.lang)})}catch(e){hiVoiceWeb=false}return hiVoiceWeb}
 function speak(line,kidV){
-  if(!soundOn||!ST.prefs.voice||!line)return;
+  if(!soundOn||!RC.settings.narration||!ST.prefs.voice||!line)return;
   $('ssLive').textContent=L2(line);
   try{
     if(hi()&&line.hi){
-      if(window.Android&&Android.speakLang){Android.speakLang(line.hi,'hi-IN',line.en);return}
-      if(window.speechSynthesis&&webHindi()){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(line.hi);u.lang='hi-IN';u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}
+      if(typeof RCVoiceUI==='object'&&RCVoiceUI.play(line.hi,function(){hindiTts(line)}))return;
+      if(hindiTts(line))return;
     }
     if(kidV)kid(line.en);else say(line.en);
   }catch(e){}
 }
-function hush(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(window.Android&&Android.stopSpeech)Android.stopSpeech()}catch(e){}}
+/* the phone's Hindi voice; false when the browser has none */
+function hindiTts(line){
+  if(window.Android&&Android.speakLang){Android.speakLang(line.hi,'hi-IN',line.en);return true}
+  if(window.speechSynthesis&&webHindi()){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(line.hi);u.lang='hi-IN';u.rate=.9;u.pitch=1.2;u.volume=RC.voiceVolume();speechSynthesis.speak(u);return true}
+  return false;
+}
+function hush(){if(typeof RCVoiceUI==='object')RCVoiceUI.stop();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(window.Android&&Android.stopSpeech)Android.stopSpeech()}catch(e){}}
 function fx(f,t,d,v){if(ST.prefs.effects)tone(f,t,d,v)}
-function buzzSoft(){if(!ST.prefs.effects)return;var a=ac();if(!a)return;try{var n=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(330,n);o.frequency.exponentialRampToValueAtTime(220,n+.18);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.2);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+.22)}catch(e){}}
+function buzzSoft(){if(!ST.prefs.effects)return;var a=ac();if(!a)return;try{var n=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(330,n);o.frequency.exponentialRampToValueAtTime(220,n+.18);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.2);o.connect(g);g.connect(RC.audio.out(a));o.start(n);o.stop(n+.22)}catch(e){}}
 function popSnd(){if(!ST.prefs.effects||!soundOn)return;bloop()}
 function chime(){fx(784,0,.12,.18);fx(988,.08,.12,.18);fx(1175,.16,.18,.18)}
 function hap(k){if(ST.prefs.haptics)vib(k)}
@@ -58,7 +64,7 @@ function musicOn(){
     var a=ac();if(!a||!ST.prefs.music||!soundOn)return;
     try{var n=a.currentTime,o=a.createOscillator(),g=a.createGain(),f=TUNE[music.i++%TUNE.length];
       o.type='sine';o.frequency.setValueAtTime(f/2,n);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.035,n+.05);g.gain.exponentialRampToValueAtTime(.0001,n+.5);
-      o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+.55)}catch(e){}
+      o.connect(g);g.connect(RC.audio.out(a));o.start(n);o.stop(n+.55)}catch(e){}
   },520);
 }
 function musicOff(){if(music.t){clearInterval(music.t);music.t=null}}
@@ -400,14 +406,15 @@ function pauseGame(silent){
   var ov=$('ssOv'),endless=G.mode==='endless';
   ov.innerHTML='<div class="ssBox"><h2>⏸️ '+T('paused')+'</h2><div class="ssRow"><button class="ssBtn go" id="ssRes">▶ '+T('resume')+'</button></div>'+
     '<div class="ssRow"><button class="ssBtn soft" id="ssRst">🔄 '+T('restart')+'</button>'+(endless?'<button class="ssBtn" id="ssFin">🏁 '+T('finish')+'</button>':'<button class="ssBtn" id="ssMapB">🗺️ '+T('map')+'</button>')+
-    '<button class="ssBtn grey" id="ssHomeB">🏠 '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+(soundOn?'🔊':'🔇')+'</button></div></div>';
+    '<button class="ssBtn grey" id="ssHomeB">🏠 '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+(soundOn?'🔊':'🔇')+'</button><button class="ssBtn grey" id="ssSet" aria-label="Settings">⚙️</button></div></div>';
   ov.className='ssOver';ov.onclick=null;
   $('ssRes').onclick=resume;
   $('ssRst').onclick=function(){ov.className='ssOver hidden';G.paused=false;play(G.realL&&G.tut?G.realL:G.L,G.mode)};
   if(endless)$('ssFin').onclick=function(){ov.className='ssOver hidden';G.paused=false;G.g.state='lost';G.g.reason='finish';endAttempt()};
   else $('ssMapB').onclick=function(){leave();openMap()};
   $('ssHomeB').onclick=function(){leave();openHome()};
-  $('ssMute').onclick=function(){soundOn=!soundOn;try{localStorage.setItem('lp_snd',soundOn?'1':'0')}catch(e){}if(typeof sndIcon==='function')sndIcon();this.textContent=soundOn?'🔊':'🔇';if(soundOn)tone(600,0,.12)};
+  $('ssSet').onclick=function(){RC.ui.openSettings()};
+  $('ssMute').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());this.textContent=soundOn?'🔊':'🔇';if(soundOn)tone(600,0,.12)};
 }
 function resume(){if(overLimit()){showBreak();return}var ov=$('ssOv');ov.className='ssOver hidden';ov.innerHTML='';G.paused=false;G.last=performance.now();G.acc=0;G.touch=null;musicOn();startLoop()}
 function leave(){if(G.tut){G.tut=0;$('ssTipLayer').innerHTML=''}$('ssOv').className='ssOver hidden';stopLoop();hush();if(G.g&&G.g.state==='playing'&&G.mode==='endless'){var gg=G.g;C.recordEndless(ST,G.L.skillTrack,gg.score,gg.stats.good)}G.g=null;G.paused=false;save()}
@@ -419,6 +426,7 @@ function endAttempt(){
   else{out=C.recordEndless(ST,tid,sum.score,sum.good);coins=out.coins;ach=out.ach;newBest=out.newBest}
   save();
   var won=sum.won||G.mode==='endless',ov=$('ssOv');
+  if(sum.won)RC.activityDone();
   if(won){
     var st='';for(var i=1;i<=3;i++)st+='<span class="'+(G.mode==='endless'||i<=sum.stars?'':'off')+'" style="animation-delay:'+(i*.25)+'s">⭐</span>';
     html+='<div class="ssBox"><h2>'+(L.guardianRules?'💖 '+T('thanks'):T('wonderful'))+'</h2><div class="ssStars">'+(G.mode==='endless'?'🫧':st)+'</div>';
@@ -540,9 +548,24 @@ function openAch(){
 
 /* ---------- Parents' Zone: grown-up check, then a PIN only the parent knows ---------- */
 var gate={mode:null,buf:'',q:null,first:null,fails:0,until:0,after:null};
-function openParent(after){gate.after=after||null;gate.buf='';$('ssPZ').className='hidden';$('ssGate').className='';
+function openParent(after){gate.after=after||null;gate.pass=gate.cancel=null;gate.from=scr;gate.open=false;gate.buf='';$('ssPZ').className='hidden';$('ssGate').className='';
   if(!ST.pin){gate.mode='adult';gate.q=C.adultQuestion(null,false)}else gate.mode='pin';
   drawGate();show('ssParent')}
+/* the same grown-up check, for other parts of the app: run onPass, then stay where we were */
+function gateFor(onPass,onCancel){openParent();gate.pass=onPass;gate.cancel=onCancel}
+function passed(){
+  if(gate.pass){var f=gate.pass;gate.pass=gate.cancel=null;show(gate.from);f();return}
+  gate.open=true;openZone();
+}
+/* the Parents' Zone opened from Settings returns to the screen it came from, and to a paused game;
+   from the other Shooting Star screens it returns to Shooting Star's home, which redraws with the new settings */
+function openParents(){var from=scr;openParent(from==='ssPlay'||from.indexOf('ss')!==0?from:null)}
+function closeParent(){
+  if(gate.pass){var c=gate.cancel;gate.pass=gate.cancel=null;show(gate.from);if(c)c();return}
+  var wasOpen=gate.open;gate.open=false;
+  if(gate.after==='break')show('games');else if(gate.after)show(gate.after);else openHome();
+  if(wasOpen)RC.parentLeft();
+}
 function drawGate(){
   var g=$('ssGate'),msg='',locked=Date.now()<gate.until;
   if(gate.mode==='adult')msg='Grown-ups: to set up the Parents\' Zone, type the answer to <b>'+gate.q.q+'</b>';
@@ -567,8 +590,8 @@ function key(k){
   if(gate.mode==='adult'||gate.mode==='forgot'){
     if(parseInt(gate.buf,10)===gate.q.a){gate.mode='new1';gate.buf=''}else{fail();gate.q=C.adultQuestion(null,gate.mode==='forgot');gate.buf=''}
   }else if(gate.mode==='new1'){if(gate.buf.length===4){gate.first=gate.buf;gate.mode='new2'}gate.buf=''}
-  else if(gate.mode==='new2'){if(gate.buf===gate.first){ST.pin=C.makePin(gate.buf);save();gate.buf='';openZone();return}gate.mode='new1';gate.buf=''}
-  else if(gate.mode==='pin'){if(C.checkPin(ST.pin,gate.buf)){gate.buf='';gate.fails=0;openZone();return}fail();gate.buf=''}
+  else if(gate.mode==='new2'){if(gate.buf===gate.first){ST.pin=C.makePin(gate.buf);save();gate.buf='';passed();return}gate.mode='new1';gate.buf=''}
+  else if(gate.mode==='pin'){if(C.checkPin(ST.pin,gate.buf)){gate.buf='';gate.fails=0;passed();return}fail();gate.buf=''}
   drawGate();
 }
 function fail(){buzzSoft();gate.fails++;if(gate.fails>=5){gate.fails=0;gate.until=Date.now()+60000;setTimeout(drawGate,60500)}}
@@ -648,7 +671,7 @@ function init(){
   $('ssHBack').onclick=function(){tone(440,0,.12);show('games')};
   $('ssTBack').onclick=function(){tone(440,0,.12);openHome()};
   $('ssMBack').onclick=$('ssSBack').onclick=$('ssABack').onclick=function(){tone(440,0,.12);openHome()};
-  $('ssPBack').onclick=function(){tone(440,0,.12);if(gate.after==='break')show('games');else openHome()};
+  $('ssPBack').onclick=function(){tone(440,0,.12);closeParent()};
   $('ssGoPlay').onclick=function(){fx(620,0,.12);openMap()};
   $('ssGoEndless').onclick=openEndless;$('ssGoDaily').onclick=openDaily;$('ssGoShips').onclick=openShips;$('ssGoAch').onclick=openAch;
   $('ssGoParent').onclick=function(){openParent()};
@@ -665,5 +688,5 @@ function back(){
   if(scr==='ssHome'){show('games');return true}
   return false;
 }
-return {init:init,back:back,orient:orient,overLimit:overLimit,showBreak:showBreak,state:function(){return ST},G:G,openHome:openHome,openMap:openMap,play:play,save:save};
+return {init:init,gate:gateFor,openParents:openParents,back:back,orient:orient,overLimit:overLimit,showBreak:showBreak,state:function(){return ST},G:G,openHome:openHome,openMap:openMap,play:play,save:save};
 })();

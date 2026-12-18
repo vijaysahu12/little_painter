@@ -1,0 +1,886 @@
+{
+ "id": "g3-maths-time-money",
+ "grade": 3,
+ "subject": "maths",
+ "order": 5,
+ "title": {
+  "en": "Time and money",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "60 minutes make 1 hour",
+  "f2": "24 hours make 1 day",
+  "f3": "7 days make 1 week",
+  "f4": "100 paise make 1 rupee",
+  "f5": "12 months make 1 year"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "Riya's long trip"
+   },
+   "panels": [
+    {
+     "bg": "train",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⏰",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The train ride takes 1 hour: that is 60 minutes."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A day and a night together are 24 hours."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "village",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📅",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "She stays 1 week, which is 7 days."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🪙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "At the fair, 100 paise make 1 rupee."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🗓️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Next visit: after 12 months. That is 1 year."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎉",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "What a trip!"
+     },
+     "facts": []
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Aman's calendar"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🗓️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Aman fills in his new calendar."
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "12",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He counts 12 months in 1 year."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "7️⃣",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Each week has 7 days."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🕛",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Each day has 24 hours."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⚽",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He plays for 1 hour, which is 60 minutes."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "💰",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He saves 100 paise. That makes 1 rupee!"
+     },
+     "facts": [
+      "f4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "When was the cake taken?"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎂",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The cake is gone! When did it happen?"
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⏱️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The clock moved 1 hour: 60 minutes."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🗓️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "It was baked 1 week ago: 7 days."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The crumbs are fresh: within the last 24 hours, 1 day."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🪙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A coin of 1 rupee lies there: 100 paise."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎈",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Solved! It is the party held once in 12 months."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "____ minutes make 1 hour."
+   },
+   "options": [
+    "60",
+    "100",
+    "24",
+    "30"
+   ],
+   "answer": "60",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "60 minutes make 1 hour."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "____ hours make 1 day."
+   },
+   "options": [
+    "24",
+    "12",
+    "60",
+    "7"
+   ],
+   "answer": "24",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "24 hours make 1 day."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "____ days make 1 week."
+   },
+   "options": [
+    "7",
+    "5",
+    "10",
+    "30"
+   ],
+   "answer": "7",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "7 days make 1 week."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "____ paise make 1 rupee."
+   },
+   "options": [
+    "100",
+    "10",
+    "50",
+    "1000"
+   ],
+   "answer": "100",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "100 paise make 1 rupee."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "____ months make 1 year."
+   },
+   "options": [
+    "12",
+    "10",
+    "7",
+    "52"
+   ],
+   "answer": "12",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "12 months make 1 year."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "Half an hour is ____ minutes."
+   },
+   "options": [
+    "30",
+    "50",
+    "15",
+    "60"
+   ],
+   "answer": "30",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Half of 60 is 30."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "2 hours are ____ minutes."
+   },
+   "options": [
+    "120",
+    "200",
+    "62",
+    "100"
+   ],
+   "answer": "120",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "60 + 60 = 120."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "2 weeks are ____ days."
+   },
+   "options": [
+    "14",
+    "9",
+    "12",
+    "27"
+   ],
+   "answer": "14",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "7 + 7 = 14."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "50 paise and 50 paise make ____."
+   },
+   "options": [
+    "1 rupee",
+    "10 rupees",
+    "5 paise",
+    "100 rupees"
+   ],
+   "answer": "1 rupee",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Together they are 100 paise."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "2 years have ____ months."
+   },
+   "options": [
+    "24",
+    "14",
+    "20",
+    "12"
+   ],
+   "answer": "24",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "12 + 12 = 24."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "2 days have ____ hours."
+   },
+   "options": [
+    "48",
+    "24",
+    "26",
+    "42"
+   ],
+   "answer": "48",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "24 + 24 = 48."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "You pay 10 rupees for a 7 rupee pen. You get back ____ rupees."
+   },
+   "options": [
+    "3",
+    "17",
+    "7",
+    "2"
+   ],
+   "answer": "3",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "10 − 7 = 3."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "The number of days in one week is ____."
+   },
+   "options": [
+    "seven",
+    "five",
+    "six",
+    "ten"
+   ],
+   "answer": "seven",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "There are seven days."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 1 hour = ____ minutes."
+   },
+   "answer": "60",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "60 minutes."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 1 day = ____ hours."
+   },
+   "answer": "24",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "24 hours."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 3 weeks = ____ days."
+   },
+   "answer": "21",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 × 7."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 2 rupees = ____ paise."
+   },
+   "answer": "200",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "2 × 100."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f5",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 1 year = ____ months."
+   },
+   "answer": "12",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "12 months."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: 3 hours = ____ minutes."
+   },
+   "answer": "180",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "3 × 60."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "25 + 25 rupees = ____ rupees."
+   },
+   "answer": "50",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "25 and 25 make 50."
+   }
+  }
+ ]
+}

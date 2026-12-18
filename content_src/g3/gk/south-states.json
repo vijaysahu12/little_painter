@@ -1,0 +1,886 @@
+{
+ "id": "g3-gk-south-states",
+ "grade": 3,
+ "subject": "gk",
+ "order": 2,
+ "title": {
+  "en": "Four southern states",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "Chennai is the capital of Tamil Nadu",
+  "f2": "Bengaluru is the capital of Karnataka",
+  "f3": "Thiruvananthapuram is the capital of Kerala",
+  "f4": "Hyderabad is the capital of Telangana",
+  "f5": "Telangana became a state in 2014"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "Meera rides south"
+   },
+   "panels": [
+    {
+     "bg": "train",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🧳",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Meera gets on a train. It is going south!"
+     },
+     "facts": []
+    },
+    {
+     "bg": "city",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌊",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "First stop: Chennai, the capital of Tamil Nadu."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌳",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Next is Bengaluru, the capital of Karnataka."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "river",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🛶🌴",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Then Thiruvananthapuram, the capital of Kerala."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🥘",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Last stop: Hyderabad, the capital of Telangana."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📅",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Her uncle says Telangana became a state in 2014."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "The food map"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "grandmother",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🗺️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Dadi puts a map on the table. Time to cook!"
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "grandmother",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🥞",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Dosa today! Chennai is the capital of Tamil Nadu."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "☕",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Coffee beans grow in Karnataka. Its capital is Bengaluru."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🥥🍌",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Banana chips from Kerala! Capital: Thiruvananthapuram."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "grandmother",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍛",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Biryani from Hyderabad, the capital of Telangana."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🎂",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Telangana became a state in 2014. Aman marks it."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "The four postcards"
+   },
+   "panels": [
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "💌",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Four postcards, no names! Which city sent each one?"
+     },
+     "facts": []
+    },
+    {
+     "bg": "city",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏖️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A long beach! Chennai, the capital of Tamil Nadu."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "💻🌳",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Computers and gardens: Bengaluru, capital of Karnataka."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "river",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌴🛶",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Palm trees: Thiruvananthapuram, the capital of Kerala."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "market",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🕌",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A tall old gate: Hyderabad, the capital of Telangana."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔎📅",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The stamp says: Telangana, a new state made in 2014!"
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "The capital of Tamil Nadu is ____."
+   },
+   "options": [
+    "Chennai",
+    "Madurai",
+    "Bengaluru",
+    "Hyderabad"
+   ],
+   "answer": "Chennai",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Chennai is the capital of Tamil Nadu."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "Chennai is the capital of ____."
+   },
+   "options": [
+    "Tamil Nadu",
+    "Kerala",
+    "Karnataka",
+    "Telangana"
+   ],
+   "answer": "Tamil Nadu",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Chennai is in Tamil Nadu."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "The capital of Karnataka is ____."
+   },
+   "options": [
+    "Bengaluru",
+    "Mysuru",
+    "Chennai",
+    "Kochi"
+   ],
+   "answer": "Bengaluru",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Bengaluru is the capital of Karnataka."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "Bengaluru is the capital of ____."
+   },
+   "options": [
+    "Karnataka",
+    "Telangana",
+    "Tamil Nadu",
+    "Goa"
+   ],
+   "answer": "Karnataka",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Bengaluru is in Karnataka."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "The capital of Kerala is ____."
+   },
+   "options": [
+    "Thiruvananthapuram",
+    "Kochi",
+    "Chennai",
+    "Mysuru"
+   ],
+   "answer": "Thiruvananthapuram",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Thiruvananthapuram is the capital. Kochi is a big port."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "Thiruvananthapuram is the capital of ____."
+   },
+   "options": [
+    "Kerala",
+    "Tamil Nadu",
+    "Karnataka",
+    "Telangana"
+   ],
+   "answer": "Kerala",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is in Kerala."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The capital of Telangana is ____."
+   },
+   "options": [
+    "Hyderabad",
+    "Warangal",
+    "Chennai",
+    "Bengaluru"
+   ],
+   "answer": "Hyderabad",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Hyderabad is the capital of Telangana."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "Hyderabad is the capital of ____."
+   },
+   "options": [
+    "Telangana",
+    "Karnataka",
+    "Kerala",
+    "Tamil Nadu"
+   ],
+   "answer": "Telangana",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Hyderabad is in Telangana."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "Telangana became a state in the year ____."
+   },
+   "options": [
+    "2014",
+    "2000",
+    "1956",
+    "1947"
+   ],
+   "answer": "2014",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Telangana became a state in 2014."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "The state that was made in 2014 is ____."
+   },
+   "options": [
+    "Telangana",
+    "Kerala",
+    "Karnataka",
+    "Tamil Nadu"
+   ],
+   "answer": "Telangana",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Telangana was made in 2014."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "Meera saw the city of ____ in Tamil Nadu, its capital."
+   },
+   "options": [
+    "Chennai",
+    "Kochi",
+    "Warangal",
+    "Mysuru"
+   ],
+   "answer": "Chennai",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Chennai is the capital."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "The state with Bengaluru as its capital is ____."
+   },
+   "options": [
+    "Karnataka",
+    "Kerala",
+    "Telangana",
+    "Maharashtra"
+   ],
+   "answer": "Karnataka",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Karnataka has Bengaluru as capital."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The city that is the capital of Telangana is ____."
+   },
+   "options": [
+    "Hyderabad",
+    "Mumbai",
+    "Kochi",
+    "Madurai"
+   ],
+   "answer": "Hyderabad",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is Hyderabad."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Type the capital city of Tamil Nadu: ____."
+   },
+   "answer": "Chennai",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The capital is Chennai."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Type the capital city of Karnataka: ____."
+   },
+   "answer": "Bengaluru",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The capital is Bengaluru."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "Type the state whose capital is Thiruvananthapuram: ____."
+   },
+   "answer": "Kerala",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Thiruvananthapuram is in Kerala."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "Type the capital city of Telangana: ____."
+   },
+   "answer": "Hyderabad",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The capital is Hyderabad."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f5",
+   "type": "recall",
+   "text": {
+    "en": "Telangana was made a state in ____."
+   },
+   "answer": "2014",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It was made in 2014."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Chennai is the capital of ____ Nadu."
+   },
+   "answer": "Tamil",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Chennai is the capital of Tamil Nadu."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "Hyderabad is the capital of the state of ____."
+   },
+   "answer": "Telangana",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Hyderabad is in Telangana."
+   }
+  }
+ ]
+}

@@ -69,8 +69,8 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 #party{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
 .bit{position:absolute;top:-6vh;width:2.6vh;height:2.6vh;border-radius:4px;animation:fall 2.6s linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
-#bravo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:11vh;font-weight:bold;color:#fff;
-  text-shadow:0 4px 0 #e5383b,0 0 18px rgba(0,0,0,.35);white-space:nowrap;animation:pop 2.6s ease forwards}
+#bravo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:min(11vh,13vw);max-width:94vw;font-weight:bold;color:#fff;
+  text-shadow:0 4px 0 #e5383b,0 0 18px rgba(0,0,0,.35);text-align:center;line-height:1.1;animation:pop 2.6s ease forwards}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}15%{transform:translate(-50%,-50%) scale(1.15)}25%,80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 
 /* ---------- start / games / levels ---------- */
@@ -79,12 +79,13 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 .logo2{font-size:8vh;font-weight:bold;color:#fff;text-shadow:0 3px 0 #e17f1c,0 0 14px rgba(0,0,0,.18);padding:4vh 0 1vh;text-align:center}
 .ttl{font-size:6.5vh;font-weight:bold;color:#fff;text-shadow:0 3px 0 #e17f1c,0 0 14px rgba(0,0,0,.18);padding:2.5vh 0 1vh;text-align:center}
 #pick{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding-bottom:6vh}
-.big{width:36%;max-width:62vh;height:58vh;margin:0 3%;border-radius:36px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.big{width:28%;max-width:62vh;height:58vh;margin:0 2%;border-radius:36px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-size:7vh;font-weight:bold;box-shadow:0 8px 0 rgba(0,0,0,.16),0 16px 26px rgba(40,90,140,.28);transition:transform .1s}
 .big:active,.lv:active,.gcard:active{transform:scale(.95)}
 .big .bem{font-size:24vh;line-height:1.15}
 #goPaint{color:#e5383b;border:1vh solid #ffb347}
 #goGames{color:#1e56c8;border:1vh solid #7cc4ff}
+#goLearn{color:#6a3fc4;border:1vh solid #b79cf0}
 .backb{position:absolute;left:2vh;left:calc(2vh + env(safe-area-inset-left));top:1.5vh;z-index:2}
 #hBack{flex:none;width:8.6vh;height:8.6vh;min-width:0;min-height:0;font-size:4.8vh}
 #glist{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding-bottom:5vh}
@@ -122,8 +123,8 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
 .stream{position:fixed;width:1.4vh;margin-left:-.7vh;border-radius:0 0 1vh 1vh;z-index:6;pointer-events:none;
   background-image:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0) 60%)}
 #sparty{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
-.bravo{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font-size:11vh;font-weight:bold;color:#fff;
-  text-shadow:0 4px 0 #e5383b,0 0 18px rgba(0,0,0,.35);white-space:nowrap}
+.bravo{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font-size:min(11vh,13vw);max-width:94vw;font-weight:bold;color:#fff;
+  text-shadow:0 4px 0 #e5383b,0 0 18px rgba(0,0,0,.35);text-align:center;line-height:1.1}
 #sNext{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);pointer-events:auto;background:#43a047;color:#fff;font-size:8vh;font-weight:bold;
   padding:2vh 7vh;border-radius:99px;box-shadow:0 6px 0 #2b6e2f,0 0 0 .8vh #fff}
 #sNext:active{transform:translate(-50%,-50%) scale(.94)}
@@ -160,7 +161,7 @@ svg.art .sh{pointer-events:none;opacity:0;transition:opacity .25s}
   #palette{width:auto;height:26vh;min-height:150px;border-radius:24px 24px 0 0}
   .sw{width:7vh;height:7vh}
   #pick,#glist{flex-direction:column}
-  .big{width:70%;height:34vh;margin:2vh 0}
+  .big{width:70%;height:23vh;margin:1vh 0}
   .big .bem{font-size:13vh}
   #stools{width:auto;flex-direction:row;height:9vh;min-height:58px}
   #sort{flex-direction:column}
@@ -292,6 +293,234 @@ button.ssPill:active{transform:scale(.94)}
   .ssTop{right:16vmin;right:calc(16vmin + env(safe-area-inset-right))}
 }
 /* SS-CSS-END */
+/* RC-SHELL-CSS-BEGIN */
+/* ---------- the one Back button ---------- */
+.rcBack{display:flex;flex:none;align-items:center;justify-content:center;gap:6px;min-width:104px;height:10vh;min-height:48px;padding:0 14px 0 10px;
+  border-radius:99px;border:3px solid #e5383b;background:#fff;color:#c1272d;font:bold 20px/1 inherit;font-family:inherit;font-size:max(18px,3.6vh);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.rcBack svg{width:24px;height:24px;flex:none}
+.rcBack:active{transform:scale(.92)}
+.rcCorner{position:absolute;left:8px;left:calc(8px + env(safe-area-inset-left));top:1.5vh;z-index:5}
+#home .chead{flex-direction:column;align-items:flex-start;padding-top:2px}
+#home .chead .logo{flex:none;padding:1vh 0 0 4px}
+/* the tool rails are wide enough to hold Back */
+#tools,#ttools,#stools{width:11vh;min-width:116px}
+.tool.rcPic{background:#7b4fd6}
+.tool.rcPic svg{width:70%;height:70%}
+@media (orientation:portrait){#tools,#stools{width:auto;min-width:0}}
+#ssPause.rcBack{width:auto;height:11vmin;min-height:48px;font-size:max(18px,3.6vmin)}
+#hBack.rcBack{width:auto;height:10vh;min-height:48px;font-size:max(18px,3.6vh)}
+#home #cats .cat{margin-top:1vh}
+.rcRound{position:absolute;right:calc(1.5vw + 9vh + 10px);right:calc(1.5vw + env(safe-area-inset-right) + 9vh + 10px);top:1.5vh;width:9vh;height:9vh;min-width:44px;min-height:44px;
+  border-radius:50%;background:#fff;font-size:5vh;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:7}
+.rcTopBtn{position:absolute;left:8px;left:calc(8px + env(safe-area-inset-left));top:1.5vh;height:10vh;min-height:48px;min-width:104px;padding:0 16px;border-radius:99px;
+  border:3px solid #7a6bbd;background:#fff;color:#4a3d8f;font-family:inherit;font-weight:bold;font-size:max(18px,3.6vh);z-index:7}
+#ssHome .ssTop{right:calc(13vmin + 56px);right:calc(13vmin + 56px + env(safe-area-inset-right))}
+.rcOver{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(20,16,60,.6);display:flex;align-items:center;justify-content:center;z-index:30}
+.rcPanel{background:#fff;border-radius:24px;width:min(92vw,560px);max-height:96vh;overflow-y:auto;padding:10px 18px 14px;color:#3b2a8a;-webkit-overflow-scrolling:touch}
+.rcHead{display:flex;align-items:center;gap:16px;font-size:24px;margin-bottom:4px}
+.rcRow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;font-size:20px;font-weight:bold;border-top:2px solid #ece9fb}
+.rcRow input[type=range]{flex:1;min-width:0;height:40px;accent-color:#7b4fd6}
+.rcRow b{min-width:3ch;text-align:right}
+.rcSwitch{min-width:84px;height:44px;border-radius:99px;background:#cfcbe6;color:#3b2a8a;font:inherit}
+.rcSwitch[aria-pressed=true]{background:#43a047;color:#fff}
+.rcBox{background:#fff;border-radius:28px;padding:18px 24px 22px;text-align:center;color:#3b2a8a;width:min(90vw,520px)}
+.rcBox h2{font-size:26px;margin:4px 0 18px}
+.rcBtns{display:flex;align-items:center;justify-content:center;gap:18px}
+.rcBtn{min-height:48px;border-radius:99px;font-family:inherit;font-weight:bold;font-size:20px;padding:0 22px}
+.rcBtn.go{background:#43a047;color:#fff;min-width:200px;min-height:64px;font-size:26px;box-shadow:0 4px 0 #2e7d32}
+.rcBtn.plain{background:#eceaf6;color:#4a3d8f}
+.rcRow{min-height:48px}
+.rcNote{font-size:14px;color:#6b63a8;margin:4px 0;font-weight:bold}
+.rcGrid{display:flex;flex-wrap:wrap;gap:8px}
+.rcGrid .rcBtn{font-size:17px;padding:0 14px}
+.rcPanel p{font-size:15px;line-height:1.4;margin:8px 0}
+#rcStars{display:flex;justify-content:center;gap:8px}
+.rcStar{width:52px;height:48px;font-size:36px;line-height:1;background:none;color:#cfcbe6}
+.rcStar.on{color:#ffb300}
+#rcFbText{box-sizing:border-box;width:100%;font-family:inherit;font-size:17px;padding:8px 10px;border:2px solid #cfcbe6;border-radius:14px;color:#2b2160;resize:none;
+  -webkit-user-select:text!important;user-select:text!important}
+#rcFeedback .rcBtn.go{min-width:140px;min-height:48px;font-size:20px}
+#rcFeedback .rcBtns{margin-top:8px}
+/* short phone screens: everything in Settings fits without scrolling */
+@media (max-height:420px){
+  #rcSettings .rcPanel{width:min(96vw,680px);padding:6px 16px 8px}
+  #rcSettings .rcHead{margin:0}
+  #rcSettings .rcHead .rcBack{height:44px;min-height:44px}
+  #rcSettings .rcRow{min-height:42px;font-size:18px}
+  #rcSettings .rcSwitch{height:36px}
+  #rcSettings .rcGrid{gap:6px;justify-content:space-between}
+  #rcSettings .rcGrid .rcBtn{min-height:44px;font-size:15px;padding:0 9px}
+}
+/* RC-SHELL-CSS-END */
+/* RC-QUIZ-CSS-BEGIN */
+/* ---------- homework ---------- */
+#rcQuiz{flex-direction:column;background:linear-gradient(#fff6d8,#ffe0b0);color:#3b2a8a;padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
+.rcqTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:6px 0 0}
+.rcqProgress{display:flex;flex-direction:column;align-items:center;font-size:18px}
+#rcqDots i{display:inline-block;width:10px;height:10px;margin:2px 3px;border-radius:50%;background:#d9cdb0}
+#rcqDots i.done{background:#43a047}
+#rcqDots i.miss{background:#e5383b}
+#rcqDots i.now{background:#7b4fd6}
+.rcqMute{width:48px;height:48px;flex:none;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+#rcqAsk{flex:1;min-height:0;display:flex;flex-direction:column}
+#rcqText{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .3em;margin:4px 0;font-size:max(22px,6vh);font-weight:bold;text-align:center}
+.rcqBlank{display:inline-block;min-width:5em;border-bottom:4px solid #7b4fd6;color:#7b4fd6;text-align:center;line-height:1.2}
+.rcqBlank.ok{color:#2e7d32;border-color:#43a047}
+.rcqBlank.no{color:#c1272d;border-color:#e5383b;text-decoration:line-through}
+#rcqFeedback{flex:none;min-height:24px;margin:0 0 6px;font-size:18px;font-weight:bold;text-align:center;line-height:1.3}
+#rcqFeedback.ok{color:#2e7d32}
+#rcqFeedback.no{color:#c1272d}
+.rcqBottom{display:flex;align-items:flex-end;gap:12px;flex:none}
+#rcqOpts,#rcqKeys{flex:1;min-width:0}
+#rcqOpts{display:flex;flex-wrap:wrap;justify-content:space-between}
+.rcqOpt{width:49%;min-height:52px;margin-top:8px;border-radius:16px;border:4px solid #d9cdb0;background:#fff;color:#3b2a8a;font-family:inherit;font-size:20px;font-weight:bold}
+.rcqOpt.sel{border-color:#7b4fd6;background:#f0e9ff}
+.rcqOpt.ok{border-color:#43a047;background:#e3f6e4;color:#1b5e20}
+.rcqOpt.no{border-color:#e5383b;background:#fde8e8;color:#8e1b1b}
+.rcqRow{display:flex;justify-content:center;gap:5px;margin-top:5px}
+.rcqKey{flex:1;max-width:64px;height:44px;padding:0;border-radius:10px;background:#fff;color:#3b2a8a;font-family:inherit;font-size:21px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.rcqKey.wide{max-width:92px;flex:1.4}
+.rcqKey:active{transform:scale(.92)}
+#rcqCheck{flex:none;width:130px;min-width:0;min-height:64px;padding:0 6px;font-size:22px}
+#rcqCheck:disabled{background:#cfcbe6;box-shadow:none}
+#rcqDone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#rcqStars{font-size:max(56px,16vh);line-height:1.2;color:#ffb300;letter-spacing:8px}
+#rcqStars .off{color:#d9cdb0}
+#rcqScore{font-size:22px;font-weight:bold;text-align:center}
+/* tablets: bigger answers and keys */
+@media (min-height:600px){
+  .rcqOpt{min-height:80px;font-size:28px}
+  .rcqKey{height:64px;max-width:88px;font-size:30px}
+  .rcqKey.wide{max-width:126px}
+  #rcqFeedback,#rcqScore{font-size:28px}
+  .rcqProgress{font-size:24px}
+  #rcqCheck{width:170px;min-height:96px;font-size:28px}
+}
+/* RC-QUIZ-CSS-END */
+/* RC-LEARN-CSS-BEGIN */
+/* ---------- lessons ---------- */
+#rcLearn{flex-direction:column;align-items:center;background:linear-gradient(#8fd3ff,#e9f8ff 60%,#c9f0b0);padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
+#rcLearn .ttl{flex:none;padding-left:126px;padding-right:126px}
+#rcLearnMsg{flex:none;margin:2px 0;font-size:20px;font-weight:bold;color:#3b2a8a;text-align:center}
+#rcLearnMsg:empty{display:none}
+#rcClasses{flex:none;display:flex;gap:10px;margin:0 0 8px}
+#rcClasses:empty{display:none}
+.rcClass{min-height:48px;padding:0 18px;border-radius:99px;border:3px solid #7b4fd6;background:#fff;color:#3b2a8a;font-family:inherit;font-weight:bold;font-size:18px}
+.rcClass[aria-pressed=true]{background:#7b4fd6;color:#fff}
+#rcTopics{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:720px}
+.rcTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding-top:2vh}
+.rcTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:210px;min-height:150px;padding:10px;border-radius:28px;background:#fff;color:#3b2a8a;font-family:inherit;font-size:22px;font-weight:bold;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.rcTile .bem{font-size:52px}
+.rcTile small{font-size:15px;color:#6b6391}
+.rcTopic{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:0 0 12px;padding:8px 18px;border-radius:20px;background:#fff;color:#3b2a8a;font-family:inherit;font-size:22px;font-weight:bold;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.rcTopic>span+span{flex:1;min-width:0}
+.rcTopic small{display:block;font-size:15px;color:#6b6391}
+.rcTopic .bem{font-size:34px}
+.rcTopic .rcStarsBit{color:#ffb300;font-size:22px;letter-spacing:2px;white-space:nowrap}
+.rcTopic .rcStarsBit i{font-style:normal;color:#d9d5ea}
+.rcTopic:disabled,.rcTile:disabled{opacity:.6}
+@media (min-height:600px){.rcTile{width:280px;min-height:220px;font-size:30px}.rcTile .bem{font-size:80px}.rcTopic{min-height:88px;font-size:28px}.rcTopic small{font-size:20px}}
+/* RC-LEARN-CSS-END */
+/* RC-STORY-CSS-BEGIN */
+/* ---------- stories ---------- */
+#rcStory{flex-direction:row;align-items:stretch;background:linear-gradient(#eee8ff,#d9f0ff);color:#2d2170;padding:6px calc(8px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left))}
+.rcsSide{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:none;width:108px}
+.rcsGap{height:48px}
+.rcsMid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:0 8px}
+#rcsStage{flex:1;min-height:0;width:100%;position:relative}
+#rcsStage svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#rcsCap{flex:none;margin:6px 0 2px;min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:max(17px,4.6vh);line-height:1.25;font-weight:bold}
+#rcsDots{flex:none;height:12px}
+#rcsDots i{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:#c3bbe8}
+#rcsDots i.on{background:#5a37c8}
+.rcsArrow{width:76px;height:76px;flex:none;border-radius:50%;background:#5a37c8;color:#fff;font-size:34px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.rcsArrow:active,.rcsRound:active{transform:scale(.92)}
+.rcsArrow:disabled{opacity:.25}
+.rcsArrow.go{background:#2e9e45;font-size:22px;font-weight:bold;font-family:inherit;width:96px;height:96px}
+.rcsRound{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.rcA-slide{animation:rcSlide .6s ease-out}
+.rcA-hop{animation:rcHop .7s ease-in-out 2}
+.rcA-float{animation:rcFloat 2.4s ease-in-out infinite}
+.rcA-zoom{animation:rcZoom .5s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes rcSlide{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rcHop{50%{transform:translateY(-18px)}}
+@keyframes rcFloat{50%{transform:translateY(-9px)}}
+@keyframes rcZoom{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rcA-slide,.rcA-hop,.rcA-float,.rcA-zoom{animation:none}}
+@media (min-height:600px){.rcsSide{width:150px}.rcsArrow{width:110px;height:110px;font-size:48px}.rcsArrow.go{width:136px;height:136px;font-size:30px}.rcsRound{width:76px;height:76px;font-size:38px}#rcsCap{font-size:28px}}
+/* RC-STORY-CSS-END */
+/* RC-CROSSWORD-CSS-BEGIN */
+/* ---------- crossword ---------- */
+#rcCross{flex-direction:column;align-items:center;background:linear-gradient(#8fd3ff,#e9f8ff 60%,#c9f0b0);padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
+#rcCross .ttl{flex:none;padding-left:126px;padding-right:126px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rcCrossSnd{position:absolute;top:1.5vh;right:2vh;right:calc(2vh + env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.18);z-index:3}
+#rcCrossList{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:760px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start}
+#rcCrossList.hidden,#rcCrossPlay.hidden{display:none}
+.rcPuz{width:150px;min-height:96px;margin:6px;padding:8px;border-radius:20px;background:#fff;color:#3b2a8a;font-family:inherit;font-weight:bold;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.rcPuz small{font-size:14px;color:#6b6391}
+.rcPuz .rcStarsBit{color:#ffb300;letter-spacing:2px}
+.rcPuz .rcStarsBit i{font-style:normal;color:#d9d5ea}
+#rcCrossPlay{flex:1;min-height:0;width:100%;display:flex;align-items:stretch;justify-content:center}
+#rcGridBox{flex:1 1 0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#rcGrid{position:relative;flex:none}
+.rcCell{position:absolute;padding:0;border:2px solid #7b4fd6;border-radius:6px;background:#fff;color:#1e2a6a;font-family:inherit;font-weight:bold;line-height:1}
+.rcCell.word{background:#fff3b0}
+.rcCell.sel{background:#ffd23f;border-color:#e5383b;border-width:3px;z-index:1}
+.rcCell.done{background:#b9ec9b;border-color:#2f8f3a}
+.rcCell.given{color:#2f8f3a}
+#rcCrossSide{flex:1 1 0;min-width:0;min-height:0;max-width:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:8px}
+#rcClue{margin:0 0 6px;min-height:40px;font-size:17px;font-weight:bold;color:#3b2a8a;text-align:center;background:#fff;border-radius:18px;padding:6px 10px;width:100%}
+#rcBank{display:flex;flex-wrap:wrap;justify-content:center}
+.rcLetter{width:44px;height:44px;margin:2px;padding:0;border-radius:12px;background:#fff;color:#1e56c8;font-family:inherit;font-weight:bold;font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+#rcCrossBtns{display:flex;margin-top:6px}
+#rcCrossBtns button{min-height:44px;margin:0 5px;padding:0 18px;border-radius:99px;background:#7b4fd6;color:#fff;font-family:inherit;font-weight:bold;font-size:18px}
+#rcCrossBtns button.hidden{display:none}
+#rcCrossParty{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:4}
+/* the Games screen now holds more than two cards */
+#glist{flex-wrap:wrap;align-content:center}
+#glist .gcard{width:23vw;max-width:46vh;height:50vh;margin:1vh 1vw;font-size:5vh;text-align:center}
+@media (min-height:600px) and (min-width:600px){#rcCross .ttl{font-size:40px}#rcClue{font-size:26px}.rcLetter{width:64px;height:64px;font-size:32px}.rcPuz{width:200px;min-height:130px;font-size:24px}#rcCrossBtns button{font-size:22px;min-height:60px}}
+@media (orientation:portrait){
+  #rcCrossPlay{flex-direction:column}
+  #rcCross .ttl{padding-left:114px;padding-right:58px;font-size:20px;min-height:64px;line-height:64px;margin:0}
+  #rcCrossSide{flex:none;width:100%;max-width:none;padding:8px 0 0}
+  #glist{flex-direction:row}
+  #glist .gcard{width:44vw;max-width:none;height:34vh;font-size:3.2vh}
+}
+/* RC-CROSSWORD-CSS-END */
+/* RC-DETECTIVE-CSS-BEGIN */
+/* ---------- little detective ---------- */
+#rcDet{flex-direction:column;align-items:center;background:linear-gradient(#ffe6a7,#fff6e0 60%,#cdeac0);padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
+#rcDet .ttl{flex:none;padding-left:126px;padding-right:126px;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rcDetSnd{position:absolute;top:1.5vh;right:2vh;right:calc(2vh + env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.18);z-index:3}
+#rcDetList{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start}
+#rcDetList.hidden,#rcDetPlay.hidden,#rcDetNext.hidden{display:none}
+.rcCase{width:200px;min-height:104px;margin:6px;padding:10px;border-radius:20px;background:#fff;color:#5b3a00;font-family:inherit;font-weight:bold;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.rcCase .rcStarsBit{color:#ffb300;letter-spacing:2px;font-size:20px}
+.rcCase .rcStarsBit i{font-style:normal;color:#ded7c6}
+#rcDetPlay{flex:1;min-height:0;width:100%;display:flex;align-items:stretch;justify-content:center}
+#rcDetStageBox{flex:1 1 0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#rcDetStage{position:relative;flex:none;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.18);background:#cdeac0}
+#rcDetStage svg{display:block;width:100%;height:100%}
+.rcFound{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #2f8f3a;color:#2f8f3a;font-weight:bold;pointer-events:none}
+#rcDetSide{flex:1 1 0;min-width:0;min-height:0;max-width:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:8px}
+#rcDetSay{margin:0 0 6px;min-height:40px;width:100%;padding:6px 10px;border-radius:18px;background:#fff;color:#5b3a00;font-size:16px;font-weight:bold;text-align:center}
+#rcDetClues{width:100%;max-height:28%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#rcDetClues p{margin:3px 0;padding:5px 9px;border-radius:14px;background:#eafbe3;color:#2b4a20;font-size:14px}
+#rcDetWho{display:flex;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.rcWho{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;min-height:72px;margin:3px;padding:4px;border-radius:16px;background:#fff;color:#5b3a00;font-family:inherit;font-weight:bold;font-size:12px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.rcWho b{font-size:28px;font-weight:normal}
+.rcWho.out{opacity:.45}
+#rcDetNext{min-height:44px;margin-top:6px;padding:0 20px;border-radius:99px;background:#e08a1e;color:#fff;font-family:inherit;font-weight:bold;font-size:18px}
+#rcDetParty{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:4}
+@media (min-height:600px) and (min-width:600px){#rcDet .ttl{font-size:40px}#rcDetSay{font-size:22px}#rcDetClues p{font-size:18px}.rcWho{width:116px;min-height:96px;font-size:15px}.rcWho b{font-size:40px}.rcCase{width:250px;font-size:22px}}
+@media (orientation:portrait){
+  #rcDet .ttl{padding-left:114px;padding-right:58px;font-size:20px;min-height:64px;line-height:64px;margin:0}
+  #rcDetPlay{flex-direction:column}
+  #rcDetSide{flex:none;width:100%;max-width:none;padding:8px 0 0}
+  #rcDetClues{max-height:22vh}
+}
+/* RC-DETECTIVE-CSS-END */
 </style>
 <script>
 /* Squarer screens (iPad, 4:3 tablets): the layout is sized for wide phones, so shrink it to fit the width. */
@@ -321,32 +550,34 @@ button.ssPill:active{transform:scale(.94)}
   <div id="pick">
     <button class="big" id="goPaint"><span class="bem">🖌️</span><span>Painting</span></button>
     <button class="big" id="goGames"><span class="bem">🎮</span><span>Games</span></button>
+    <button class="big" id="goLearn"><span class="bem">📚</span><span>Learn</span></button>
   </div>
 </div>
 
 <div id="home" class="screen hidden">
-  <aside id="cats"><div class="chead"><button class="tool" id="hBack" aria-label="Back">🏠</button><div class="logo">Rainbow Champs</div></div></aside>
+  <aside id="cats"><div class="chead"><button class="rcBack" id="hBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><div class="logo">Rainbow Champs</div></div></aside>
   <div id="gridwrap"><div id="grid"></div></div>
 </div>
 
 <div id="games" class="screen hidden">
-  <button class="tool backb" id="gBack" aria-label="Back">🏠</button>
+  <button class="rcBack rcCorner" id="gBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ttl">🎮 Games</div>
   <div id="glist"></div>
 </div>
 
 <div id="levels" class="screen hidden">
-  <button class="tool backb" id="lBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="rcBack rcCorner" id="lBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ttl">🧪 Colour Sort</div>
   <div id="lvwrap"><div id="lvgrid"></div></div>
 </div>
 
 <div id="sort" class="screen hidden">
   <aside id="stools">
-    <button class="tool" id="sBack" aria-label="Levels"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="rcBack" id="sBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
     <button class="tool" id="sUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5L3 11l6 6M3 11h11a6 6 0 0 1 0 12h-3" fill="none" stroke="#1e88e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button>
     <button class="tool" id="sAgain" aria-label="Start again">🔄</button>
     <button class="tool" id="sPlus" aria-label="Extra tube">➕</button>
+    <button class="tool rcMute" aria-label="Sound">🔊</button>
   </aside>
   <div id="sarea"><div id="slabel">Level 1</div><div id="sboard"></div></div>
   <div id="sparty"></div>
@@ -354,11 +585,12 @@ button.ssPill:active{transform:scale(.94)}
 
 <div id="paint" class="screen hidden">
   <aside id="tools">
-    <button class="tool" id="bHome" aria-label="Home">🏠</button>
+    <button class="rcBack" id="bHome" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
     <button class="tool" id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5L3 11l6 6M3 11h11a6 6 0 0 1 0 12h-3" fill="none" stroke="#1e88e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button>
     <button class="tool" id="bClean" aria-label="Clean">🧽</button>
-    <button class="tool" id="bPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="tool" id="bNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#43a047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="tool rcPic" id="bPrev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M10 17l-3 3 3 3M7 20h10"/></g></svg></button>
+    <button class="tool rcPic" id="bNext" aria-label="Next picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M14 17l3 3-3 3M17 20H7"/></g></svg></button>
+    <button class="tool rcMute" aria-label="Sound">🔊</button>
   </aside>
   <div id="stage"><div id="canvas"></div></div>
   <aside id="palette"></aside>
@@ -367,10 +599,11 @@ button.ssPill:active{transform:scale(.94)}
 
 <div id="trace" class="screen hidden">
   <aside id="ttools">
-    <button class="tool" id="tHome" aria-label="Home">🏠</button>
+    <button class="rcBack" id="tHome" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
     <button class="tool" id="tClean" aria-label="Clean">🧽</button>
-    <button class="tool" id="tPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="tool" id="tNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#43a047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="tool rcPic" id="tPrev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M10 17l-3 3 3 3M7 20h10"/></g></svg></button>
+    <button class="tool rcPic" id="tNext" aria-label="Next picture"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 12l4-4 3 3 2-2 3 3"/><path d="M14 17l3 3-3 3M17 20H7"/></g></svg></button>
+    <button class="tool rcMute" aria-label="Sound">🔊</button>
   </aside>
   <div id="tleft"><div id="tcard"><div id="tbig"></div><div id="tword"></div><div id="tcount"></div></div></div>
   <div id="tstage"><div id="tcanvas"></div></div>
@@ -380,7 +613,7 @@ button.ssPill:active{transform:scale(.94)}
 <!-- SS-HTML-BEGIN -->
 <!-- ==================== SHOOTING STAR screens ==================== -->
 <div id="ssHome" class="screen hidden">
-  <button class="tool backb" id="ssHBack" aria-label="Back to games">🏠</button>
+  <button class="rcBack rcCorner" id="ssHBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ssTop"><button class="ssPill" id="ssTrackPill" aria-label="Change player"></button><span class="ssPill" id="ssCoins" aria-label="Coins">🪙 0</span></div>
   <div class="ssTitle">⭐ Shooting Star</div>
   <div id="ssHomeBtns">
@@ -396,13 +629,13 @@ button.ssPill:active{transform:scale(.94)}
 </div>
 
 <div id="ssTrack" class="screen hidden">
-  <button class="tool backb" id="ssTBack" aria-label="Back">🏠</button>
+  <button class="rcBack rcCorner" id="ssTBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ttl" data-t="pick">Who is playing today?</div>
   <div id="ssTrackList"></div>
 </div>
 
 <div id="ssMap" class="screen hidden">
-  <button class="tool backb" id="ssMBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="rcBack rcCorner" id="ssMBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ssTop"><span class="ssPill" id="ssMapStars">⭐ 0</span></div>
   <div class="ttl" id="ssMapTtl">🚀</div>
   <div id="ssMapWrap"><div id="ssMapList"></div></div>
@@ -411,7 +644,7 @@ button.ssPill:active{transform:scale(.94)}
 <div id="ssPlay" class="screen hidden">
   <canvas id="ssCv" role="img" aria-label="Shooting Star game"></canvas>
   <div id="ssHud">
-    <button class="tool" id="ssPause" aria-label="Pause">⏸️</button>
+    <button class="rcBack" id="ssPause" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
     <div id="ssStat"><div id="ssScore">0</div><div id="ssLives" aria-label="Lives"></div><div id="ssPow" aria-label="Power-ups"></div></div>
   </div>
   <div id="ssLive" aria-live="polite"></div>
@@ -420,20 +653,20 @@ button.ssPill:active{transform:scale(.94)}
 </div>
 
 <div id="ssShips" class="screen hidden">
-  <button class="tool backb" id="ssSBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="rcBack rcCorner" id="ssSBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ssTop"><span class="ssPill" id="ssCoins2">🪙 0</span></div>
   <div class="ttl">🛸 <span data-t="ships">Ships</span></div>
   <div id="ssShipList"></div>
 </div>
 
 <div id="ssAch" class="screen hidden">
-  <button class="tool backb" id="ssABack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="rcBack rcCorner" id="ssABack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ttl">🏅 <span data-t="ach">Trophies</span></div>
   <div id="ssAchList"></div>
 </div>
 
 <div id="ssParent" class="screen hidden">
-  <button class="tool backb" id="ssPBack" aria-label="Close parents' zone">✖️</button>
+  <button class="rcBack rcCorner" id="ssPBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
   <div class="ttl">👪 Parents' Zone</div>
   <div id="ssGate"></div>
   <div id="ssPZ" class="hidden"></div>
@@ -441,6 +674,158 @@ button.ssPill:active{transform:scale(.94)}
 
 <div id="ssBreak" class="ssOver hidden" role="dialog" aria-label="Break time"></div>
 <!-- SS-HTML-END -->
+<!-- RC-SHELL-HTML-BEGIN -->
+<!-- shell: exit, settings, questions -->
+<button id="rcExit" class="rcTopBtn hidden" aria-label="Exit">✖ Exit</button>
+<button id="rcGear" class="rcRound" aria-label="Settings">⚙️</button>
+<div id="rcSettings" class="rcOver hidden" role="dialog" aria-label="Settings">
+  <div class="rcPanel">
+    <div class="rcHead"><button class="rcBack" id="rcSetBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Settings</b></div>
+    <div class="rcRow"><span>🔊 Sound</span><button class="rcSwitch" id="rcSound"></button></div>
+    <div class="rcRow"><span>Volume</span><input type="range" id="rcVol" min="0" max="100" step="5" aria-label="Volume"><b id="rcVolN"></b></div>
+    <div class="rcRow"><span>🗣️ Read aloud</span><button class="rcSwitch" id="rcNarr"></button></div>
+    <div class="rcRow"><span>📳 Vibration</span><button class="rcSwitch" id="rcVib"></button></div>
+    <div class="rcNote">For grown-ups</div>
+    <div class="rcGrid">
+      <button class="rcBtn plain" id="rcParents">👪 Parents' area</button>
+      <button class="rcBtn plain hidden" id="rcRate">⭐ Rate the app</button>
+      <button class="rcBtn plain" id="rcFeed">✉️ Feedback</button>
+      <button class="rcBtn plain" id="rcPriv">🔒 Privacy policy</button>
+      <span class="hidden" id="rcExitRow"><button class="rcBtn plain" id="rcExit2">✖ Exit app</button></span>
+    </div>
+  </div>
+</div>
+<div id="rcDialog" class="rcOver hidden" role="dialog" aria-modal="true" aria-labelledby="rcDlgT">
+  <div class="rcBox"><h2 id="rcDlgT"></h2>
+    <div class="rcBtns"><button class="rcBtn go" id="rcNo"></button><button class="rcBtn plain" id="rcYes"></button></div>
+  </div>
+</div>
+
+<div id="rcUpdate" class="rcOver hidden" role="dialog" aria-modal="true" aria-labelledby="rcUpT">
+  <div class="rcBox"><h2 id="rcUpT">A new version is ready! 🎉</h2>
+    <p>Ask a grown-up to update Rainbow Champs.</p>
+    <div class="rcBtns"><button class="rcBtn go" id="rcUpGo">⬇️ Update</button><button class="rcBtn plain" id="rcUpLater">Later</button></div>
+  </div>
+</div>
+
+<div id="rcFeedback" class="rcOver hidden" role="dialog" aria-label="Feedback">
+  <div class="rcPanel">
+    <div class="rcHead"><button class="rcBack" id="rcFbBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Feedback</b></div>
+    <div id="rcStars"><button class="rcStar" data-n="1" aria-label="1 stars">★</button><button class="rcStar" data-n="2" aria-label="2 stars">★</button><button class="rcStar" data-n="3" aria-label="3 stars">★</button><button class="rcStar" data-n="4" aria-label="4 stars">★</button><button class="rcStar" data-n="5" aria-label="5 stars">★</button></div>
+    <textarea id="rcFbText" maxlength="500" rows="3" aria-label="Your feedback" placeholder="What did your child like? What should we fix?"></textarea>
+    <div class="rcBtns"><button class="rcBtn go" id="rcFbSave">Save</button><button class="rcBtn plain hidden" id="rcFbSend">Send by email</button></div>
+    <p class="rcNote" id="rcFbNote" aria-live="polite"></p>
+  </div>
+</div>
+<div id="rcPrivacy" class="rcOver hidden" role="dialog" aria-label="Privacy policy">
+  <div class="rcPanel">
+    <div class="rcHead"><button class="rcBack" id="rcPvBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><b>Privacy policy</b></div>
+    <p>Rainbow Champs does not collect or send us any personal information. It has no accounts, no advertising and no analytics, and it works offline.</p>
+    <p><b>Saved on this device:</b> coloured pictures and tracing, game progress, homework scores and where you are in a story, your settings, the Parents' Zone PIN in scrambled form, any feedback you write, and counts used to decide when to show the store's rating window. Your phone's own backup may include this data. Removing the app deletes it from the phone.</p>
+    <p><b>Updates:</b> to tell you when a new version of the app is out, it asks Google Play (Android) or Apple's App Store (iPhone and iPad). It sends nothing about you or your child.</p>
+    <p><b>Permissions:</b> vibration only, for gentle buzzes.</p>
+    <p><b>Voice:</b> the phone's own text-to-speech reads words aloud. The app never records or listens.</p>
+    <p><b>Rating and feedback:</b> the rating window and store page are provided by Google or Apple under their own policies. Feedback leaves the phone only if you send the email yourself.</p>
+    <p>Full policy: vijaysahu12.github.io/little_painter</p>
+  </div>
+</div>
+<!-- RC-SHELL-HTML-END -->
+<!-- RC-QUIZ-HTML-BEGIN -->
+<!-- homework -->
+<div id="rcQuiz" class="screen hidden">
+  <div class="rcqTop">
+    <button class="rcBack" id="rcqBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
+    <div class="rcqProgress"><b id="rcqCount"></b><span id="rcqDots"></span></div>
+    <button class="rcqMute rcMute" aria-label="Sound">🔊</button>
+  </div>
+  <div id="rcqAsk">
+    <p id="rcqText"></p>
+    <p id="rcqFeedback" aria-live="polite"></p>
+    <div class="rcqBottom">
+      <div id="rcqOpts"></div>
+      <div id="rcqKeys"></div>
+      <button class="rcBtn go" id="rcqCheck"></button>
+    </div>
+  </div>
+  <div id="rcqDone" class="hidden">
+    <div id="rcqStars"></div>
+    <p id="rcqScore"></p>
+    <div class="rcBtns"><button class="rcBtn plain" id="rcqAgain">🔄 Try again</button><button class="rcBtn go" id="rcqTopics">📚 Topics</button></div>
+  </div>
+</div>
+<!-- RC-QUIZ-HTML-END -->
+<!-- RC-LEARN-HTML-BEGIN -->
+<!-- lessons: subject, topic and story pickers -->
+<div id="rcLearn" class="screen hidden">
+  <button class="rcBack rcCorner" id="rcLearnBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
+  <div class="ttl" id="rcLearnTitle">📚 Learn</div>
+  <p id="rcLearnMsg" aria-live="polite"></p>
+  <div id="rcClasses"></div>
+  <div id="rcTopics"></div>
+</div>
+<!-- RC-LEARN-HTML-END -->
+<!-- RC-STORY-HTML-BEGIN -->
+<!-- story player -->
+<div id="rcStory" class="screen hidden">
+  <div class="rcsSide">
+    <button class="rcBack" id="rcsBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
+    <button class="rcsArrow" id="rcsPrev" aria-label="Previous picture">◀</button>
+    <span class="rcsGap"></span>
+  </div>
+  <div class="rcsMid">
+    <div id="rcsStage"></div>
+    <p id="rcsCap" aria-live="polite"></p>
+    <div id="rcsDots"></div>
+  </div>
+  <div class="rcsSide">
+    <button class="rcsRound rcMute" aria-label="Sound">🔊</button>
+    <button class="rcsArrow" id="rcsNext" aria-label="Next picture">▶</button>
+    <button class="rcsRound" id="rcsSay" aria-label="Read it again">🗣️</button>
+  </div>
+</div>
+<!-- RC-STORY-HTML-END -->
+<!-- RC-VOICE-HTML-BEGIN -->
+<script src="voice/manifest.js"></script>
+<!-- RC-VOICE-HTML-END -->
+<!-- RC-CROSSWORD-HTML-BEGIN -->
+<!-- crossword: a list of puzzles, then the grid with its clue and letters -->
+<div id="rcCross" class="screen hidden">
+  <button class="rcBack rcCorner" id="rcCrossBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
+  <button id="rcCrossSnd" aria-label="Sound">🔊</button>
+  <div class="ttl" id="rcCrossTitle">✏️ Crossword</div>
+  <div id="rcCrossList"></div>
+  <div id="rcCrossPlay" class="hidden">
+    <div id="rcGridBox"><div id="rcGrid"></div></div>
+    <div id="rcCrossSide">
+      <p id="rcClue" aria-live="polite"></p>
+      <div id="rcBank"></div>
+      <div id="rcCrossBtns"><button id="rcHint">💡 Hint</button><button id="rcNextPuzzle" class="hidden">Next ▶</button></div>
+    </div>
+  </div>
+  <div id="rcCrossParty"></div>
+</div>
+<script src="content/crossword.js"></script>
+<!-- RC-CROSSWORD-HTML-END -->
+<!-- RC-DETECTIVE-HTML-BEGIN -->
+<!-- little detective: a list of cases, then the picture with its clues and suspects -->
+<div id="rcDet" class="screen hidden">
+  <button class="rcBack rcCorner" id="rcDetBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
+  <button id="rcDetSnd" aria-label="Sound">🔊</button>
+  <div class="ttl" id="rcDetTitle">🔍 Detective</div>
+  <div id="rcDetList"></div>
+  <div id="rcDetPlay" class="hidden">
+    <div id="rcDetStageBox"><div id="rcDetStage"></div></div>
+    <div id="rcDetSide">
+      <p id="rcDetSay" aria-live="polite"></p>
+      <div id="rcDetClues"></div>
+      <div id="rcDetWho"></div>
+      <button id="rcDetNext" class="hidden">Next ▶</button>
+    </div>
+  </div>
+  <div id="rcDetParty"></div>
+</div>
+<script src="content/detective.js"></script>
+<!-- RC-DETECTIVE-HTML-END -->
 
 <script>
 /* =====================================================================
@@ -807,15 +1192,19 @@ function tone(f,t,d,v){
     var o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime+(t||0);
     o.type='sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+d);
     g.gain.setValueAtTime(v||.25,n);g.gain.exponentialRampToValueAtTime(.001,n+d);
-    o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02);
+    o.connect(g);g.connect(RC.audio.out(actx));o.start(n);o.stop(n+d+.02);
   }catch(e){}
 }
 function say(t){
-  if(!soundOn)return;
-  try{
-    if(window.Android&&Android.speak){Android.speak(t);return}
-    if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u)}
-  }catch(e){}
+  if(!soundOn||!RC.settings.narration)return;
+  var phone=function(){
+    try{
+      if(window.Android&&Android.speak){Android.speak(t);return}
+      if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.2;u.volume=RC.voiceVolume();speechSynthesis.speak(u)}
+    }catch(e){}
+  };
+  if(typeof RCVoiceUI==='object'&&RCVoiceUI.play(t,phone))return;
+  phone();
 }
 
 /* ---------- drawing helpers ---------- */
@@ -945,6 +1334,7 @@ function goHome(){
   cur=null;curSvg=null;showCat(curCat);tone(440,0,.12);
 }
 function party(){
+  RC.activityDone();
   var box=$('party'),i,b,cs=['#e5383b','#fdd835','#43a047','#1e88e5','#f06292','#fb8c00','#8e24aa'];
   box.innerHTML='<div id="bravo">'+pick(['⭐ Well done! ⭐','🎉 Yippee! 🎉','🏆 Awesome champ! 🏆','🌈 Beautiful! 🌈','🎊 Party time! 🎊'])+'</div>';
   for(i=0;i<46;i++){
@@ -973,12 +1363,16 @@ var WINS=['Yippee! Awesome champ!','Hurray! Party time!','Congratulations! You d
 var lastP=-1;
 function pick(a){var i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===lastP);lastP=i;return a[i]}
 function kid(t){
-  if(!soundOn)return;
-  try{
-    if(window.Android&&Android.speakKid){Android.speakKid(t);return}
-    if(window.Android&&Android.speak){Android.speak(t);return}
-    if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.pitch=1.9;speechSynthesis.speak(u)}
-  }catch(e){}
+  if(!soundOn||!RC.settings.narration)return;
+  var phone=function(){
+    try{
+      if(window.Android&&Android.speakKid){Android.speakKid(t);return}
+      if(window.Android&&Android.speak){Android.speak(t);return}
+      if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.pitch=1.9;u.volume=RC.voiceVolume();speechSynthesis.speak(u)}
+    }catch(e){}
+  };
+  if(typeof RCVoiceUI==='object'&&RCVoiceUI.play(t,phone))return;
+  phone();
 }
 /* a bubbly "bloop" plus a bright note from a happy scale: every fill sounds musical */
 var SCALE=[523,587,659,784,880,1047,1175,1319];
@@ -988,10 +1382,10 @@ function bloop(){
     var n=a.currentTime,o=a.createOscillator(),g=a.createGain(),f=SCALE[Math.floor(Math.random()*SCALE.length)],o2=a.createOscillator(),g2=a.createGain();
     o.type='sine';o.frequency.setValueAtTime(260,n);o.frequency.exponentialRampToValueAtTime(720,n+.09);
     g.gain.setValueAtTime(.35,n);g.gain.exponentialRampToValueAtTime(.001,n+.14);
-    o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+.15);
+    o.connect(g);g.connect(RC.audio.out(a));o.start(n);o.stop(n+.15);
     o2.type='triangle';o2.frequency.setValueAtTime(f,n+.05);
     g2.gain.setValueAtTime(.001,n);g2.gain.linearRampToValueAtTime(.22,n+.07);g2.gain.exponentialRampToValueAtTime(.001,n+.42);
-    o2.connect(g2);g2.connect(a.destination);o2.start(n);o2.stop(n+.44);
+    o2.connect(g2);g2.connect(RC.audio.out(a));o2.start(n);o2.stop(n+.44);
   }catch(e){}
 }
 /* crowd "yaaay": shaped noise, party whistles and a fanfare */
@@ -1003,16 +1397,16 @@ function partyNoise(){
     var src=a.createBufferSource(),bp=a.createBiquadFilter(),ng=a.createGain();
     src.buffer=buf;bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(900,n);bp.frequency.linearRampToValueAtTime(1500,n+.5);bp.frequency.linearRampToValueAtTime(1100,n+d);
     ng.gain.setValueAtTime(.001,n);ng.gain.linearRampToValueAtTime(.22,n+.15);ng.gain.setValueAtTime(.2,n+.9);ng.gain.linearRampToValueAtTime(.001,n+d);
-    src.connect(bp);bp.connect(ng);ng.connect(a.destination);src.start(n);
+    src.connect(bp);bp.connect(ng);ng.connect(RC.audio.out(a));src.start(n);
     for(i=0;i<4;i++){
       o=a.createOscillator();g=a.createGain();t=n+.1+i*.28;f=900+Math.random()*500;
       o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.1,t+.22);
       g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.25);
-      o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.27);
+      o.connect(g);g.connect(RC.audio.out(a));o.start(t);o.stop(t+.27);
     }
     [[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(function(x){
       o=a.createOscillator();g=a.createGain();t=n+x[1];o.type='square';o.frequency.setValueAtTime(x[0],t);
-      g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.22);
+      g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(RC.audio.out(a));o.start(t);o.stop(t+.22);
     });
   }catch(e){}
 }
@@ -1054,6 +1448,7 @@ function drawTubes(gi,gn){
 }
 var sBusy=false,sTok=0;
 function vib(k){
+  if(!RC.settings.vibration)return;
   try{
     if(window.Android&&Android.vibrate){Android.vibrate(k);return}
     if(navigator.vibrate)navigator.vibrate({tap:12,ok:30,bad:[50,60,50],win:[30,50,30,50,100]}[k]||12);
@@ -1073,7 +1468,7 @@ function buzz(){
     var o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;
     o.type='square';o.frequency.setValueAtTime(150,n);o.frequency.linearRampToValueAtTime(105,n+.1);
     g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.11);
-    o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+.12);
+    o.connect(g);g.connect(RC.audio.out(a));o.start(n);o.stop(n+.12);
   })}catch(e){}
 }
 /* water pouring into a glass: filtered noise that rises in pitch as the glass fills, plus bubbles */
@@ -1086,12 +1481,12 @@ function pourSound(d){
     src.buffer=buf;f.type='bandpass';f.Q.value=5;
     f.frequency.setValueAtTime(380,n);f.frequency.exponentialRampToValueAtTime(1500,n+d);
     g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.5,n+.06);g.gain.setValueAtTime(.5,n+d-.1);g.gain.linearRampToValueAtTime(.001,n+d);
-    src.connect(f);f.connect(g);g.connect(a.destination);src.start(n);
+    src.connect(f);f.connect(g);g.connect(RC.audio.out(a));src.start(n);
     for(i=0;i<Math.floor(d*9);i++){
       o=a.createOscillator();bg=a.createGain();t=n+.05+Math.random()*(d-.15);fq=500+Math.random()*700;
       o.frequency.setValueAtTime(fq,t);o.frequency.exponentialRampToValueAtTime(fq*1.8,t+.06);
       bg.gain.setValueAtTime(.07,t);bg.gain.exponentialRampToValueAtTime(.001,t+.07);
-      o.connect(bg);bg.connect(a.destination);o.start(t);o.stop(t+.08);
+      o.connect(bg);bg.connect(RC.audio.out(a));o.start(t);o.stop(t+.08);
     }
   }catch(e){}
 }
@@ -1169,7 +1564,7 @@ function extraTube(){
 }
 function checkWin(){
   var i;for(i=0;i<sT.length;i++)if(sT[i].length&&!isFull(sT[i]))return;
-  sWon=true;vib('win');
+  sWon=true;vib('win');RC.activityDone();
   if(sLv>sDone){sDone=sLv;try{localStorage.setItem('lp_sort',String(sDone))}catch(e){}}
   var box=$('sparty'),b,cs=['#e5383b','#fdd835','#43a047','#1e88e5','#f06292','#fb8c00','#8e24aa'],lv=sLv;
   box.innerHTML='<div class="bravo">'+pick(['⭐ Well done! ⭐','🎉 Yippee! 🎉','🏆 Awesome champ! 🏆','🎊 Party time! 🎊'])+'</div>';
@@ -1305,7 +1700,7 @@ function cheer(box,msg){
 function numFinish(){
   nFin=true;placeDot();
   nDone[nCur]=nCols.slice();try{localStorage.setItem('lp_num',JSON.stringify(nDone))}catch(e){}
-  vib('win');cheer($('tparty'),'🎉 '+NUMS[nCur].w+'! 🎉');partyNoise();
+  vib('win');RC.activityDone();cheer($('tparty'),'🎉 '+NUMS[nCur].w+'! 🎉');partyNoise();
   var w=NUMS[nCur].w+'! '+pick(WINS);setTimeout(function(){kid(w)},700);
 }
 function numHome(){$('tparty').innerHTML='';show('home');showCat('num');tone(440,0,.12)}
@@ -2082,19 +2477,25 @@ function applyLang(){var n=document.querySelectorAll('[data-t]'),i;for(i=0;i<n.l
 var hiVoiceWeb=null;
 function webHindi(){if(hiVoiceWeb!==null)return hiVoiceWeb;try{var v=speechSynthesis.getVoices();hiVoiceWeb=v.some(function(x){return /^hi/i.test(x.lang)})}catch(e){hiVoiceWeb=false}return hiVoiceWeb}
 function speak(line,kidV){
-  if(!soundOn||!ST.prefs.voice||!line)return;
+  if(!soundOn||!RC.settings.narration||!ST.prefs.voice||!line)return;
   $('ssLive').textContent=L2(line);
   try{
     if(hi()&&line.hi){
-      if(window.Android&&Android.speakLang){Android.speakLang(line.hi,'hi-IN',line.en);return}
-      if(window.speechSynthesis&&webHindi()){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(line.hi);u.lang='hi-IN';u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}
+      if(typeof RCVoiceUI==='object'&&RCVoiceUI.play(line.hi,function(){hindiTts(line)}))return;
+      if(hindiTts(line))return;
     }
     if(kidV)kid(line.en);else say(line.en);
   }catch(e){}
 }
-function hush(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(window.Android&&Android.stopSpeech)Android.stopSpeech()}catch(e){}}
+/* the phone's Hindi voice; false when the browser has none */
+function hindiTts(line){
+  if(window.Android&&Android.speakLang){Android.speakLang(line.hi,'hi-IN',line.en);return true}
+  if(window.speechSynthesis&&webHindi()){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(line.hi);u.lang='hi-IN';u.rate=.9;u.pitch=1.2;u.volume=RC.voiceVolume();speechSynthesis.speak(u);return true}
+  return false;
+}
+function hush(){if(typeof RCVoiceUI==='object')RCVoiceUI.stop();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(window.Android&&Android.stopSpeech)Android.stopSpeech()}catch(e){}}
 function fx(f,t,d,v){if(ST.prefs.effects)tone(f,t,d,v)}
-function buzzSoft(){if(!ST.prefs.effects)return;var a=ac();if(!a)return;try{var n=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(330,n);o.frequency.exponentialRampToValueAtTime(220,n+.18);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.2);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+.22)}catch(e){}}
+function buzzSoft(){if(!ST.prefs.effects)return;var a=ac();if(!a)return;try{var n=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(330,n);o.frequency.exponentialRampToValueAtTime(220,n+.18);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.2);o.connect(g);g.connect(RC.audio.out(a));o.start(n);o.stop(n+.22)}catch(e){}}
 function popSnd(){if(!ST.prefs.effects||!soundOn)return;bloop()}
 function chime(){fx(784,0,.12,.18);fx(988,.08,.12,.18);fx(1175,.16,.18,.18)}
 function hap(k){if(ST.prefs.haptics)vib(k)}
@@ -2106,7 +2507,7 @@ function musicOn(){
     var a=ac();if(!a||!ST.prefs.music||!soundOn)return;
     try{var n=a.currentTime,o=a.createOscillator(),g=a.createGain(),f=TUNE[music.i++%TUNE.length];
       o.type='sine';o.frequency.setValueAtTime(f/2,n);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.035,n+.05);g.gain.exponentialRampToValueAtTime(.0001,n+.5);
-      o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+.55)}catch(e){}
+      o.connect(g);g.connect(RC.audio.out(a));o.start(n);o.stop(n+.55)}catch(e){}
   },520);
 }
 function musicOff(){if(music.t){clearInterval(music.t);music.t=null}}
@@ -2448,14 +2849,15 @@ function pauseGame(silent){
   var ov=$('ssOv'),endless=G.mode==='endless';
   ov.innerHTML='<div class="ssBox"><h2>⏸️ '+T('paused')+'</h2><div class="ssRow"><button class="ssBtn go" id="ssRes">▶ '+T('resume')+'</button></div>'+
     '<div class="ssRow"><button class="ssBtn soft" id="ssRst">🔄 '+T('restart')+'</button>'+(endless?'<button class="ssBtn" id="ssFin">🏁 '+T('finish')+'</button>':'<button class="ssBtn" id="ssMapB">🗺️ '+T('map')+'</button>')+
-    '<button class="ssBtn grey" id="ssHomeB">🏠 '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+(soundOn?'🔊':'🔇')+'</button></div></div>';
+    '<button class="ssBtn grey" id="ssHomeB">🏠 '+T('home')+'</button><button class="ssBtn grey" id="ssMute" aria-label="Sound on or off">'+(soundOn?'🔊':'🔇')+'</button><button class="ssBtn grey" id="ssSet" aria-label="Settings">⚙️</button></div></div>';
   ov.className='ssOver';ov.onclick=null;
   $('ssRes').onclick=resume;
   $('ssRst').onclick=function(){ov.className='ssOver hidden';G.paused=false;play(G.realL&&G.tut?G.realL:G.L,G.mode)};
   if(endless)$('ssFin').onclick=function(){ov.className='ssOver hidden';G.paused=false;G.g.state='lost';G.g.reason='finish';endAttempt()};
   else $('ssMapB').onclick=function(){leave();openMap()};
   $('ssHomeB').onclick=function(){leave();openHome()};
-  $('ssMute').onclick=function(){soundOn=!soundOn;try{localStorage.setItem('lp_snd',soundOn?'1':'0')}catch(e){}if(typeof sndIcon==='function')sndIcon();this.textContent=soundOn?'🔊':'🔇';if(soundOn)tone(600,0,.12)};
+  $('ssSet').onclick=function(){RC.ui.openSettings()};
+  $('ssMute').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());this.textContent=soundOn?'🔊':'🔇';if(soundOn)tone(600,0,.12)};
 }
 function resume(){if(overLimit()){showBreak();return}var ov=$('ssOv');ov.className='ssOver hidden';ov.innerHTML='';G.paused=false;G.last=performance.now();G.acc=0;G.touch=null;musicOn();startLoop()}
 function leave(){if(G.tut){G.tut=0;$('ssTipLayer').innerHTML=''}$('ssOv').className='ssOver hidden';stopLoop();hush();if(G.g&&G.g.state==='playing'&&G.mode==='endless'){var gg=G.g;C.recordEndless(ST,G.L.skillTrack,gg.score,gg.stats.good)}G.g=null;G.paused=false;save()}
@@ -2467,6 +2869,7 @@ function endAttempt(){
   else{out=C.recordEndless(ST,tid,sum.score,sum.good);coins=out.coins;ach=out.ach;newBest=out.newBest}
   save();
   var won=sum.won||G.mode==='endless',ov=$('ssOv');
+  if(sum.won)RC.activityDone();
   if(won){
     var st='';for(var i=1;i<=3;i++)st+='<span class="'+(G.mode==='endless'||i<=sum.stars?'':'off')+'" style="animation-delay:'+(i*.25)+'s">⭐</span>';
     html+='<div class="ssBox"><h2>'+(L.guardianRules?'💖 '+T('thanks'):T('wonderful'))+'</h2><div class="ssStars">'+(G.mode==='endless'?'🫧':st)+'</div>';
@@ -2588,9 +2991,24 @@ function openAch(){
 
 /* ---------- Parents' Zone: grown-up check, then a PIN only the parent knows ---------- */
 var gate={mode:null,buf:'',q:null,first:null,fails:0,until:0,after:null};
-function openParent(after){gate.after=after||null;gate.buf='';$('ssPZ').className='hidden';$('ssGate').className='';
+function openParent(after){gate.after=after||null;gate.pass=gate.cancel=null;gate.from=scr;gate.open=false;gate.buf='';$('ssPZ').className='hidden';$('ssGate').className='';
   if(!ST.pin){gate.mode='adult';gate.q=C.adultQuestion(null,false)}else gate.mode='pin';
   drawGate();show('ssParent')}
+/* the same grown-up check, for other parts of the app: run onPass, then stay where we were */
+function gateFor(onPass,onCancel){openParent();gate.pass=onPass;gate.cancel=onCancel}
+function passed(){
+  if(gate.pass){var f=gate.pass;gate.pass=gate.cancel=null;show(gate.from);f();return}
+  gate.open=true;openZone();
+}
+/* the Parents' Zone opened from Settings returns to the screen it came from, and to a paused game;
+   from the other Shooting Star screens it returns to Shooting Star's home, which redraws with the new settings */
+function openParents(){var from=scr;openParent(from==='ssPlay'||from.indexOf('ss')!==0?from:null)}
+function closeParent(){
+  if(gate.pass){var c=gate.cancel;gate.pass=gate.cancel=null;show(gate.from);if(c)c();return}
+  var wasOpen=gate.open;gate.open=false;
+  if(gate.after==='break')show('games');else if(gate.after)show(gate.after);else openHome();
+  if(wasOpen)RC.parentLeft();
+}
 function drawGate(){
   var g=$('ssGate'),msg='',locked=Date.now()<gate.until;
   if(gate.mode==='adult')msg='Grown-ups: to set up the Parents\' Zone, type the answer to <b>'+gate.q.q+'</b>';
@@ -2615,8 +3033,8 @@ function key(k){
   if(gate.mode==='adult'||gate.mode==='forgot'){
     if(parseInt(gate.buf,10)===gate.q.a){gate.mode='new1';gate.buf=''}else{fail();gate.q=C.adultQuestion(null,gate.mode==='forgot');gate.buf=''}
   }else if(gate.mode==='new1'){if(gate.buf.length===4){gate.first=gate.buf;gate.mode='new2'}gate.buf=''}
-  else if(gate.mode==='new2'){if(gate.buf===gate.first){ST.pin=C.makePin(gate.buf);save();gate.buf='';openZone();return}gate.mode='new1';gate.buf=''}
-  else if(gate.mode==='pin'){if(C.checkPin(ST.pin,gate.buf)){gate.buf='';gate.fails=0;openZone();return}fail();gate.buf=''}
+  else if(gate.mode==='new2'){if(gate.buf===gate.first){ST.pin=C.makePin(gate.buf);save();gate.buf='';passed();return}gate.mode='new1';gate.buf=''}
+  else if(gate.mode==='pin'){if(C.checkPin(ST.pin,gate.buf)){gate.buf='';gate.fails=0;passed();return}fail();gate.buf=''}
   drawGate();
 }
 function fail(){buzzSoft();gate.fails++;if(gate.fails>=5){gate.fails=0;gate.until=Date.now()+60000;setTimeout(drawGate,60500)}}
@@ -2696,7 +3114,7 @@ function init(){
   $('ssHBack').onclick=function(){tone(440,0,.12);show('games')};
   $('ssTBack').onclick=function(){tone(440,0,.12);openHome()};
   $('ssMBack').onclick=$('ssSBack').onclick=$('ssABack').onclick=function(){tone(440,0,.12);openHome()};
-  $('ssPBack').onclick=function(){tone(440,0,.12);if(gate.after==='break')show('games');else openHome()};
+  $('ssPBack').onclick=function(){tone(440,0,.12);closeParent()};
   $('ssGoPlay').onclick=function(){fx(620,0,.12);openMap()};
   $('ssGoEndless').onclick=openEndless;$('ssGoDaily').onclick=openDaily;$('ssGoShips').onclick=openShips;$('ssGoAch').onclick=openAch;
   $('ssGoParent').onclick=function(){openParent()};
@@ -2713,18 +3131,1655 @@ function back(){
   if(scr==='ssHome'){show('games');return true}
   return false;
 }
-return {init:init,back:back,orient:orient,overLimit:overLimit,showBreak:showBreak,state:function(){return ST},G:G,openHome:openHome,openMap:openMap,play:play,save:save};
+return {init:init,gate:gateFor,openParents:openParents,back:back,orient:orient,overLimit:overLimit,showBreak:showBreak,state:function(){return ST},G:G,openHome:openHome,openMap:openMap,play:play,save:save};
 })();
 /* SS-UI-END */
+/* RC-SHELL-CORE-BEGIN */
+/* shell logic: saved data, settings, navigation, rating rules. No page access here. */
+var RC=(typeof window!=='undefined'&&window.RC)||{};
+
+/* JSON in localStorage that never throws: storage can be blocked, full or hold junk */
+var RCStore={create:function(storage){
+  return {
+    raw:function(key){try{return storage.getItem(key)}catch(e){return null}},
+    setRaw:function(key,value){try{storage.setItem(key,value)}catch(e){}},
+    get:function(key,fallback){
+      try{var v=storage.getItem(key);if(v===null||v===undefined)return fallback;return JSON.parse(v)}catch(e){return fallback}
+    },
+    set:function(key,value){try{storage.setItem(key,JSON.stringify(value))}catch(e){}},
+    remove:function(key){try{storage.removeItem(key)}catch(e){}}
+  };
+}};
+
+var RCSettings=(function(){
+  var KEY='rc_settings_v1';
+  var DEFAULTS={v:1,volume:0.8,muted:false,narration:true,vibration:true,grade:null};
+  function clamp(v){return v<0?0:v>1?1:v}
+  function load(store){
+    var saved=store.get(KEY,null),s={},k;
+    for(k in DEFAULTS)s[k]=DEFAULTS[k];
+    if(saved&&typeof saved==='object'){
+      if(typeof saved.volume==='number'&&isFinite(saved.volume))s.volume=clamp(saved.volume);
+      if(typeof saved.muted==='boolean')s.muted=saved.muted;
+      if(typeof saved.narration==='boolean')s.narration=saved.narration;
+      if(typeof saved.vibration==='boolean')s.vibration=saved.vibration;
+      if(typeof saved.grade==='number')s.grade=saved.grade;
+    }else if(store.raw('lp_snd')==='0')s.muted=true;   /* the mute button of version 2.8 */
+    return s;
+  }
+  function save(store,s){store.set(KEY,s);store.setRaw('lp_snd',s.muted?'0':'1')}
+  function effectiveVolume(s){return s.muted?0:clamp(s.volume)}
+  function gain(v){return v*v}
+  return {DEFAULTS:DEFAULTS,load:load,save:save,effectiveVolume:effectiveVolume,gain:gain};
+})();
+/* one volume for every sound: each AudioContext gets a master gain that all sounds play through */
+var RCAudio={create:function(settings,changed){
+  var outs=[];
+  function level(){return RCSettings.gain(RCSettings.effectiveVolume(settings))}
+  function apply(){for(var i=0;i<outs.length;i++)outs[i].node.gain.value=level();if(changed)changed(settings)}
+  return {
+    out:function(ctx){
+      for(var i=0;i<outs.length;i++)if(outs[i].ctx===ctx)return outs[i].node;
+      var node=ctx.createGain();node.gain.value=level();node.connect(ctx.destination);
+      outs.push({ctx:ctx,node:node});return node;
+    },
+    setVolume:function(v){settings.volume=v<0?0:v>1?1:v;settings.muted=false;apply()},
+    setMuted:function(m){settings.muted=!!m;if(!m&&settings.volume<=0)settings.volume=RCSettings.DEFAULTS.volume;apply()},
+    isMuted:function(){return RCSettings.effectiveVolume(settings)<=0}
+  };
+}};
+/* which screen is showing, what is above it, and where Back goes */
+var RCNav={create:function(){
+  var screens={},cur='start',overlays=[];
+  var nav={
+    register:function(id,opts){screens[id]={parent:opts.parent||null,onBack:opts.onBack||null}},
+    go:function(id){cur=id},
+    current:function(){return cur},
+    parentOf:function(id){return screens[id]?screens[id].parent:null},
+    pushOverlay:function(close){overlays.push(close)},
+    popOverlay:function(){var close=overlays.pop();if(close)close();return !!close},
+    removeOverlay:function(close){var i=overlays.indexOf(close);if(i>=0)overlays.splice(i,1)},
+    hasOverlay:function(){return overlays.length>0},
+    back:function(){
+      if(nav.popOverlay())return true;
+      var s=screens[cur];if(!s)return false;
+      if(s.onBack){s.onBack();return true}
+      if(s.parent){cur=s.parent;return true}
+      return false;
+    }
+  };
+  return nav;
+}};
+
+/* swallows a second tap that follows too quickly */
+var RCTap={create:function(ms){var last=-1e15;return {allow:function(now){if(now-last<ms)return false;last=now;return true}}}};
+/* iOS also defines window.Android (our bridge), so look for WebKit's handlers first */
+var RCPlatform={detect:function(win){
+  if(win.webkit&&win.webkit.messageHandlers)return 'ios';
+  return win.Android?'android':'web';
+}};
+/* is the version in the store newer than this one? "2.10" is newer than "2.9"; anything odd is not */
+var RCUpdate={newer:function(store,current){
+  var ok=/^\d+(\.\d+)*$/;
+  if(!ok.test(store)||!ok.test(current))return false;
+  var a=store.split('.'),b=current.split('.'),i,d;
+  for(i=0;i<Math.max(a.length,b.length);i++){
+    d=(+a[i]||0)-(+b[i]||0);
+    if(d)return d>0;
+  }
+  return false;
+}};
+/* when to show the store's rating sheet: only after real use, and rarely */
+var RCReview=(function(){
+  var KEY='rc_review_v1',DAY=864e5;
+  function load(store,now){
+    var s=store.get(KEY,null);
+    if(s&&typeof s.installedAt==='number'&&typeof s.sessions==='number'&&typeof s.completed==='number')return s;
+    return {installedAt:now,sessions:0,completed:0,lastAskedAt:null};
+  }
+  function change(store,now,fn){var s=load(store,now);fn(s);store.set(KEY,s)}
+  return {
+    DAY:DAY,load:load,
+    session:function(store,now){change(store,now,function(s){s.sessions++})},
+    completed:function(store,now){change(store,now,function(s){s.completed++})},
+    asked:function(store,now){change(store,now,function(s){s.lastAskedAt=now})},
+    shouldAsk:function(s,now){
+      return s.sessions>=3&&s.completed>=5&&now-s.installedAt>=3*DAY&&(!s.lastAskedAt||now-s.lastAskedAt>=120*DAY);
+    }
+  };
+})();
+
+/* what a parent writes, kept on the device */
+var RCFeedback={add:function(store,entry,now){
+  var text=String(entry.text||'').replace(/^\s+|\s+$/g,'').slice(0,500),stars=Math.max(0,Math.min(5,entry.stars|0));
+  if(!text&&!stars)return null;
+  var saved={at:now,stars:stars,text:text},all=store.get('rc_feedback_v1',[]);
+  if(!(all instanceof Array))all=[];
+  all.push(saved);store.set('rc_feedback_v1',all.slice(-20));
+  return saved;
+}};
+/* RC-SHELL-CORE-END */
+/* RC-SHELL-UI-BEGIN */
+/* shell screens */
+(function(){
+var memory={getItem:function(){return null},setItem:function(){},removeItem:function(){}};
+var storage=memory;try{storage=window.localStorage||memory}catch(e){}
+RC.store=RCStore.create(storage);
+RC.settings=RCSettings.load(RC.store);
+
+/* keeps the rest of the app (mute button, spoken words) in step with the settings */
+function soundChanged(){
+  RCSettings.save(RC.store,RC.settings);
+  soundOn=!RC.audio.isMuted();
+  sndIcon();
+  var v=RCSettings.effectiveVolume(RC.settings);
+  try{if(window.Android&&Android.setVoiceVolume)Android.setVoiceVolume(v)}catch(e){}
+  if(!soundOn)RC.hush();
+  showSound();
+}
+RC.hush=function(){
+  if(typeof RCVoiceUI==='object')RCVoiceUI.stop();
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  try{if(window.Android&&Android.stopSpeech)Android.stopSpeech()}catch(e){}
+};
+/* every mute button and the settings rows show the same state */
+function showSound(){
+  var icon=soundOn?'🔊':'🔇',i,all=document.querySelectorAll('.rcMute');
+  for(i=0;i<all.length;i++)all[i].textContent=icon;
+  if($('ssMute'))$('ssMute').textContent=icon;
+  onOff('rcSound',soundOn);onOff('rcNarr',RC.settings.narration);onOff('rcVib',RC.settings.vibration);
+  var n=soundOn?Math.round(RC.settings.volume*100):0;
+  $('rcVol').value=n;$('rcVolN').textContent=n;
+}
+function onOff(id,on){var b=$(id);b.textContent=on?'On':'Off';b.setAttribute('aria-pressed',on?'true':'false')}
+RC.audio=RCAudio.create(RC.settings,soundChanged);
+RC.voiceVolume=function(){return RCSettings.effectiveVolume(RC.settings)};
+
+/* ---------- Back: one button, one rule ---------- */
+RC.nav=RCNav.create();
+RC.inits=[];   /* other modules add their wiring here */
+var extraScreens=[];
+/* a screen the page's own show() does not know about */
+RC.addScreen=function(id,parent,onBack){screen(id,parent,onBack);extraScreens.push(id)};
+function showExtras(id){
+  for(var i=0;i<extraScreens.length;i++)$(extraScreens[i]).classList[extraScreens[i]===id?'remove':'add']('hidden');
+  if(extraScreens.indexOf(id)>=0)$('snd').className='hidden';
+}
+function screen(id,parent,onBack){RC.nav.register(id,{parent:parent,onBack:onBack})}
+function wireNav(){
+  screen('start',null);
+  screen('home','start',function(){show('start')});
+  screen('games','start',function(){show('start')});
+  screen('levels','games',function(){show('games')});
+  screen('sort','levels',function(){openLevels()});
+  screen('paint','home',function(){goHome()});
+  screen('trace','home',function(){numHome()});
+  /* Shooting Star screens answer Back themselves (SS.back) */
+  screen('ssHome','games');screen('ssTrack','ssHome');screen('ssMap','ssHome');screen('ssShips','ssHome');
+  screen('ssAch','ssHome');screen('ssParent','ssHome');screen('ssPlay','ssMap');
+  var plainShow=show;
+  show=function(id){plainShow(id);showExtras(id);RC.nav.go(id)};
+  var pageBack=window.onBack;
+  window.onBack=function(){if(RC.nav.hasOverlay()){RC.nav.popOverlay();return true}return pageBack()};
+  var tap=RCTap.create(300);
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.rcBack')&&!tap.allow(Date.now())){e.stopPropagation();e.preventDefault()}
+  },true);
+}
+
+/* ---------- questions and settings ---------- */
+RC.platform=function(){return RCPlatform.detect(window)};
+RC.ui={};
+function visible(id,on){$(id).classList[on?'remove':'add']('hidden')}
+
+/* asks a yes/no question; Cancel, a tap outside and Back all mean no */
+RC.ui.confirm=function(o){
+  return new Promise(function(resolve){
+    var box=$('rcDialog');
+    if(box.className.indexOf('hidden')<0){resolve(false);return}
+    function done(answer){visible('rcDialog',false);RC.nav.removeOverlay(no);resolve(answer)}
+    function no(){done(false)}
+    $('rcDlgT').textContent=o.title;$('rcNo').textContent=o.no;$('rcYes').textContent=o.yes;
+    $('rcNo').onclick=no;$('rcYes').onclick=function(){done(true)};
+    box.onclick=function(e){if(e.target===box)no()};
+    RC.nav.pushOverlay(no);visible('rcDialog',true);
+  });
+};
+function askExit(){
+  RC.hush();
+  RC.ui.confirm({title:'Are you sure you want to exit?',yes:'Yes, Exit',no:'Cancel'}).then(function(yes){
+    if(!yes)return;
+    save();if(window.SS)SS.save();
+    if(window.Android&&Android.exitApp)Android.exitApp();
+  });
+}
+
+function closeSettings(){visible('rcSettings',false);RC.nav.removeOverlay(closeSettings)}
+RC.ui.openSettings=function(){
+  if($('rcSettings').className.indexOf('hidden')<0)return;
+  showSound();RC.nav.pushOverlay(closeSettings);visible('rcSettings',true);
+};
+
+/* ---------- grown-up things: behind the parent gate ---------- */
+RC.config={supportEmail:'',iosAppId:'6846786761',version:'3.0'};
+RC.ui.parentGate=function(){
+  return new Promise(function(resolve){SS.gate(function(){resolve(true)},function(){resolve(false)})});
+};
+function bridge(name){return window.Android&&typeof Android[name]==='function'}
+RC.activityDone=function(){RCReview.completed(RC.store,Date.now())};
+/* a grown-up has just left the Parents' area: a good moment for the store's rating sheet */
+RC.parentLeft=function(){
+  var now=Date.now();
+  if(!bridge('requestReview')||!RCReview.shouldAsk(RCReview.load(RC.store,now),now))return;
+  RCReview.asked(RC.store,now);
+  try{Android.requestReview()}catch(e){}
+};
+
+/* ---------- a newer version in the store (iPhone and iPad; on Android Google Play shows its own page) ---------- */
+var here='start',newVersion=null,updateTold=false;
+function closeUpdate(){visible('rcUpdate',false);RC.nav.removeOverlay(closeUpdate)}
+function openUpdate(){RC.nav.pushOverlay(closeUpdate);visible('rcUpdate',true)}
+/* never over a game: it waits for a menu */
+function offerUpdate(){
+  if(!newVersion||!MENUS[here])return;
+  newVersion=null;openUpdate();
+}
+RC.updateAvailable=function(version){
+  if(updateTold||!RCUpdate.newer(version,RC.config.version))return;
+  updateTold=true;newVersion=version;offerUpdate();
+};
+function wireUpdate(){
+  $('rcUpLater').onclick=closeUpdate;
+  $('rcUpGo').onclick=function(){
+    closeUpdate();
+    RC.ui.parentGate().then(function(passed){
+      if(!passed){openUpdate();return}
+      try{Android.openUpdatePage()}catch(e){}
+    });
+  };
+  if(bridge('checkForUpdate'))try{Android.checkForUpdate()}catch(e){}
+}
+
+function sheet(id){
+  function close(){visible(id,false);RC.nav.removeOverlay(close)}
+  return {open:function(){RC.nav.pushOverlay(close);visible(id,true)},close:close};
+}
+var feedbackSheet=sheet('rcFeedback'),privacySheet=sheet('rcPrivacy'),stars=0,lastSaved=null;
+function drawStars(){var all=document.querySelectorAll('.rcStar'),i;for(i=0;i<all.length;i++){var on=i<stars;all[i].classList[on?'add':'remove']('on');all[i].setAttribute('aria-pressed',on?'true':'false')}}
+function openFeedback(){stars=0;lastSaved=null;$('rcFbText').value='';$('rcFbNote').textContent='';visible('rcFbSend',false);drawStars();feedbackSheet.open()}
+function saveFeedback(){
+  lastSaved=RCFeedback.add(RC.store,{stars:stars,text:$('rcFbText').value},Date.now());
+  $('rcFbNote').textContent=lastSaved?'Saved on this phone. Thank you!':'Pick some stars or write a few words first.';
+  visible('rcFbSend',!!(lastSaved&&RC.config.supportEmail&&bridge('composeEmail')));
+}
+function sendFeedback(){
+  if(!lastSaved)return;
+  var body=lastSaved.text+'\n\nStars: '+lastSaved.stars+' of 5\nVersion: '+RC.config.version+' ('+RC.platform()+')';
+  var ok=false;try{ok=Android.composeEmail(RC.config.supportEmail,'Rainbow Champs feedback',body)}catch(e){}
+  if(ok===false)$('rcFbNote').textContent='No email app was found. Your note is still saved here.';
+}
+function behindGate(action){
+  return function(){
+    closeSettings();
+    RC.ui.parentGate().then(function(passed){RC.ui.openSettings();if(passed)action()});
+  };
+}
+function wireGrownUps(){
+  $('rcParents').onclick=function(){closeSettings();SS.openParents()};
+  $('rcRate').onclick=behindGate(function(){try{Android.openStorePage()}catch(e){}});
+  $('rcFeed').onclick=behindGate(openFeedback);
+  $('rcPriv').onclick=behindGate(privacySheet.open);
+  var p=RC.platform();
+  visible('rcRate',bridge('openStorePage')&&(p==='android'||(p==='ios'&&!!RC.config.iosAppId)));
+  $('rcFbBack').onclick=feedbackSheet.close;$('rcPvBack').onclick=privacySheet.close;
+  $('rcFbSave').onclick=saveFeedback;$('rcFbSend').onclick=sendFeedback;
+  var all=document.querySelectorAll('.rcStar'),i;
+  for(i=0;i<all.length;i++)all[i].onclick=function(){stars=parseInt(this.getAttribute('data-n'),10);drawStars()};
+}
+
+var MENUS={start:1,home:1,games:1,levels:1,ssHome:1,rcLearn:1};
+function topButtons(id){
+  here=id;
+  visible('rcGear',!!MENUS[id]);
+  visible('rcExit',id==='start'&&RC.platform()==='android');
+  offerUpdate();
+}
+function toggle(key){RC.settings[key]=!RC.settings[key];RCSettings.save(RC.store,RC.settings);showSound()}
+function quickMute(){RC.audio.setMuted(!RC.audio.isMuted());tone(600,0,.12)}
+function wireSettings(){
+  $('rcGear').onclick=function(){tone(520,0,.12);RC.ui.openSettings()};
+  $('rcSetBack').onclick=function(){tone(440,0,.12);closeSettings()};
+  $('rcSound').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());tone(600,0,.12)};
+  $('rcVol').oninput=function(){RC.audio.setVolume(parseInt(this.value,10)/100)};
+  $('rcVol').onchange=function(){tone(660,0,.25)};
+  $('rcNarr').onclick=function(){toggle('narration');if(!RC.settings.narration)RC.hush()};
+  $('rcVib').onclick=function(){toggle('vibration');vib('ok')};
+  var android=RC.platform()==='android';
+  visible('rcExitRow',android);
+  $('rcExit').onclick=$('rcExit2').onclick=askExit;
+  if(android)screen('start',null,askExit);
+  var mutes=document.querySelectorAll('.rcMute'),i;
+  for(i=0;i<mutes.length;i++)mutes[i].onclick=quickMute;   /* every module's markup is already on the page */
+  var plainShow=show;
+  show=function(id){plainShow(id);topButtons(id)};
+  topButtons('start');
+}
+
+RC.init=function(){wireNav();wireSettings();wireGrownUps();wireUpdate();for(var i=0;i<RC.inits.length;i++)RC.inits[i]();soundChanged();RCReview.session(RC.store,Date.now())};
+})();
+/* RC-SHELL-UI-END */
+/* RC-QUIZ-CORE-BEGIN */
+/* homework logic: which questions, is the answer right, what is the score. No page access here. */
+var RCQuiz=(function(){
+  var WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve',
+    'thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+  var POINTS={mcq:10,recall:15};
+
+  function normalize(s){
+    var t=String(s===undefined||s===null?'':s).toLowerCase().replace(/\s+/g,' ').replace(/^ | $/g,'');
+    t=t.replace(/[.!?]+$/,'').replace(/ $/,'').replace(/^(a|an|the) /,'');
+    var n=WORDS.indexOf(t);
+    return n>=0?String(n):t;
+  }
+  /* true when b is one insert, delete, change or neighbour swap away from a */
+  function oneSlip(a,b){
+    var i=0;
+    if(a===b||Math.abs(a.length-b.length)>1)return false;
+    while(i<a.length&&a.charAt(i)===b.charAt(i))i++;
+    if(a.length===b.length){
+      if(a.slice(i+1)===b.slice(i+1))return true;
+      return a.charAt(i)===b.charAt(i+1)&&a.charAt(i+1)===b.charAt(i)&&a.slice(i+2)===b.slice(i+2);
+    }
+    return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+  }
+  /* exactly one word of six letters or more has one slip */
+  function close(answer,typed){
+    if(/\d/.test(answer))return false;
+    var a=answer.split(' '),b=typed.split(' '),i,slips=0;
+    if(a.length!==b.length)return false;
+    for(i=0;i<a.length;i++){
+      if(a[i]===b[i])continue;
+      if(a[i].length<6||!oneSlip(a[i],b[i]))return false;
+      slips++;
+    }
+    return slips===1;
+  }
+  function check(q,response){
+    var out={correct:false,almost:false,correctAnswer:q.answer},i;
+    if(q.type==='mcq'){out.correct=response===q.answer;return out}
+    var typed=normalize(response),targets=[q.answer].concat(q.accept||[]).map(normalize);
+    if(!typed)return out;
+    if(targets.indexOf(typed)>=0){out.correct=true;return out}
+    if(!q.strict)for(i=0;i<targets.length;i++)if(close(targets[i],typed)){out.correct=true;out.almost=true;break}
+    return out;
+  }
+
+  function mix(grade){
+    if(grade<=2)return {mcq:4,recall:2,letters:8};
+    if(grade<=5)return {mcq:5,recall:3,letters:16};
+    return {mcq:6,recall:4,letters:24};
+  }
+  function shuffle(list,rng){
+    var a=list.slice(),i,j,t;
+    for(i=a.length-1;i>0;i--){j=Math.floor(rng()*(i+1));t=a[i];a[i]=a[j];a[j]=t}
+    return a;
+  }
+  /* a copy ready to ask: the story's own wording, options shuffled */
+  function ready(q,storyId,rng){
+    var c={},k;for(k in q)c[k]=q[k];
+    if(q.textByStory&&q.textByStory[storyId])c.text=q.textByStory[storyId];
+    if(q.options)c.options=shuffle(q.options,rng);
+    return c;
+  }
+  function build(topic,storyId,opts){
+    var rng=opts.rng||Math.random;
+    function pick(type,count){
+      return shuffle(topic.questions.filter(function(q){return q.type===type}),rng).slice(0,count)
+        .map(function(q){return ready(q,storyId,rng)});
+    }
+    return pick('mcq',opts.mcq).concat(pick('recall',opts.recall));
+  }
+  /* practice: the ones answered wrong before come first, then others at random */
+  function practice(topic,wrong,opts){
+    var rng=opts.rng||Math.random,all=shuffle(topic.questions,rng);
+    function missed(q){return wrong.indexOf(q.id)>=0}
+    return all.filter(missed).concat(all.filter(function(q){return !missed(q)}))
+      .slice(0,opts.count).map(function(q){return ready(q,null,rng)});
+  }
+
+  function session(questions){return {questions:questions,index:0,results:[],done:!questions.length}}
+  function answer(s,response){
+    if(s.done||s.results[s.index])return null;
+    var q=s.questions[s.index],r=check(q,response);
+    s.results[s.index]=r;
+    return r;
+  }
+  function next(s){
+    if(s.index+1>=s.questions.length){s.done=true;return false}
+    s.index++;return true;
+  }
+  function stars(percent){return percent>=90?3:percent>=70?2:percent>=50?1:0}
+  function summary(s){
+    var score=0,max=0,right=0,i,p,answers=[];
+    for(i=0;i<s.questions.length;i++){
+      p=POINTS[s.questions[i].type];max+=p;
+      if(s.results[i]&&s.results[i].correct){score+=p;right++}
+      if(s.results[i])answers.push({id:s.questions[i].id,correct:s.results[i].correct});
+    }
+    var percent=max?Math.round(score*100/max):0;
+    return {score:score,max:max,percent:percent,stars:stars(percent),right:right,total:s.questions.length,answers:answers};
+  }
+  return {normalize:normalize,check:check,mix:mix,build:build,practice:practice,session:session,answer:answer,next:next,summary:summary,stars:stars};
+})();
+/* RC-QUIZ-CORE-END */
+/* RC-QUIZ-UI-BEGIN */
+/* homework screen: one question at a time, answered and marked in place */
+var RCQuizUI=(function(){
+  var S=null;
+  var LETTERS=['abcdefghi','jklmnopqr','stuvwxyz'],DIGITS=['12345','67890'];
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+  function cap(s){return s.replace(/(^| )([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+  function question(){return S.session.questions[S.session.index]}
+  function show_(id,on){$(id).classList[on?'remove':'add']('hidden')}
+
+  /* opts: back(), again(), onDone(summary, timeMs), practice (no stars), wrong (ids to practise first) */
+  function start(topic,storyId,opts){
+    var mix=RCQuiz.mix(topic.grade),o=opts||{};
+    var from=scr==='rcQuiz'&&S?S.from:scr;
+    var questions=o.practice?RCQuiz.practice(topic,o.wrong||[],{count:10}):RCQuiz.build(topic,storyId,{mcq:mix.mcq,recall:mix.recall});
+    S={topic:topic,storyId:storyId,opts:o,from:from,letters:mix.letters,began:Date.now(),session:RCQuiz.session(questions)};
+    show('rcQuiz');
+    if(S.session.done)finish();else ask();
+  }
+  function leave(){RC.hush();if(S&&S.opts.back)S.opts.back();else show(S?S.from:'start')}
+
+  function dots(){
+    var box=$('rcqDots'),i,r;box.textContent='';
+    for(i=0;i<S.session.questions.length;i++){
+      r=S.session.results[i];
+      box.appendChild(el('i',r?(r.correct?'done':'miss'):(i===S.session.index?'now':'')));
+    }
+  }
+  /* the sentence with its blank; "fill" is what stands in the blank */
+  function sentence(fill,state,second){
+    var parts=question().text.en.split('____'),box=$('rcqText');box.textContent='';
+    box.appendChild(el('span','',parts[0]));
+    box.appendChild(el('span','rcqBlank '+(state||''),fill||'\u00a0'));
+    if(second)box.appendChild(el('span','rcqBlank ok',second));
+    if(parts[1])box.appendChild(el('span','',parts[1]));
+  }
+  function ready(on){$('rcqCheck').disabled=!on}
+  function ask(){
+    var q=question();
+    S.picked=null;S.typed='';S.marked=false;
+    show_('rcqAsk',true);show_('rcqDone',false);
+    $('rcqCount').textContent='Question '+(S.session.index+1)+' of '+S.session.questions.length;
+    dots();sentence('');
+    $('rcqFeedback').textContent='';$('rcqFeedback').className='';
+    $('rcqCheck').textContent='✓ Check';ready(false);
+    var opts=$('rcqOpts'),keys=$('rcqKeys');opts.textContent='';keys.textContent='';
+    show_('rcqOpts',q.type==='mcq');show_('rcqKeys',q.type!=='mcq');
+    if(q.type==='mcq')q.options.forEach(function(o){
+      var b=el('button','rcqOpt',o);b.setAttribute('data-v',o);
+      b.onclick=function(){
+        if(S.marked)return;
+        S.picked=o;var all=opts.children,i;for(i=0;i<all.length;i++)all[i].classList[all[i]===b?'add':'remove']('sel');
+        sentence(o);ready(true);tone(560,0,.08);
+      };
+      opts.appendChild(b);
+    });
+    else keypad(/^\d+$/.test(String(q.answer)));
+    say(q.text.en.replace('____','blank'));
+  }
+  function keypad(numbers){
+    var keys=$('rcqKeys'),rows=numbers?DIGITS:LETTERS;
+    rows.forEach(function(row,n){
+      var line=el('div','rcqRow');
+      row.split('').forEach(function(c){line.appendChild(key(c,numbers?c:c.toUpperCase(),''))});
+      if(n===rows.length-1){
+        if(!numbers)line.appendChild(key(' ','␣','wide'));
+        line.appendChild(key('del','⌫','wide'));
+      }
+      keys.appendChild(line);
+    });
+  }
+  function key(k,label,cls){
+    var b=el('button','rcqKey '+cls,label);b.setAttribute('data-k',k);
+    b.setAttribute('aria-label',k==='del'?'Delete':k===' '?'Space':label);
+    b.onclick=function(){
+      if(S.marked)return;
+      if(k==='del')S.typed=S.typed.slice(0,-1);
+      else if(S.typed.length<S.letters&&!(k===' '&&(!S.typed||/ $/.test(S.typed))))S.typed+=k;
+      sentence(cap(S.typed));ready(/\S/.test(S.typed));tone(520,0,.05,.12);
+    };
+    return b;
+  }
+  function mark(){
+    var q=question(),r=RCQuiz.answer(S.session,q.type==='mcq'?S.picked:S.typed);
+    if(!r)return;
+    S.marked=true;S.markedAt=Date.now();dots();
+    if(q.type==='mcq'){
+      var all=$('rcqOpts').children,i,v;
+      for(i=0;i<all.length;i++){
+        v=all[i].getAttribute('data-v');all[i].disabled=true;
+        if(v===q.answer){all[i].classList.add('ok');all[i].textContent='✓ '+v}
+        else if(v===S.picked){all[i].classList.add('no');all[i].textContent='✗ '+v}
+      }
+      sentence(q.answer,'ok');
+    }else if(r.correct)sentence(r.correctAnswer,'ok');
+    else sentence(cap(S.typed),'no',r.correctAnswer);
+    var fb=$('rcqFeedback'),why=q.explain&&q.explain.en?' '+q.explain.en:'';
+    fb.className=r.correct?'ok':'no';
+    if(r.correct){
+      fb.textContent='✓ Correct!'+(r.almost?' Spelling: '+r.correctAnswer:'');
+      fx();kid('Correct! Well done!');vib('ok');
+    }else{
+      fb.textContent='✗ The answer is '+r.correctAnswer+'.'+why;
+      tone(240,0,.2,.2);say('The answer is '+r.correctAnswer+'.'+why);vib('bad');
+    }
+    $('rcqCheck').textContent=S.session.index+1<S.session.questions.length?'Next ▶':'Finish ▶';
+  }
+  function fx(){tone(784,0,.12,.2);tone(988,.1,.12,.2);tone(1175,.2,.2,.2)}
+  function press(){
+    if(!S.marked){mark();return}
+    if(Date.now()-S.markedAt<300)return;   /* a double tap on Check must not skip the feedback */
+    if(RCQuiz.next(S.session))ask();
+    else finish();
+  }
+  function finish(){
+    var sum=RCQuiz.summary(S.session),box=$('rcqStars'),i;
+    RC.activityDone();
+    show_('rcqAsk',false);show_('rcqDone',true);
+    $('rcqCount').textContent='All done!';
+    box.textContent='';
+    for(i=1;i<=3;i++)box.appendChild(el('span',i<=sum.stars?'':'off','★'));
+    show_('rcqStars',!S.opts.practice);
+    $('rcqScore').textContent='You got '+sum.right+' of '+sum.total+' right.'+(S.opts.practice?'':' Score '+sum.score+' of '+sum.max+'.');
+    kid(sum.stars?'Well done!':'Good try!');
+    if(S.opts.onDone)S.opts.onDone(sum,Date.now()-S.began);
+  }
+  function wire(){
+    RC.addScreen('rcQuiz','start',leave);
+    $('rcqBack').onclick=function(){tone(440,0,.12);leave()};
+    $('rcqCheck').onclick=press;
+    $('rcqAgain').onclick=function(){if(S.opts.again)S.opts.again();else start(S.topic,S.storyId,S.opts)};
+    $('rcqTopics').onclick=leave;
+  }
+  RC.inits.push(wire);
+  return {start:start};
+})();
+/* RC-QUIZ-UI-END */
+/* RC-LEARN-CORE-BEGIN */
+/* lesson packs: fetched when first needed, kept in memory. The page passes in how to add a script. */
+var RCContent=(function(){
+  var WAIT=5000;
+  function create(env){
+    var packs={},list=null;
+    /* add the script, then see whether it registered what was expected */
+    function fetch(src,got){
+      return new Promise(function(resolve,reject){
+        var done=false,timer;
+        function finish(ok){
+          if(done)return;
+          done=true;env.clearTimeout(timer);
+          var value=ok?got():null;
+          if(value)resolve(value);else reject(new Error('could not load '+src));
+        }
+        timer=env.setTimeout(function(){finish(false)},WAIT);
+        env.inject(src,finish);
+      });
+    }
+    return {
+      addPack:function(p){if(p&&p.id&&p.topics&&p.topics.length)packs[p.id]=p},
+      setManifest:function(m){if(m&&m.length)list=m},
+      load:function(id){
+        if(!/^[a-z0-9-]+$/.test(id))return Promise.reject(new Error('bad pack name'));
+        if(packs[id])return Promise.resolve(packs[id]);
+        return fetch('content/'+id+'.js',function(){return packs[id]});
+      },
+      manifest:function(){
+        function sorted(){
+          return list&&list.slice().sort(function(a,b){
+            return a.grade-b.grade||(a.subject<b.subject?-1:a.subject>b.subject?1:0)||a.order-b.order;
+          });
+        }
+        if(list)return Promise.resolve(sorted());
+        return fetch('content/manifest.js',sorted);
+      },
+      topics:function(grade,subject){
+        return (list||[]).filter(function(t){return t.grade===grade&&t.subject===subject})
+          .sort(function(a,b){return a.order-b.order});
+      }
+    };
+  }
+  return {create:create};
+})();
+
+/* what the child has done, kept on the device: best scores, story places, questions to practise */
+var RCProgress=(function(){
+  var KEY='rc_progress_v1';
+  function empty(){return {v:1,topics:{}}}
+  function obj(v){return !!v&&typeof v==='object'&&!(v instanceof Array)}
+  function load(store){
+    var s=store.get(KEY,null);
+    return obj(s)&&obj(s.topics)?{v:1,topics:s.topics}:empty();
+  }
+  function save(store,s){store.set(KEY,s)}
+  /* a changed copy of the state with one topic edited */
+  function edit(state,id,fn){
+    var next=JSON.parse(JSON.stringify(state)),t=next.topics[id];
+    if(!obj(t))t={};
+    if(!obj(t.stories))t.stories={};
+    if(!(t.wrong instanceof Array))t.wrong=[];
+    fn(t);next.topics[id]=t;return next;
+  }
+  function topic(state,id){var t=state.topics[id];return obj(t)?t:null}
+  function best(state,id){var t=topic(state,id);return t&&obj(t.best)?t.best:null}
+  function record(state,id,sum,timeMs,at){
+    return edit(state,id,function(t){
+      var b=t.best;
+      if(!obj(b)||sum.percent>b.percent)t.best={score:sum.score,max:sum.max,percent:sum.percent,stars:sum.stars,timeMs:timeMs,at:at};
+    });
+  }
+  function panel(state,id,story,i,done){
+    return edit(state,id,function(t){
+      var was=obj(t.stories[story])&&t.stories[story].done;
+      t.stories[story]={i:done?0:i,done:!!(done||was)};
+    });
+  }
+  function story(state,id,sid){var t=topic(state,id);return t&&obj(t.stories)&&obj(t.stories[sid])?t.stories[sid]:null}
+  function resume(state,id,sid){var s=story(state,id,sid);return s&&typeof s.i==='number'?s.i:0}
+  function finished(state,id,sid){var s=story(state,id,sid);return !!(s&&s.done)}
+  function wrong(state,id){var t=topic(state,id);return t&&t.wrong instanceof Array?t.wrong.slice():[]}
+  function answers(state,id,list){
+    return edit(state,id,function(t){
+      list.forEach(function(a){
+        var at=t.wrong.indexOf(a.id);
+        if(a.correct){if(at>=0)t.wrong.splice(at,1)}else if(at<0)t.wrong.push(a.id);
+      });
+    });
+  }
+  return {empty:empty,load:load,save:save,best:best,record:record,panel:panel,resume:resume,finished:finished,wrong:wrong,answers:answers};
+})();
+/* RC-LEARN-CORE-END */
+/* RC-LEARN-UI-BEGIN */
+/* the Learn tile: subject, topic, story, then homework */
+(function(){
+  var NAMES={maths:'Maths',science:'Science',english:'English',gk:'General knowledge'};
+  var ICONS={maths:'🔢',science:'🔬',english:'🔤',gk:'🌏'};
+  var ANGLES={journey:['🧭','Journey'],everyday:['🏠','Everyday life'],mystery:['🔍','Mystery']};
+  var all=[],view='home',subject=null,entry=null,topic=null,busy=false,turn=0;
+
+  RC.content=RCContent.create({
+    inject:function(src,done){
+      var s=document.createElement('script');
+      s.onload=function(){done(true)};
+      s.onerror=function(){done(false);if(s.parentNode)s.parentNode.removeChild(s)};
+      s.src=src;document.head.appendChild(s);
+    },
+    setTimeout:function(f,ms){return setTimeout(f,ms)},
+    clearTimeout:function(t){clearTimeout(t)}
+  });
+  function progress(){return RCProgress.load(RC.store)}
+  function keep(state){RCProgress.save(RC.store,state)}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+  function message(text){$('rcLearnMsg').textContent=text}
+  function grades(){
+    var out=[];all.forEach(function(t){if(out.indexOf(t.grade)<0)out.push(t.grade)});
+    return out;
+  }
+  function grade(){var g=grades();return g.indexOf(RC.settings.grade)>=0?RC.settings.grade:g[0]}
+  function stars(best){
+    var s=el('span','rcStarsBit'),n=best?best.stars:0;
+    s.appendChild(document.createTextNode('★★★'.slice(0,n)));s.appendChild(el('i','','★★★'.slice(n)));
+    s.setAttribute('aria-label',n+' of 3 stars');return s;
+  }
+  function button(cls,icon,title,small,onclick){
+    var b=el('button',cls),text=el('span','',title);
+    b.appendChild(el('span','bem',icon));b.appendChild(text);
+    if(small)(cls==='rcTile'?b:text).appendChild(el('small','',small));
+    b.onclick=onclick;return b;
+  }
+  function frame(title){
+    var box=$('rcTopics');box.textContent='';box.className='';box.scrollTop=0;
+    $('rcClasses').textContent='';$('rcLearnTitle').textContent=title;message('');
+    return box;
+  }
+
+  function home(){
+    view='home';subject=null;
+    var box=frame('📚 Learn'),g=grade(),list=grades();
+    box.className='rcTiles';
+    if(list.length>1)list.forEach(function(n){
+      var b=el('button','rcClass','Class '+n);b.setAttribute('aria-pressed',n===g?'true':'false');
+      b.onclick=function(){RC.settings.grade=n;RCSettings.save(RC.store,RC.settings);home()};
+      $('rcClasses').appendChild(b);
+    });
+    var seen=[];
+    all.forEach(function(t){if(t.grade===g&&seen.indexOf(t.subject)<0)seen.push(t.subject)});
+    seen.forEach(function(s){
+      var n=all.filter(function(t){return t.grade===g&&t.subject===s}).length;
+      box.appendChild(button('rcTile',ICONS[s]||'📘',NAMES[s]||s,'Class '+g+' · '+n+(n===1?' topic':' topics'),function(){
+        tone(520,0,.12);say(NAMES[s]||s);subject=s;topics();
+      }));
+    });
+  }
+  function topics(){
+    view='topics';
+    var box=frame((ICONS[subject]||'📘')+' '+(NAMES[subject]||subject)),state=progress();
+    RC.content.topics(grade(),subject).forEach(function(t,i){
+      var b=button('rcTopic',String(i+1),t.title.en,null,function(){open(t)});
+      b.appendChild(stars(RCProgress.best(state,t.id)));
+      box.appendChild(b);
+    });
+  }
+  function enable(on){
+    var kids=$('rcTopics').children,i;busy=!on;
+    for(i=0;i<kids.length;i++)kids[i].disabled=!on;
+  }
+  function failed(){enable(true);message('This lesson could not open');say('This lesson could not open')}
+  function open(e){
+    if(busy)return;
+    var mine=++turn;
+    tone(520,0,.12);enable(false);message('Opening…');
+    RC.content.load(e.pack).then(function(pack){
+      if(mine!==turn)return;   /* the child went back while it was loading */
+      var found=pack.topics.filter(function(t){return t.id===e.id})[0];
+      if(!found){failed();return}
+      busy=false;entry=e;topic=found;angles();
+    },function(){if(mine===turn)failed()});
+  }
+  function angles(){
+    view='angles';
+    var box=frame(topic.title.en),state=progress();
+    (topic.stories||[]).forEach(function(s){
+      var at=RCProgress.resume(state,topic.id,s.id),done=RCProgress.finished(state,topic.id,s.id),a=ANGLES[s.angle]||['📖','Story'];
+      var note=a[1]+(at>0?' · ▶ carry on from picture '+(at+1):done?' · ✓ read':'');
+      box.appendChild(button('rcTopic',a[0],s.title.en,note,function(){tone(520,0,.12);read(s)}));
+    });
+    box.appendChild(button('rcTopic','✏️','Practice','10 questions, no stars',function(){tone(520,0,.12);practise()}));
+  }
+  function back(){show('rcLearn');angles()}
+  function topicList(){show('rcLearn');topics()}
+  function read(story){
+    var id=topic.id;
+    RCStoryUI.play(story,{
+      startAt:RCProgress.resume(progress(),id,story.id),
+      onPanel:function(i){keep(RCProgress.panel(progress(),id,story.id,i,false))},
+      onDone:function(){keep(RCProgress.panel(progress(),id,story.id,0,true));homework(story.id)},
+      back:back
+    });
+  }
+  function homework(storyId){
+    var t=topic;
+    RCQuizUI.start(t,storyId,{back:topicList,onDone:function(sum,ms){
+      var state=RCProgress.record(progress(),t.id,sum,ms,Date.now());
+      keep(RCProgress.answers(state,t.id,sum.answers));
+    }});
+  }
+  function practise(){
+    var t=topic;
+    RCQuizUI.start(t,null,{practice:true,wrong:RCProgress.wrong(progress(),t.id),back:back,again:practise,
+      onDone:function(sum){keep(RCProgress.answers(progress(),t.id,sum.answers))}});
+  }
+
+  function enter(){
+    var mine=++turn;
+    show('rcLearn');busy=false;view='home';
+    frame('📚 Learn');
+    if(all.length){home();return}
+    message('Opening…');
+    RC.content.manifest().then(function(list){
+      if(mine!==turn)return;
+      all=list;home();
+    },function(){
+      if(mine===turn)message('This lesson could not open');
+    });
+  }
+  /* one step up each time: stories, topics, subjects, start */
+  function leave(){
+    turn++;busy=false;RC.hush();
+    if(view==='angles')topics();
+    else if(view==='topics')home();
+    else show('start');
+  }
+  RC.inits.push(function(){
+    RC.addScreen('rcLearn','start',leave);
+    $('goLearn').onclick=function(){tone(520,0,.12);say('Learn');enter()};
+    $('rcLearnBack').onclick=function(){tone(440,0,.12);leave()};
+  });
+})();
+/* RC-LEARN-UI-END */
+/* RC-STORY-CORE-BEGIN */
+/* story logic: where we are in a story, and whether it teaches what is asked. No page access here. */
+var RCStory=(function(){
+  function at(id,i,n,done){return {storyId:id,i:i,n:n,done:done}}
+  /* start is the saved panel; anything that no longer fits begins again */
+  function open(story,start){
+    var n=story.panels.length,ok=typeof start==='number'&&start%1===0&&start>=0&&start<n;
+    return at(story.id,ok?start:0,n,false);
+  }
+  function next(s){return s.i<s.n-1?at(s.storyId,s.i+1,s.n,false):at(s.storyId,s.i,s.n,true)}
+  function prev(s){return at(s.storyId,s.i>0?s.i-1:0,s.n,false)}
+  function validateTopic(t){
+    var tested=[],problems=[];
+    (t.questions||[]).forEach(function(q){if(tested.indexOf(q.fact)<0)tested.push(q.fact)});
+    (t.stories||[]).forEach(function(s){
+      var taught=[];
+      s.panels.forEach(function(p){taught=taught.concat(p.facts||[])});
+      tested.forEach(function(f){if(taught.indexOf(f)<0)problems.push('story '+s.id+' never teaches fact '+f)});
+    });
+    return problems;
+  }
+  return {open:open,next:next,prev:prev,validateTopic:validateTopic};
+})();
+/* the story art kit: simple characters and places drawn in code, 400 x 300. No page access here. */
+var RCArt=(function(){
+  var PUPPETS=['girl','boy','woman','man','grandmother','grandfather','detective'];
+  var POSES=['stand','walk','wave','think','cheer'];
+  var BACKGROUNDS=['home','school','city','village','mountains','river','market','office','bus','train','park','night'];
+  var SKIN='#f2b98a',INK='#3a2a20';
+
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function rect(x,y,w,h,fill,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'" fill="'+fill+'"/>'}
+  function circle(x,y,r,fill){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'}
+  function path(d,fill){return '<path d="'+d+'" fill="'+fill+'"/>'}
+  function line(d,colour,w){return '<path d="'+d+'" fill="none" stroke="'+colour+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+
+  /* ---------- characters: feet at 0,0, head upwards ---------- */
+  var LOOK={
+    girl:{size:.82,top:'#ec5f8e',low:'#ec5f8e',hair:'#3a2416',dress:true},
+    boy:{size:.82,top:'#3f9be8',low:'#2d4a78',hair:'#3a2416'},
+    woman:{size:1,top:'#7b4fd6',low:'#7b4fd6',hair:'#2b1a10',dress:true},
+    man:{size:1.04,top:'#2e9e6b',low:'#37474f',hair:'#2b1a10'},
+    grandmother:{size:.94,top:'#c2577a',low:'#c2577a',hair:'#d8d8de',dress:true},
+    grandfather:{size:.98,top:'#8d6e63',low:'#5d4037',hair:'#d8d8de'},
+    detective:{size:1,top:'#b8863b',low:'#4e3b24',hair:'#3a2416'}
+  };
+  /* hand positions: left and right arm from the shoulders */
+  var ARMS={
+    stand:['M-16 -78 L-28 -48','M16 -78 L28 -48'],
+    walk:['M-16 -78 L-32 -60','M16 -78 L24 -46'],
+    wave:['M-16 -78 L-28 -48','M16 -78 L34 -92 L32 -116'],
+    think:['M-16 -78 L-28 -48','M16 -78 L30 -62 L10 -92'],
+    cheer:['M-16 -78 L-36 -112','M16 -78 L36 -112']
+  };
+  function puppet(name,pose){
+    var k=LOOK[name]||LOOK.boy,a=ARMS[pose]||ARMS.stand,s='';
+    s+=line(pose==='walk'?'M-7 -38 L-20 -2 M7 -38 L20 -4':'M-9 -38 L-10 -2 M9 -38 L10 -2',k.dress?SKIN:k.low,10);
+    s+=line(pose==='walk'?'M-25 -1 L-15 -1 M17 -3 L27 -3':'M-15 -1 L-6 -1 M6 -1 L15 -1',INK,6);
+    s+=k.dress?path('M-15 -82 Q0 -88 15 -82 L26 -30 Q0 -22 -26 -30 Z',k.top)
+              :rect(-17,-86,34,52,k.top,11)+rect(-17,-48,34,16,k.low,5);
+    s+=line(a[0],k.top,9)+line(a[1],k.top,9);
+    var hl=a[0].split('L').pop().trim().split(' '),hr=a[1].split('L').pop().trim().split(' ');
+    s+=circle(hl[0],hl[1],5.5,SKIN)+circle(hr[0],hr[1],5.5,SKIN);
+    /* hair behind the head */
+    if(name==='woman')s+=path('M-22 -108 Q-26 -138 0 -138 Q26 -138 22 -108 L24 -82 L-24 -82 Z',k.hair);
+    if(name==='girl')s+=circle(-22,-110,9,k.hair)+circle(22,-110,9,k.hair);
+    if(name==='grandmother')s+=circle(0,-135,10,k.hair);
+    s+=circle(0,-108,21,SKIN);
+    /* hair on top */
+    s+=path(name==='grandfather'?'M-21 -110 Q-22 -128 -10 -126 Q-18 -118 -17 -106 Z M21 -110 Q22 -128 10 -126 Q18 -118 17 -106 Z'
+                                :'M-21 -108 Q-24 -133 0 -132 Q24 -133 21 -108 Q12 -122 0 -121 Q-14 -122 -21 -108 Z',k.hair);
+    s+=circle(-7,-108,2.6,INK)+circle(7,-108,2.6,INK);
+    s+=pose==='cheer'?path('M-8 -100 Q0 -88 8 -100 Z','#9b3b30')
+      :pose==='think'?line('M-4 -97 L5 -97',INK,2.4):line('M-7 -99 Q0 -92 7 -99',INK,2.4);
+    if(name==='grandmother'||name==='grandfather')
+      s+='<g fill="none" stroke="'+INK+'" stroke-width="1.6"><circle cx="-7" cy="-108" r="6"/><circle cx="7" cy="-108" r="6"/><path d="M-1 -108 L1 -108"/></g>';
+    if(name==='grandfather')s+=line('M-9 -100 Q-4 -104 0 -101 Q4 -104 9 -100','#d8d8de',4);
+    if(name==='detective')s+=rect(-28,-128,56,7,'#6d4c2b',3)+path('M-18 -127 Q-16 -148 0 -146 Q16 -148 18 -127 Z','#8a6436')
+      +'<circle cx="'+(+hl[0]-6)+'" cy="'+(+hl[1]+8)+'" r="9" fill="#d8f1ff" stroke="'+INK+'" stroke-width="3"/>';
+    return '<g transform="scale('+k.size+')" data-pose="'+esc(pose)+'">'+s+'</g>';
+  }
+
+  /* ---------- places ---------- */
+  function sky(colour){return rect(0,0,400,300,colour)}
+  function ground(colour,y){return rect(0,y||228,400,300-(y||228),colour)}
+  function sun(){return circle(352,44,24,'#ffd54f')}
+  function cloud(x,y){return circle(x,y,16,'#fff')+circle(x+18,y-7,20,'#fff')+circle(x+38,y,15,'#fff')}
+  function tree(x,y){return rect(x-6,y-44,12,44,'#8d5a2b')+circle(x,y-60,28,'#4caf50')+circle(x-18,y-44,18,'#43a047')+circle(x+18,y-44,18,'#43a047')}
+  function house(x,y,w,wall,roof){
+    return rect(x,y,w,228-y,wall)+path('M'+(x-10)+' '+y+' L'+(x+w/2)+' '+(y-42)+' L'+(x+w+10)+' '+y+' Z',roof)
+      +rect(x+w/2-13,186,26,42,'#7a4a26',3)+rect(x+10,y+14,22,22,'#bfe6ff',3)+rect(x+w-32,y+14,22,22,'#bfe6ff',3);
+  }
+  function windows(x,y,cols,rows,colour){
+    var s='',i,j;for(i=0;i<cols;i++)for(j=0;j<rows;j++)s+=rect(x+i*24,y+j*28,14,18,colour,2);return s;
+  }
+  var PLACE={
+    home:function(){return sky('#ffe9c9')+ground('#c98f5a')+rect(34,44,90,70,'#8fd3ff',6)+line('M79 44 L79 114 M34 79 L124 79','#fff',5)
+      +rect(270,50,70,52,'#fff',4)+path('M276 96 L296 70 L310 86 L320 76 L334 96 Z','#66bb6a')+rect(150,196,100,12,'#a1673a',4)+line('M160 208 L160 228 M240 208 L240 228','#a1673a',7)},
+    school:function(){return sky('#bfe6ff')+sun()+house(100,100,200,'#ffcc80','#d84315')+circle(200,82,10,'#fff')
+      +line('M200 82 L200 75 M200 82 L205 85',INK,2)+ground('#9ccc65')+line('M346 228 L346 130','#666',4)+rect(346,130,34,22,'#ff7043')},
+    city:function(){return sky('#c9e8ff')+cloud(70,50)+rect(20,90,80,138,'#90a4ae')+windows(32,102,3,4,'#e3f2fd')
+      +rect(112,60,70,168,'#7986cb')+windows(122,74,2,5,'#e8eaf6')+rect(290,100,90,128,'#a1887f')+windows(304,114,3,3,'#fff8e1')
+      +ground('#78909c')+line('M10 268 L60 268 M110 268 L160 268 M210 268 L260 268 M310 268 L360 268','#fff',5)},
+    village:function(){return sky('#cdeeff')+sun()+house(40,150,80,'#ffe0b2','#a1562a')+house(270,162,70,'#f8bbd0','#7b4a2a')
+      +tree(190,228)+ground('#a5d66a')+path('M160 300 Q200 250 196 228 L212 228 Q230 262 260 300 Z','#d7b98a')},
+    mountains:function(){return sky('#bfe0ff')+cloud(280,48)+path('M-10 228 L90 70 L190 228 Z','#8d8fa8')+path('M62 115 L90 70 L118 115 L102 108 L90 120 L76 108 Z','#fff')
+      +path('M110 228 L250 46 L400 228 Z','#6f7493')+path('M214 92 L250 46 L288 92 L268 84 L252 100 L234 84 Z','#fff')+ground('#81c784')},
+    river:function(){return sky('#cdeeff')+sun()+path('M0 150 Q100 120 200 150 T400 146 L400 228 L0 228 Z','#a5d66a')+tree(60,190)+tree(340,184)
+      +ground('#4fb3e8',196)+line('M30 232 q14 -8 28 0 t28 0 M170 258 q14 -8 28 0 t28 0 M290 230 q14 -8 28 0 t28 0','#fff',3)+ground('#c5a46d',276)},
+    market:function(){
+      function stall(x,c){var s=line('M'+x+' 228 L'+x+' 110 M'+(x+100)+' 228 L'+(x+100)+' 110','#8d6e63',6)+rect(x-6,184,112,44,'#bc8f5f',4),i;
+        for(i=0;i<5;i++)s+=path('M'+(x-6+i*22.4)+' 96 h22.4 v22 q-11.2 12 -22.4 0 Z',i%2?'#fff':c);
+        for(i=0;i<6;i++)s+=circle(x+10+i*16,178,8,i%2?'#ffa726':'#ef5350');return s}
+      return sky('#ffe7b8')+stall(20,'#e53935')+stall(276,'#1e88e5')+ground('#bcaaa4')},
+    office:function(){return sky('#e8eef7')+rect(30,40,120,80,'#8fd3ff',4)+line('M90 40 L90 120','#fff',5)+circle(320,66,22,'#fff')
+      +line('M320 66 L320 52 M320 66 L330 70',INK,3)+ground('#a7b4c2')+rect(240,178,130,12,'#8d6e63',3)+line('M254 190 L254 228 M356 190 L356 228','#8d6e63',8)
+      +rect(280,142,52,36,'#455a64',4)+rect(286,148,40,24,'#b3e5fc')},
+    bus:function(){return sky('#c9e8ff')+sun()+path('M0 190 Q100 140 200 180 T400 170 L400 228 L0 228 Z','#a5d66a')+ground('#78909c')
+      +rect(70,110,260,118,'#ffb300',22)+windows(96,128,0,0,'#fff')+rect(92,128,44,38,'#e3f2fd',5)+rect(146,128,44,38,'#e3f2fd',5)
+      +rect(200,128,44,38,'#e3f2fd',5)+rect(264,128,44,80,'#fff8e1',5)+circle(128,232,22,'#37474f')+circle(128,232,9,'#cfd8dc')
+      +circle(282,232,22,'#37474f')+circle(282,232,9,'#cfd8dc')},
+    train:function(){return sky('#d6efff')+path('M-10 180 L80 110 L170 180 Z M130 180 L250 90 L380 180 Z','#a8b6c8')+ground('#c8b48a',222)
+      +rect(14,116,372,106,'#e53935',14)+rect(14,178,372,12,'#fff')+windows(40,130,0,0,'#fff')
+      +rect(38,130,58,36,'#e3f2fd',5)+rect(110,130,58,36,'#e3f2fd',5)+rect(182,130,58,36,'#e3f2fd',5)+rect(254,130,58,36,'#e3f2fd',5)+rect(326,130,40,60,'#fff3e0',5)
+      +circle(70,230,13,'#37474f')+circle(130,230,13,'#37474f')+circle(270,230,13,'#37474f')+circle(330,230,13,'#37474f')+line('M0 246 L400 246','#5d4037',5)},
+    park:function(){return sky('#bfe6ff')+sun()+cloud(90,52)+ground('#8bc34a',210)+tree(60,214)+tree(344,216)
+      +line('M150 214 L250 214 M162 214 L162 232 M238 214 L238 232','#8d6e63',8)+circle(276,252,6,'#ff7043')+circle(108,262,6,'#ffd54f')+circle(206,270,6,'#f06292')},
+    night:function(){return sky('#1e2a5a')+circle(330,56,26,'#fff3b0')+circle(342,48,23,'#1e2a5a')
+      +[[40,40],[90,90],[150,34],[214,70],[264,28],[376,110],[30,130]].map(function(p){return circle(p[0],p[1],2.6,'#fff')}).join('')
+      +house(60,160,70,'#3f4d85','#2b356b')+rect(70,174,22,22,'#ffd54f',3)+ground('#2f4f3a')}
+  };
+  function background(name){return (PLACE[name]||PLACE.park)()}
+
+  /* ---------- one panel ---------- */
+  var MOVES={slide:1,hop:1,float:1,zoom:1};
+  function placed(x,y,move,body){
+    return '<g transform="translate('+(+x||0)+' '+(+y||0)+')"><g'+(MOVES[move]?' class="rcA-'+move+'"':'')+'>'+body+'</g></g>';
+  }
+  function emoji(e,size){return '<text font-size="'+(+size||48)+'" text-anchor="middle">'+esc(e)+'</text>'}
+  function panel(p){
+    var s=background(p.bg);
+    (p.props||[]).forEach(function(q){s+=placed(q.x,q.y,q.enter,emoji(q.emoji,q.size))});
+    (p.actors||[]).forEach(function(a){s+=placed(a.x,a.y,a.enter,puppet(a.puppet,a.pose))});
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+s+'</svg>';
+  }
+  return {PUPPETS:PUPPETS,POSES:POSES,BACKGROUNDS:BACKGROUNDS,puppet:puppet,background:background,panel:panel,esc:esc};
+})();
+/* RC-STORY-CORE-END */
+/* RC-STORY-UI-BEGIN */
+/* story player: one picture at a time; nothing moves on until the child taps */
+var RCStoryUI=(function(){
+  var S=null,tap=null;
+  function text(){return S.story.panels[S.at.i].caption.en}
+  function draw(){
+    var p=S.story.panels[S.at.i],dots=$('rcsDots'),i,d,last=S.at.i===S.at.n-1;
+    $('rcsStage').innerHTML=RCArt.panel(p);
+    $('rcsCap').textContent=p.caption.en;
+    dots.textContent='';
+    for(i=0;i<S.at.n;i++){d=document.createElement('i');if(i===S.at.i)d.className='on';dots.appendChild(d)}
+    $('rcsPrev').disabled=S.at.i===0;
+    $('rcsNext').textContent=last?'Quiz ▶':'▶';
+    $('rcsNext').className='rcsArrow'+(last?' go':'');
+    $('rcsNext').setAttribute('aria-label',last?'Start homework':'Next picture');
+    if(S.opts.onPanel)S.opts.onPanel(S.at.i);
+    say(p.caption.en);
+  }
+  /* opts: startAt, onPanel(i), onDone(), back() */
+  function play(story,opts){
+    S={story:story,opts:opts,at:RCStory.open(story,opts.startAt)};
+    tap=RCTap.create(300);
+    show('rcStory');draw();
+  }
+  function leave(){
+    RC.hush();$('rcsStage').innerHTML='';
+    if(S&&S.opts.back)S.opts.back();else show('start');
+  }
+  function step(forward){
+    if(!S||!tap.allow(Date.now()))return;   /* a double tap must not skip a picture */
+    var to=forward?RCStory.next(S.at):RCStory.prev(S.at);
+    tone(forward?620:480,0,.1);
+    if(to.done){RC.hush();if(S.opts.onDone)S.opts.onDone();return}
+    if(to.i===S.at.i)return;
+    S.at=to;draw();
+  }
+  RC.inits.push(function(){
+    RC.addScreen('rcStory','rcLearn',leave);
+    $('rcsBack').onclick=function(){tone(440,0,.12);leave()};
+    $('rcsPrev').onclick=function(){step(false)};
+    $('rcsNext').onclick=function(){step(true)};
+    $('rcsSay').onclick=function(){if(S)say(text())};
+  });
+  return {play:play};
+})();
+/* RC-STORY-UI-END */
+/* RC-VOICE-CORE-BEGIN */
+/* Recorded voice: which clips say a line, and playing them one after another. */
+var RCVoice=(function(){
+  /* the words as they are spoken: sums, money and blanks written out, pictures left out */
+  function spoken(t){
+    return String(t==null?'':t)
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/g,'')
+      .replace(/_{2,}/g,'blank').replace(/\u2026/g,'.')
+      .replace(/(\d),(?=\d{3}\b)/g,'$1')
+      .replace(/\u20B9\s*(\d+(?:\.\d+)?)/g,'$1 rupees')
+      .replace(/(\d)\s*\/\s*(?=\d)/g,'$1 by ')
+      .replace(/\s*\u00D7\s*/g,' times ').replace(/\s*\u00F7\s*/g,' divided by ')
+      .replace(/\s*\+\s*/g,' plus ').replace(/\s*\u2212\s*/g,' minus ').replace(/(\d)\s+-\s+(?=\d)/g,'$1 minus ')
+      .replace(/\s*=\s*/g,' equals ').replace(/\s*<\s*/g,' is less than ').replace(/\s*>\s*/g,' is greater than ')
+      .replace(/\s*%/g,' percent')
+      .replace(/\s+/g,' ').trim();
+  }
+  /* what two lines must share to use the same recording */
+  function key(t){
+    return spoken(t).toLowerCase().replace(/\u2019/g,"'")
+      .replace(/[^a-z0-9'.:\u0900-\u0963\u0966-\u097F]+/g,' ')
+      .replace(/[.:](?!\d)/g,' ').replace(/(^|[^0-9])[.:]/g,'$1 ')
+      .replace(/\s+/g,' ').trim();
+  }
+  function parts(t){
+    return spoken(t).replace(/([.!?\u0964]+)(\s+|$)/g,'$1\u0001').split('\u0001').filter(function(s){return key(s)!==''});
+  }
+  /* the clips for a line: all of it, else the longest recorded runs of sentences; null if any part is missing */
+  function plan(text,clips){
+    function has(k){return Object.prototype.hasOwnProperty.call(clips,k)}
+    var k=key(text),p,i=0,j,out=[];
+    if(!k)return null;
+    if(has(k))return [clips[k]];
+    p=parts(text);
+    while(i<p.length){
+      for(j=p.length;j>i;j--){k=key(p.slice(i,j).join(' '));if(has(k))break}
+      if(j===i)return null;
+      out.push(clips[k]);i=j;
+    }
+    return out.length?out:null;
+  }
+  /* env: clips() -> {key: file}, volume(), quiet() stops the phone voice, Audio(src) */
+  function player(env){
+    var token=0,cur=null;
+    function stop(){token++;if(cur){try{cur.pause()}catch(e){}cur=null}}
+    /* true when recordings are playing; fallback() is called if one will not play */
+    function play(text,fallback){
+      stop();
+      var list=plan(text,env.clips()||{}),mine=token,i=0,failed=false;
+      if(!list)return false;
+      env.quiet();
+      function fail(){if(mine!==token||failed)return;failed=true;cur=null;if(fallback)fallback()}
+      function next(){
+        if(mine!==token||i>=list.length)return;
+        try{
+          var a=env.Audio('voice/'+list[i++]),p;
+          cur=a;a.volume=env.volume();a.onended=next;a.onerror=fail;
+          p=a.play();if(p&&p.then)p.then(null,fail);
+        }catch(e){fail()}
+      }
+      next();
+      return true;
+    }
+    return {play:play,stop:stop};
+  }
+  return {spoken:spoken,key:key,parts:parts,plan:plan,player:player};
+})();
+/* RC-VOICE-CORE-END */
+/* RC-VOICE-UI-BEGIN */
+/* the app's recorded voice; say(), kid() and Shooting Star use it before the phone's own voice */
+var RCVoiceUI=RCVoice.player({
+  clips:function(){return window.RC_VOICE},
+  volume:function(){return RC.voiceVolume()},
+  quiet:function(){
+    try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+    try{if(window.Android&&Android.stopSpeech)Android.stopSpeech()}catch(e){}
+  },
+  Audio:function(src){return new Audio(src)}
+});
+document.addEventListener('visibilitychange',function(){if(document.hidden)RCVoiceUI.stop()});
+/* RC-VOICE-UI-END */
+/* RC-CROSSWORD-CORE-BEGIN */
+/* Crossword: laying words out in a grid, and the state of one game. */
+var RCCross=(function(){
+  var LEVELS={easy:{min:2,max:3,grid:7,spare:0,given:true},medium:{min:4,max:6,grid:9,spare:2,given:false},hard:{min:6,max:8,grid:10,spare:4,given:false}};
+
+  function rng(seed){
+    var a=(seed>>>0)||1;
+    return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul?Math.imul(t^(t>>>15),t|1):(t^(t>>>15))*(t|1);t^=t+(Math.imul?Math.imul(t^(t>>>7),t|61):(t^(t>>>7))*(t|61));return ((t^(t>>>14))>>>0)/4294967296};
+  }
+  function shuffle(a,r){for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function cellsOf(p){
+    var out=[],i;
+    for(i=0;i<p.w.length;i++)out.push({r:p.r+(p.dir==='d'?i:0),c:p.c+(p.dir==='a'?i:0),ch:p.w.charAt(i),i:i});
+    return out;
+  }
+  function k(r,c){return r+','+c}
+
+  /* can the word go here? returns {crosses, away, sum} or null */
+  function fits(grid,p,box,max){
+    var cells=cellsOf(p),dr=p.dir==='d'?1:0,dc=p.dir==='a'?1:0,i,x,at,crosses=0,away=99,sum=0,last=cells[cells.length-1];
+    if(grid[k(p.r-dr,p.c-dc)]||grid[k(last.r+dr,last.c+dc)])return null;
+    var h=Math.max(box.r1,last.r)-Math.min(box.r0,p.r)+1,w=Math.max(box.c1,last.c)-Math.min(box.c0,p.c)+1;
+    if(h>max||w>max)return null;
+    for(i=0;i<cells.length;i++){
+      x=cells[i];at=grid[k(x.r,x.c)];
+      if(at){
+        if(at.ch!==x.ch||at.dirs[p.dir])return null;
+        var d=Math.min(x.i,p.w.length-1-x.i,at.edge);
+        crosses++;away=Math.min(away,d);sum+=d;
+      }else if(grid[k(x.r-dc,x.c-dr)]||grid[k(x.r+dc,x.c+dr)])return null;
+    }
+    if(crosses===cells.length)return null;
+    return {crosses:crosses,away:away,sum:sum};
+  }
+  function place(grid,p,box){
+    cellsOf(p).forEach(function(x){
+      var key=k(x.r,x.c),at=grid[key]||(grid[key]={ch:x.ch,dirs:{},edge:99});
+      at.dirs[p.dir]=1;at.edge=Math.min(at.edge,x.i,p.w.length-1-x.i);
+      box.r0=Math.min(box.r0,x.r);box.r1=Math.max(box.r1,x.r);box.c0=Math.min(box.c0,x.c);box.c1=Math.max(box.c1,x.c);
+    });
+  }
+  function attempt(words,order,max,r){
+    var grid={},box={r0:0,r1:0,c0:0,c1:0},placed=[],queue=order.slice(),misses=0;
+    var first={i:queue.shift(),r:0,c:0,dir:'a'};first.w=words[first.i];
+    if(first.w.length>max)return null;
+    place(grid,first,box);placed.push(first);
+    while(queue.length){
+      var i=queue.shift(),word=words[i],best=[],score=-1;
+      placed.forEach(function(o){
+        var dir=o.dir==='a'?'d':'a';
+        cellsOf(o).forEach(function(x){
+          for(var j=0;j<word.length;j++){
+            if(word.charAt(j)!==x.ch)continue;
+            var p={i:i,w:word,dir:dir,r:x.r-(dir==='d'?j:0),c:x.c-(dir==='a'?j:0)},f=fits(grid,p,box,max);
+            if(!f)continue;
+            var s=f.crosses*10000+f.away*100+f.sum;
+            if(s>score){score=s;best=[p]}else if(s===score)best.push(p);
+          }
+        });
+      });
+      if(!best.length){
+        if(++misses>order.length)return null;
+        queue.push(i);continue;
+      }
+      var chosen=best[Math.floor(r()*best.length)];
+      place(grid,chosen,box);placed.push(chosen);
+    }
+    placed.forEach(function(p){p.r-=box.r0;p.c-=box.c0});
+    placed.sort(function(a,b){return a.i-b.i});
+    return {rows:box.r1-box.r0+1,cols:box.c1-box.c0+1,words:placed};
+  }
+  /* words -> {rows, cols, words:[{w,i,r,c,dir:'a'|'d'}]} or null */
+  function layout(words,seed,opts){
+    var r=rng(seed),max=(opts&&opts.max)||10,n,t,order=words.map(function(w,i){return i});
+    order.sort(function(a,b){return words[b].length-words[a].length||a-b});
+    for(n=0;n<60;n++){
+      t=attempt(words,order,max,r);
+      if(t)return t;
+      order=shuffle(order.slice(),r);
+    }
+    return null;
+  }
+  /* what is wrong with a grid: clashing letters, or letters that read as a word nobody asked for */
+  function validate(l){
+    var grid={},errs=[],runs=[],want=[];
+    l.words.forEach(function(p){
+      want.push(p.dir+':'+p.r+','+p.c+':'+p.w);
+      cellsOf(p).forEach(function(x){
+        var at=grid[k(x.r,x.c)];
+        if(x.r<0||x.c<0||x.r>=l.rows||x.c>=l.cols)errs.push(p.w+' leaves the grid');
+        if(at&&at!==x.ch)errs.push(p.w+' clashes at '+k(x.r,x.c));
+        grid[k(x.r,x.c)]=x.ch;
+      });
+    });
+    function scan(dir,lines,len){
+      var a,b,run,start;
+      for(a=0;a<lines;a++){
+        run='';
+        for(b=0;b<=len;b++){
+          var ch=b<len?grid[dir==='a'?k(a,b):k(b,a)]:null;
+          if(ch){if(!run)start=b;run+=ch}
+          else{if(run.length>1)runs.push(dir+':'+(dir==='a'?a+','+start:start+','+a)+':'+run);run=''}
+        }
+      }
+    }
+    scan('a',l.rows,l.cols);scan('d',l.cols,l.rows);
+    runs.forEach(function(x){if(want.indexOf(x)<0)errs.push('stray word '+x)});
+    want.forEach(function(x){if(runs.indexOf(x)<0)errs.push('word not readable '+x)});
+    return errs;
+  }
+
+  /* ----- one game ----- */
+  function create(puzzle,seed){
+    var L=LEVELS[puzzle.level],lay=layout(puzzle.words.map(function(w){return w.w}),seed,{max:L.grid});
+    if(!lay)return null;
+    var g={puzzle:puzzle,level:puzzle.level,seed:seed,layout:lay,cells:{},words:[],sel:null,word:0,hints:0};
+    lay.words.forEach(function(p,n){
+      var keys=cellsOf(p).map(function(x){
+        var key=k(x.r,x.c),cell=g.cells[key]||(g.cells[key]={r:x.r,c:x.c,letter:x.ch,value:'',locked:false,words:[]});
+        cell.words.push(n);return key;
+      });
+      g.words.push({w:p.w,clue:puzzle.words[n].clue,pic:puzzle.words[n].pic||'',dir:p.dir,r:p.r,c:p.c,cells:keys,done:false});
+    });
+    if(L.given)Object.keys(g.cells).forEach(function(key){
+      var c=g.cells[key];if(c.words.length>1){c.value=c.letter;c.locked=true}
+    });
+    return g;
+  }
+  function empty(g,key){var c=g.cells[key];return !c.locked&&!c.value}
+  function open(g,word){return g.words[word].cells.filter(function(key){return !g.cells[key].locked})}
+  /* select a square; a second tap on a crossing switches between across and down */
+  function pick(g,key){
+    var c=g.cells[key];
+    if(!c||c.locked)return false;
+    if(g.sel===key&&c.words.length>1)g.word=c.words[(c.words.indexOf(g.word)+1)%c.words.length];
+    else if(c.words.indexOf(g.word)<0)g.word=c.words[0];
+    g.sel=key;
+    return true;
+  }
+  function settle(g){
+    var done=[];
+    g.words.forEach(function(w,n){
+      if(w.done)return;
+      if(!w.cells.every(function(key){return g.cells[key].value===g.cells[key].letter}))return;
+      w.done=true;done.push(n);
+      w.cells.forEach(function(key){g.cells[key].locked=true});
+    });
+    return {done:done,complete:g.words.every(function(w){return w.done})};
+  }
+  /* after a letter: the next empty square of this word, else any open square of it */
+  function advance(g){
+    var cells=g.words[g.word].cells,from=cells.indexOf(g.sel),n,key;
+    for(n=1;n<=cells.length;n++){key=cells[(from+n)%cells.length];if(empty(g,key)){g.sel=key;return}}
+    if(!g.words[g.word].done)return;
+    for(n=0;n<g.words.length;n++)if(!g.words[n].done&&open(g,n).length){g.word=n;g.sel=open(g,n)[0];return}
+    g.sel=null;
+  }
+  /* write a letter into the selected square */
+  function put(g,letter){
+    var c=g.sel&&g.cells[g.sel];
+    if(!c||c.locked)return {done:[],complete:false,cell:null,wrong:false};
+    var key=g.sel;
+    c.value=letter;
+    var out=settle(g),w=g.words[g.word];
+    out.cell=key;
+    out.wrong=!w.done&&w.cells.every(function(x){return g.cells[x].value});
+    advance(g);
+    return out;
+  }
+  function hint(g){
+    var key=g.sel&&!g.cells[g.sel].locked&&g.cells[g.sel].value!==g.cells[g.sel].letter?g.sel:null,n;
+    for(n=0;!key&&n<g.words.length;n++)key=g.words[n].cells.filter(function(x){return !g.cells[x].locked&&g.cells[x].value!==g.cells[x].letter})[0]||null;
+    if(!key)return {done:[],complete:false,cell:null,wrong:false};
+    pick(g,key);
+    g.hints++;
+    var out=put(g,g.cells[key].letter);
+    g.cells[key].locked=true;
+    if(g.sel===key)advance(g);
+    return out;
+  }
+  function stars(g){return g.hints===0?3:g.hints<=2?2:1}
+  /* the row of letters to tap: each needed letter once, plus spare ones */
+  function bank(g){
+    var need=[],r=rng(g.seed+7),rest;
+    Object.keys(g.cells).forEach(function(key){
+      var c=g.cells[key];
+      if(!(LEVELS[g.level].given&&c.words.length>1)&&need.indexOf(c.letter)<0)need.push(c.letter);
+    });
+    rest=shuffle('ABCDEFGHIJKLMNOPRSTUVWY'.split('').filter(function(ch){return need.indexOf(ch)<0}),r);
+    return need.concat(rest.slice(0,LEVELS[g.level].spare)).sort();
+  }
+  return {LEVELS:LEVELS,layout:layout,validate:validate,create:create,pick:pick,put:put,hint:hint,stars:stars,bank:bank};
+})();
+/* RC-CROSSWORD-CORE-END */
+/* RC-CROSSWORD-UI-BEGIN */
+/* the Crossword tile in Games */
+(function(){
+  var ICONS={names:'🧒',animals:'🐯',fruits:'🍎',places:'🗺️',olympiad:'🏅'};
+  var LABELS={names:'Names',animals:'Animals',fruits:'Fruits',places:'Places',olympiad:'Olympiad'};
+  var KEY='rc_cross',puzzles=[],game=null,index=0,view='list',buttons={},bankButtons=[],said=-1;
+
+  function reveal(id,on){$(id).classList[on?'remove':'add']('hidden')}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+  function saved(){var v=RC.store.get(KEY);return v&&typeof v==='object'?v:{}}
+  function save(id,stars){var all=saved();if(!(all[id]>=stars)){all[id]=stars;RC.store.set(KEY,all)}}
+  function word(w){return w.charAt(0)+w.slice(1).toLowerCase()}
+  function limited(){
+    if(typeof SS==='object'&&SS.overLimit&&SS.overLimit()){SS.showBreak();return true}
+    return false;
+  }
+  function show_(name){
+    view=name;
+    reveal('rcCrossList',name==='list');reveal('rcCrossPlay',name==='play');
+    $('rcCrossParty').innerHTML='';
+  }
+  function sound(){$('rcCrossSnd').textContent=RC.settings.muted?'🔇':'🔊'}
+
+  function list(){
+    var box=$('rcCrossList'),done=saved(),count={};
+    game=null;box.textContent='';show_('list');$('rcCrossTitle').textContent='✏️ Crossword';
+    puzzles.forEach(function(p,i){
+      var b=el('button','rcPuz'),n=done[p.id]||0,s=el('span','rcStarsBit','★★★'.slice(0,n));
+      count[p.category]=(count[p.category]||0)+1;
+      s.appendChild(el('i','','★★★'.slice(n)));
+      b.appendChild(el('span','',(ICONS[p.category]||'✏️')+' '+(LABELS[p.category]||p.category)+' '+count[p.category]));
+      b.appendChild(el('small','',p.level));b.appendChild(s);
+      b.onclick=function(){tone(520,0,.12);start(i)};
+      box.appendChild(b);
+    });
+  }
+
+  function start(i){
+    if(limited())return;
+    index=i;
+    var p=puzzles[i];
+    game=RCCross.create(p,(i+1)*7+1);
+    if(!game)return;
+    show_('play');said=-1;
+    $('rcCrossTitle').textContent=(ICONS[p.category]||'✏️')+' '+(LABELS[p.category]||p.category);
+    reveal('rcHint',true);reveal('rcNextPuzzle',false);
+    var grid=$('rcGrid');grid.textContent='';buttons={};
+    Object.keys(game.cells).forEach(function(k){
+      var b=el('button','rcCell');
+      b.onclick=function(){if(RCCross.pick(game,k)){tone(600,0,.08);paint();tell()}};
+      grid.appendChild(b);buttons[k]=b;
+    });
+    var bank=$('rcBank');bank.textContent='';bankButtons=[];
+    RCCross.bank(game).forEach(function(ch){
+      var b=el('button','rcLetter',ch);
+      b.onclick=function(){enter(ch)};
+      bank.appendChild(b);bankButtons.push(b);
+    });
+    var first=game.words[0].cells.filter(function(k){return !game.cells[k].locked})[0];
+    if(first)RCCross.pick(game,first);
+    layout();paint();tell();
+  }
+
+  /* squares as big as the space allows */
+  function layout(){
+    if(!game)return;
+    var box=$('rcGridBox'),l=game.layout,grid=$('rcGrid');
+    var size=Math.floor(Math.min((box.clientWidth-4)/l.cols,(box.clientHeight-4)/l.rows,96));
+    if(!(size>0))return;
+    grid.style.width=size*l.cols+'px';grid.style.height=size*l.rows+'px';
+    Object.keys(buttons).forEach(function(k){
+      var c=game.cells[k],s=buttons[k].style;
+      s.left=c.c*size+'px';s.top=c.r*size+'px';s.width=s.height=(size-2)+'px';s.fontSize=Math.round(size*.6)+'px';
+    });
+  }
+
+  function paint(){
+    var current=game.sel?game.words[game.word].cells:[];
+    Object.keys(buttons).forEach(function(k){
+      var c=game.cells[k],done=c.words.some(function(n){return game.words[n].done});
+      buttons[k].textContent=c.value;
+      buttons[k].className='rcCell'+(done?' done':k===game.sel?' sel':current.indexOf(k)>=0?' word':c.locked?' given':'');
+      buttons[k].setAttribute('aria-label','Row '+(c.r+1)+' square '+(c.c+1)+(c.value?' '+c.value:' empty'));
+    });
+  }
+
+  /* shows the clue of the word being filled, and reads it when the word changes */
+  function tell(){
+    if(!game.sel)return;
+    var w=game.words[game.word];
+    $('rcClue').textContent=(w.pic?w.pic+' ':'')+w.clue+' ('+w.w.length+' letters)';
+    if(said!==game.word){said=game.word;say(w.clue)}
+  }
+
+  function after(result){
+    paint();
+    if(result.complete){finish();return}
+    if(result.done.length){
+      tone(660,0,.15);tone(880,.12,.2);
+      var w=game.words[result.done[0]];
+      $('rcClue').textContent='✅ '+w.w;said=game.word;say(word(w.w));
+      return;
+    }
+    if(result.wrong){buzz();$('rcClue').textContent='Look again! '+game.words[game.word].clue;say('Look again!');return}
+    tell();
+  }
+  function enter(ch){
+    if(!game||!game.sel)return;
+    tone(520,0,.08);
+    after(RCCross.put(game,ch));
+  }
+  function finish(){
+    var stars=RCCross.stars(game);
+    save(game.puzzle.id,stars);
+    reveal('rcHint',false);reveal('rcNextPuzzle',index+1<puzzles.length);
+    $('rcClue').textContent='⭐⭐⭐'.slice(0,stars)+' Well done!';
+    cheer($('rcCrossParty'),'⭐ Well done! ⭐');
+    say('Well done!');
+    RC.activityDone();
+  }
+
+  function leave(){
+    RC.hush();
+    if(view==='play')list();
+    else show('games');
+  }
+  function open(){
+    if(limited())return;
+    puzzles=window.RC_CROSSWORD||[];
+    show('rcCross');sound();list();
+  }
+
+  RC.inits.push(function(){
+    RC.addScreen('rcCross','games',leave);
+    var card=el('button','gcard'),pic=el('div','ssPrev','✏️');
+    card.setAttribute('aria-label','Crossword');
+    card.appendChild(pic);card.appendChild(el('span','','Crossword'));
+    card.onclick=function(){tone(520,0,.12);say('Crossword');open()};
+    $('glist').appendChild(card);
+    $('rcCrossBack').onclick=function(){tone(440,0,.12);leave()};
+    $('rcCrossSnd').onclick=function(){RC.audio.setMuted(!RC.settings.muted);sound()};
+    $('rcHint').onclick=function(){if(game){tone(700,0,.1);after(RCCross.hint(game))}};
+    $('rcNextPuzzle').onclick=function(){tone(520,0,.12);start(index+1)};
+    window.addEventListener('resize',function(){if(view==='play')layout()});
+  });
+})();
+/* RC-CROSSWORD-UI-END */
+/* RC-DETECTIVE-CORE-BEGIN */
+/* Little Detective: checking a case, finding clues in the picture and naming who did it. */
+var RCDet=(function(){
+  var W=400,H=300;                     /* the picture everything is placed on, the same size as a story panel */
+
+  function ids(list){return (list||[]).map(function(x){return x.id})}
+  function names(c){return ids(c.suspects)}
+  /* everything that is wrong with a case; [] means it can be played */
+  function validate(c){
+    var errs=[],who=names(c),clue=ids(c.clues);
+    function once(list,what){
+      list.forEach(function(id,i){
+        if(!id)errs.push('a '+what+' has no id');
+        else if(list.indexOf(id)!==i)errs.push('two '+what+'s are called '+id);
+      });
+    }
+    once(who,'suspect');once(clue,'clue');
+    if(!c.clues||!c.clues.length)errs.push('no clues');
+    if(who.length<2)errs.push('needs at least two suspects');
+    if(who.indexOf(c.culprit)<0)errs.push('the culprit '+c.culprit+' is not one of the suspects');
+    (c.clues||[]).forEach(function(k){
+      if(!k.text)errs.push('clue '+k.id+' says nothing');
+      if(!k.spot||typeof k.spot.x!=='number'||typeof k.spot.y!=='number'||!(k.spot.r>0))errs.push('clue '+k.id+' has no place in the picture');
+      (k.rulesOut||[]).forEach(function(id){
+        if(who.indexOf(id)<0)errs.push('clue '+k.id+' clears '+id+', who is not a suspect');
+        if(id===c.culprit)errs.push('clue '+k.id+' clears '+id+', who did it');
+      });
+    });
+    who.forEach(function(id){
+      if(id===c.culprit)return;
+      var cleared=(c.clues||[]).some(function(k){return (k.rulesOut||[]).indexOf(id)>=0});
+      if(!cleared)errs.push('nothing clears '+id+', so the answer is a guess');
+    });
+    return errs;
+  }
+
+  /* who did it? only once every clue has been found */
+  function accuse(c,found,suspectId){
+    var missing=(c.clues||[]).filter(function(k){return (found||[]).indexOf(k.id)<0});
+    if(missing.length)return {correct:false,needClues:missing.length,reason:''};
+    if(suspectId===c.culprit)return {correct:true,needClues:0,reason:c.explain};
+    var why=(c.clues||[]).filter(function(k){return (k.rulesOut||[]).indexOf(suspectId)>=0})[0];
+    return {correct:false,needClues:0,reason:why?why.text:''};
+  }
+
+  function create(c){return {puzzle:c,found:[],asked:0}}
+  function left(g){return g.puzzle.clues.length-g.found.length}
+  /* a tap in the picture: the nearest clue close enough to it, or nothing */
+  function look(g,x,y){
+    var best=null,near=0;
+    g.puzzle.clues.forEach(function(k){
+      if(g.found.indexOf(k.id)>=0)return;
+      var dx=x-k.spot.x,dy=y-k.spot.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<=k.spot.r&&(best===null||d<near)){best=k;near=d}
+    });
+    if(!best)return null;
+    g.found.push(best.id);
+    return best.id;
+  }
+  return {W:W,H:H,validate:validate,accuse:accuse,create:create,look:look,left:left};
+})();
+/* RC-DETECTIVE-CORE-END */
+/* RC-DETECTIVE-UI-BEGIN */
+/* the Detective tile in Games */
+(function(){
+  var KEY='rc_det',cases=[],game=null,index=0,view='list',marks=null,told='';
+
+  function reveal(id,on){$(id).classList[on?'remove':'add']('hidden')}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+  function saved(){var v=RC.store.get(KEY);return v&&typeof v==='object'?v:{}}
+  function save(id,stars){var all=saved();if(!(all[id]>=stars)){all[id]=stars;RC.store.set(KEY,all)}}
+  function limited(){
+    if(typeof SS==='object'&&SS.overLimit&&SS.overLimit()){SS.showBreak();return true}
+    return false;
+  }
+  function sound(){$('rcDetSnd').textContent=RC.settings.muted?'🔇':'🔊'}
+  function speak(text){told=text;$('rcDetSay').textContent=text;say(text)}
+  function show_(name){
+    view=name;reveal('rcDetList',name==='list');reveal('rcDetPlay',name==='play');
+    $('rcDetParty').innerHTML='';
+  }
+
+  function list(){
+    var box=$('rcDetList'),done=saved();
+    game=null;box.textContent='';show_('list');$('rcDetTitle').textContent='🔍 Detective';
+    cases.forEach(function(c,i){
+      var b=el('button','rcCase'),n=done[c.id]||0,s=el('span','rcStarsBit','★★★'.slice(0,n));
+      s.appendChild(el('i','','★★★'.slice(n)));
+      b.appendChild(el('span','',c.title));b.appendChild(s);
+      b.onclick=function(){tone(520,0,.12);start(i)};
+      box.appendChild(b);
+    });
+  }
+
+  function start(i){
+    if(limited())return;
+    index=i;
+    var c=cases[i];
+    game=RCDet.create(c);
+    show_('play');
+    reveal('rcDetNext',false);
+    $('rcDetStage').innerHTML=RCArt.panel(c.scene);
+    marks=el('div');marks.style.position='absolute';marks.style.left=marks.style.top='0';
+    marks.style.right=marks.style.bottom='0';marks.style.pointerEvents='none';
+    $('rcDetStage').appendChild(marks);
+    $('rcDetClues').textContent='';
+    people();layout();
+    speak(c.intro);
+  }
+
+  /* the suspects to choose from */
+  function people(){
+    var box=$('rcDetWho');box.textContent='';
+    game.puzzle.suspects.forEach(function(s){
+      var b=el('button','rcWho');
+      b.appendChild(el('b','',s.art));b.appendChild(el('span','',s.name));
+      b.setAttribute('aria-label',s.name);
+      b.onclick=function(){blame(s,b)};
+      box.appendChild(b);
+    });
+  }
+
+  /* the picture as large as the space allows, always four by three */
+  function layout(){
+    if(!game)return;
+    var box=$('rcDetStageBox'),w=Math.min(box.clientWidth-4,(box.clientHeight-4)*RCDet.W/RCDet.H);
+    if(!(w>0))return;
+    $('rcDetStage').style.width=Math.floor(w)+'px';
+    $('rcDetStage').style.height=Math.floor(w*RCDet.H/RCDet.W)+'px';
+    spots();
+  }
+  function spots(){
+    if(!marks)return;
+    var w=$('rcDetStage').clientWidth||1,k=w/RCDet.W;
+    marks.textContent='';
+    game.puzzle.clues.forEach(function(c){
+      if(game.found.indexOf(c.id)<0)return;
+      var m=el('div','rcFound','✓'),size=Math.max(22,Math.round(c.spot.r*k*1.1));
+      m.style.left=Math.round(c.spot.x*k)+'px';m.style.top=Math.round(c.spot.y*k)+'px';
+      m.style.width=m.style.height=size+'px';m.style.fontSize=Math.round(size*.6)+'px';
+      marks.appendChild(m);
+    });
+  }
+
+  function hunt(e){
+    if(!game||view!=='play')return;
+    var r=$('rcDetStage').getBoundingClientRect(),t=e.touches&&e.touches[0]?e.touches[0]:e;
+    if(!r.width)return;
+    var id=RCDet.look(game,(t.clientX-r.left)/r.width*RCDet.W,(t.clientY-r.top)/r.height*RCDet.H);
+    if(!id){tone(300,0,.07,.1);return}
+    var clue=game.puzzle.clues.filter(function(c){return c.id===id})[0];
+    tone(660,0,.12);tone(880,.1,.16);
+    $('rcDetClues').appendChild(el('p','','🔎 '+clue.text));
+    $('rcDetClues').scrollTop=$('rcDetClues').scrollHeight;
+    spots();
+    var over=RCDet.left(game)===0;
+    speak(clue.text+(over?' Now, who did it?':''));
+  }
+
+  function blame(who,button){
+    if(!game)return;
+    var r=RCDet.accuse(game.puzzle,game.found,who.id);
+    if(r.needClues){
+      buzz();
+      speak('Look again! '+r.needClues+(r.needClues===1?' clue is':' clues are')+' still hidden.');
+      return;
+    }
+    game.asked++;
+    if(!r.correct){
+      buzz();button.className='rcWho out';
+      speak('Not '+who.name+'. '+r.reason);
+      return;
+    }
+    var stars=game.asked===1?3:game.asked===2?2:1;
+    save(game.puzzle.id,stars);
+    tone(660,0,.15);tone(880,.12,.2);
+    reveal('rcDetNext',index+1<cases.length);
+    speak('Yes! '+who.name+'. '+r.reason);
+    cheer($('rcDetParty'),'⭐ Case solved! ⭐');
+    RC.activityDone();
+  }
+
+  function leave(){
+    RC.hush();
+    if(view==='play')list();
+    else show('games');
+  }
+  function open(){
+    if(limited())return;
+    cases=window.RC_DETECTIVE||[];
+    show('rcDet');sound();list();
+  }
+
+  RC.inits.push(function(){
+    RC.addScreen('rcDet','games',leave);
+    var card=el('button','gcard'),pic=el('div','ssPrev','🔍');
+    card.setAttribute('aria-label','Detective');
+    card.appendChild(pic);card.appendChild(el('span','','Detective'));
+    card.onclick=function(){tone(520,0,.12);say('Detective');open()};
+    $('glist').appendChild(card);
+    $('rcDetBack').onclick=function(){tone(440,0,.12);leave()};
+    $('rcDetSnd').onclick=function(){RC.audio.setMuted(!RC.settings.muted);sound()};
+    $('rcDetSay').onclick=function(){if(told)say(told)};
+    $('rcDetNext').onclick=function(){tone(520,0,.12);start(index+1)};
+    $('rcDetStage').addEventListener('click',hunt);
+    window.addEventListener('resize',function(){if(view==='play')layout()});
+  });
+})();
+/* RC-DETECTIVE-UI-END */
 /* Android back button: returns true when the page handled it */
 window.onBack=function(){
   if(scr.indexOf('ss')===0||(window.SS&&$('ssBreak').className.indexOf('hidden')<0))return SS.back();
-  if(scr==='paint'){goHome();return true}
-  if(scr==='trace'){numHome();return true}
-  if(scr==='sort'){openLevels();return true}
-  if(scr==='levels'){show('games');return true}
-  if(scr==='games'||scr==='home'){show('start');return true}
-  return false;
+  return RC.nav.back();
 };
 
 /* ---------- start ---------- */
@@ -2743,10 +4798,11 @@ if(!window.PointerEvent)$('canvas').addEventListener('mousedown',tap,false);
 $('bHome').onclick=goHome;$('bUndo').onclick=undo;$('bClean').onclick=clean;
 $('bPrev').onclick=function(){step(-1)};$('bNext').onclick=function(){step(1)};
 function sndIcon(){$('snd').textContent=soundOn?'🔊':'🔇'}
-$('snd').onclick=function(){soundOn=!soundOn;try{localStorage.setItem('lp_snd',soundOn?'1':'0')}catch(e){}sndIcon();tone(600,0,.12)};
+$('snd').onclick=function(){RC.audio.setMuted(!RC.audio.isMuted());tone(600,0,.12)};
 sndIcon();
 window.addEventListener('resize',function(){if(cur)fit()});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
+RC.init(); /* RC-INIT */
 </script>
 </body>
 </html>

@@ -1,0 +1,918 @@
+{
+ "id": "g3-gk-planets",
+ "grade": 3,
+ "subject": "gk",
+ "order": 3,
+ "title": {
+  "en": "Planets around the Sun",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "Eight planets go around the Sun",
+  "f2": "Mercury is closest to the Sun",
+  "f3": "Jupiter is the biggest planet",
+  "f4": "Earth is the third planet from the Sun",
+  "f5": "Mars is called the red planet",
+  "f6": "Saturn is famous for its big rings"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "The rocket trip"
+   },
+   "panels": [
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🚀",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Riya flies into space. 8 planets go around the Sun!"
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "☀️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Mercury is the planet closest to the Sun. So hot!"
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌍",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Home! Earth is the third planet from the Sun."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔴",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Look, Mars! People call it the red planet."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🟤",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Jupiter is the biggest planet of all."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🪐",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Saturn is next, with its big shining rings."
+     },
+     "facts": [
+      "f6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Fruit planets"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍊",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Aman puts an orange in the middle. It is the Sun."
+     },
+     "facts": []
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍇🍒🍏",
+       "x": 262,
+       "y": 196,
+       "size": 54,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He puts 8 fruits around it: 8 planets go around the Sun."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🫐",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A tiny berry goes closest to the Sun. That is Mercury."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍏",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The third fruit is Earth, the third planet. We live here!"
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍒",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A red cherry is Mars, the red planet."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍉",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The big melon is Jupiter, the biggest planet."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🍩",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He adds a ring to one fruit: Saturn has big rings."
+     },
+     "facts": [
+      "f6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "Who hid the planet?"
+   },
+   "panels": [
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔭",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Detective counts: 8 planets should go around the Sun."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔴",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A red footprint! Mars, the red planet, was here."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "💍",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A ring on the floor... Saturn has big rings!"
+     },
+     "facts": [
+      "f6"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🟤",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Who is too big to hide? Jupiter, the biggest planet."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔥",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Who hides near the Sun? Mercury, the closest planet!"
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌍",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Case closed, back to Earth, third from the Sun."
+     },
+     "facts": [
+      "f4"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "____ planets go around the Sun."
+   },
+   "options": [
+    "Eight",
+    "Six",
+    "Ten",
+    "Twelve"
+   ],
+   "answer": "Eight",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Eight planets go around the Sun."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "All the planets go around the ____."
+   },
+   "options": [
+    "Sun",
+    "Moon",
+    "Earth",
+    "clouds"
+   ],
+   "answer": "Sun",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The planets go around the Sun."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "The planet closest to the Sun is ____."
+   },
+   "options": [
+    "Mercury",
+    "Venus",
+    "Earth",
+    "Mars"
+   ],
+   "answer": "Mercury",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Mercury is closest."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "The biggest planet is ____."
+   },
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Earth",
+    "Mars"
+   ],
+   "answer": "Jupiter",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Jupiter is the biggest."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "Earth is the ____ planet from the Sun."
+   },
+   "options": [
+    "third",
+    "first",
+    "fifth",
+    "eighth"
+   ],
+   "answer": "third",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Mercury, Venus, then Earth."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "The red planet is ____."
+   },
+   "options": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Mercury"
+   ],
+   "answer": "Mars",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Mars looks red."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f6",
+   "type": "mcq",
+   "text": {
+    "en": "The planet famous for its big rings is ____."
+   },
+   "options": [
+    "Saturn",
+    "Mars",
+    "Venus",
+    "Mercury"
+   ],
+   "answer": "Saturn",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Saturn has big rings."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "Mercury is the planet ____ to the Sun."
+   },
+   "options": [
+    "closest",
+    "farthest",
+    "biggest",
+    "reddest"
+   ],
+   "answer": "closest",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Mercury is the closest one."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "Jupiter is the ____ planet."
+   },
+   "options": [
+    "biggest",
+    "smallest",
+    "closest",
+    "reddest"
+   ],
+   "answer": "biggest",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Jupiter is the biggest."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The third planet from the Sun is ____."
+   },
+   "options": [
+    "Earth",
+    "Mars",
+    "Venus",
+    "Saturn"
+   ],
+   "answer": "Earth",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Earth is third."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "Mars is often called the ____ planet."
+   },
+   "options": [
+    "red",
+    "blue",
+    "green",
+    "yellow"
+   ],
+   "answer": "red",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Mars is the red planet."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f6",
+   "type": "mcq",
+   "text": {
+    "en": "Saturn has big ____ around it."
+   },
+   "options": [
+    "rings",
+    "oceans",
+    "forests",
+    "wheels"
+   ],
+   "answer": "rings",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Saturn has rings."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The planet we live on is ____."
+   },
+   "options": [
+    "Earth",
+    "Mars",
+    "Jupiter",
+    "Mercury"
+   ],
+   "answer": "Earth",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "We live on Earth."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Type the planet closest to the Sun: ____."
+   },
+   "answer": "Mercury",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is Mercury."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "Type the biggest planet: ____."
+   },
+   "answer": "Jupiter",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is Jupiter."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f5",
+   "type": "recall",
+   "text": {
+    "en": "The red planet is called ____."
+   },
+   "answer": "Mars",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Mars is the red planet."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f6",
+   "type": "recall",
+   "text": {
+    "en": "The planet with big rings is ____."
+   },
+   "answer": "Saturn",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It is Saturn."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "Write the number: ____ planets go around the Sun."
+   },
+   "answer": "8",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "There are 8 planets."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "We live on the planet ____."
+   },
+   "answer": "Earth",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Our planet is Earth."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "Count from the Sun. Earth is planet number ____."
+   },
+   "answer": "3",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Earth is the third planet."
+   }
+  }
+ ]
+}

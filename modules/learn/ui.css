@@ -1,0 +1,22 @@
+/* ---------- lessons ---------- */
+#rcLearn{flex-direction:column;align-items:center;background:linear-gradient(#8fd3ff,#e9f8ff 60%,#c9f0b0);padding:0 calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
+#rcLearn .ttl{flex:none;padding-left:126px;padding-right:126px}
+#rcLearnMsg{flex:none;margin:2px 0;font-size:20px;font-weight:bold;color:#3b2a8a;text-align:center}
+#rcLearnMsg:empty{display:none}
+#rcClasses{flex:none;display:flex;gap:10px;margin:0 0 8px}
+#rcClasses:empty{display:none}
+.rcClass{min-height:48px;padding:0 18px;border-radius:99px;border:3px solid #7b4fd6;background:#fff;color:#3b2a8a;font-family:inherit;font-weight:bold;font-size:18px}
+.rcClass[aria-pressed=true]{background:#7b4fd6;color:#fff}
+#rcTopics{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:720px}
+.rcTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding-top:2vh}
+.rcTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:210px;min-height:150px;padding:10px;border-radius:28px;background:#fff;color:#3b2a8a;font-family:inherit;font-size:22px;font-weight:bold;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.rcTile .bem{font-size:52px}
+.rcTile small{font-size:15px;color:#6b6391}
+.rcTopic{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:0 0 12px;padding:8px 18px;border-radius:20px;background:#fff;color:#3b2a8a;font-family:inherit;font-size:22px;font-weight:bold;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.rcTopic>span+span{flex:1;min-width:0}
+.rcTopic small{display:block;font-size:15px;color:#6b6391}
+.rcTopic .bem{font-size:34px}
+.rcTopic .rcStarsBit{color:#ffb300;font-size:22px;letter-spacing:2px;white-space:nowrap}
+.rcTopic .rcStarsBit i{font-style:normal;color:#d9d5ea}
+.rcTopic:disabled,.rcTile:disabled{opacity:.6}
+@media (min-height:600px){.rcTile{width:280px;min-height:220px;font-size:30px}.rcTile .bem{font-size:80px}.rcTopic{min-height:88px;font-size:28px}.rcTopic small{font-size:20px}}

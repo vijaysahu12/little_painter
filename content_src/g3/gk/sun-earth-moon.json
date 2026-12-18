@@ -1,0 +1,890 @@
+{
+ "id": "g3-gk-sun-earth-moon",
+ "grade": 3,
+ "subject": "gk",
+ "order": 4,
+ "title": {
+  "en": "Sun, Earth and Moon",
+  "hi": ""
+ },
+ "facts": {
+  "f1": "The Sun is a star",
+  "f2": "Earth goes around the Sun once in about 365 days",
+  "f3": "Earth spins once in 24 hours, giving day and night",
+  "f4": "The Moon goes around the Earth",
+  "f5": "The Moon has no light of its own; it shines with sunlight"
+ },
+ "stories": [
+  {
+   "id": "journey",
+   "angle": "journey",
+   "title": {
+    "en": "Around we go"
+   },
+   "panels": [
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "☀️",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Riya waves at the Sun. The Sun is a star!"
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌍",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Earth goes around the Sun. One trip takes about 365 days."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌀",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Earth also spins like a top, once in 24 hours."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌍🌑",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Our side turns away from the Sun: that is night."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The Moon goes around the Earth."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "girl",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌝",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "The Moon has no light of its own. It shines with sunlight."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "angle": "everyday",
+   "title": {
+    "en": "Torch and ball"
+   },
+   "panels": [
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔦",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Aman switches on a torch. It is the Sun, which is a star."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⚽",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He carries a ball round it: Earth goes around the Sun."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "grandfather",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📅",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Dada says one round takes about 365 days: one year."
+     },
+     "facts": [
+      "f2"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌀",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "He spins the ball. Earth spins once in 24 hours."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "home",
+     "actors": [
+      {
+       "puppet": "boy",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🏐",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "A small ball circles the big one: the Moon around Earth."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "grandfather",
+       "pose": "wave",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌕",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Dada says the Moon only throws back the light of the Sun."
+     },
+     "facts": [
+      "f5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "angle": "mystery",
+   "title": {
+    "en": "Who switched off the light?"
+   },
+   "panels": [
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "❓",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "It is dark! Who switched off the sunlight?"
+     },
+     "facts": []
+    },
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "stand",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "⭐",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 1: the Sun is a star. It never switches off."
+     },
+     "facts": [
+      "f1"
+     ]
+    },
+    {
+     "bg": "office",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌀",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 2: Earth spins once in 24 hours, so we turn away."
+     },
+     "facts": [
+      "f3"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "walk",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🌙",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 3: the Moon goes around the Earth."
+     },
+     "facts": [
+      "f4"
+     ]
+    },
+    {
+     "bg": "night",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "think",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "🔦",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Clue 4: the Moon has no light. It shines with sunlight."
+     },
+     "facts": [
+      "f5"
+     ]
+    },
+    {
+     "bg": "park",
+     "actors": [
+      {
+       "puppet": "detective",
+       "pose": "cheer",
+       "x": 92,
+       "y": 272,
+       "enter": "slide"
+      }
+     ],
+     "props": [
+      {
+       "emoji": "📅",
+       "x": 262,
+       "y": 196,
+       "size": 80,
+       "enter": "zoom"
+      }
+     ],
+     "caption": {
+      "en": "Solved! And in 365 days, Earth goes once round the Sun."
+     },
+     "facts": [
+      "f2"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "The Sun is a ____."
+   },
+   "options": [
+    "star",
+    "planet",
+    "moon",
+    "cloud"
+   ],
+   "answer": "star",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The Sun is a star."
+   }
+  },
+  {
+   "id": "q2",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "Earth goes around the ____."
+   },
+   "options": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "clouds"
+   ],
+   "answer": "Sun",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Earth goes around the Sun."
+   }
+  },
+  {
+   "id": "q3",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "Earth takes about ____ days to go around the Sun."
+   },
+   "options": [
+    "365",
+    "30",
+    "7",
+    "100"
+   ],
+   "answer": "365",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "About 365 days, which is one year."
+   }
+  },
+  {
+   "id": "q4",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "Earth spins once in ____ hours."
+   },
+   "options": [
+    "24",
+    "12",
+    "60",
+    "100"
+   ],
+   "answer": "24",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "One spin takes 24 hours."
+   }
+  },
+  {
+   "id": "q5",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "We get day and night because Earth ____."
+   },
+   "options": [
+    "spins",
+    "stops",
+    "shrinks",
+    "shakes"
+   ],
+   "answer": "spins",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The spinning gives day and night."
+   }
+  },
+  {
+   "id": "q6",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The Moon goes around the ____."
+   },
+   "options": [
+    "Earth",
+    "Mars",
+    "clouds",
+    "school"
+   ],
+   "answer": "Earth",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The Moon goes around the Earth."
+   }
+  },
+  {
+   "id": "q7",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "The Moon shines with light from the ____."
+   },
+   "options": [
+    "Sun",
+    "stars at night",
+    "sea",
+    "Earth fires"
+   ],
+   "answer": "Sun",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It throws back sunlight."
+   }
+  },
+  {
+   "id": "q8",
+   "fact": "f1",
+   "type": "mcq",
+   "text": {
+    "en": "The star that gives us daylight is the ____."
+   },
+   "options": [
+    "Sun",
+    "Moon",
+    "Earth",
+    "comet"
+   ],
+   "answer": "Sun",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The Sun is our star."
+   }
+  },
+  {
+   "id": "q9",
+   "fact": "f5",
+   "type": "mcq",
+   "text": {
+    "en": "The Moon has no ____ of its own."
+   },
+   "options": [
+    "light",
+    "shape",
+    "rocks",
+    "path"
+   ],
+   "answer": "light",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It has no light of its own."
+   }
+  },
+  {
+   "id": "q10",
+   "fact": "f4",
+   "type": "mcq",
+   "text": {
+    "en": "The ____ goes around the Earth."
+   },
+   "options": [
+    "Moon",
+    "Sun",
+    "planet Mars",
+    "sky"
+   ],
+   "answer": "Moon",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The Moon goes around us."
+   }
+  },
+  {
+   "id": "q11",
+   "fact": "f2",
+   "type": "mcq",
+   "text": {
+    "en": "One trip of the Earth around the Sun is one ____."
+   },
+   "options": [
+    "year",
+    "day",
+    "hour",
+    "week"
+   ],
+   "answer": "year",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "That trip is one year."
+   }
+  },
+  {
+   "id": "q12",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "One full spin of the Earth is one ____."
+   },
+   "options": [
+    "day",
+    "year",
+    "month",
+    "minute"
+   ],
+   "answer": "day",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "One spin is one day."
+   }
+  },
+  {
+   "id": "q13",
+   "fact": "f3",
+   "type": "mcq",
+   "text": {
+    "en": "When our side turns away from the Sun, it is ____."
+   },
+   "options": [
+    "night",
+    "noon",
+    "summer",
+    "morning"
+   ],
+   "answer": "night",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Away from the Sun is night."
+   }
+  },
+  {
+   "id": "q14",
+   "fact": "f1",
+   "type": "recall",
+   "text": {
+    "en": "The Sun is not a planet. It is a ____."
+   },
+   "answer": "star",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The Sun is a star."
+   }
+  },
+  {
+   "id": "q15",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Earth goes round the Sun in about ____ days."
+   },
+   "answer": "365",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "About 365 days."
+   }
+  },
+  {
+   "id": "q16",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "One spin of the Earth takes ____ hours."
+   },
+   "answer": "24",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It takes 24 hours."
+   }
+  },
+  {
+   "id": "q17",
+   "fact": "f4",
+   "type": "recall",
+   "text": {
+    "en": "The ____ travels around the Earth."
+   },
+   "answer": "Moon",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The Moon goes around the Earth."
+   }
+  },
+  {
+   "id": "q18",
+   "fact": "f5",
+   "type": "recall",
+   "text": {
+    "en": "Moonlight is really light from the ____."
+   },
+   "answer": "Sun",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "The Moon throws back sunlight."
+   }
+  },
+  {
+   "id": "q19",
+   "fact": "f2",
+   "type": "recall",
+   "text": {
+    "en": "Earth takes one ____ to go around the Sun."
+   },
+   "answer": "year",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "It takes one year."
+   }
+  },
+  {
+   "id": "q20",
+   "fact": "f3",
+   "type": "recall",
+   "text": {
+    "en": "Earth ____ like a top, so we get day and night."
+   },
+   "answer": "spins",
+   "accept": [],
+   "strict": false,
+   "explain": {
+    "en": "Earth spins."
+   }
+  }
+ ]
+}
