@@ -1,21 +1,41 @@
+/* ---------- one button language for the whole app ---------- */
+/* every control in a top bar is this tall, this round and carries this one shadow,
+   so Back, the round buttons and the pills all match wherever they appear */
+:root{--rcCtl:max(48px,8.4vh);--rcCtlFont:max(15px,2.9vh);--rcIcon:max(20px,3.6vh);
+  --rcLift:0 1px 2px rgba(28,38,76,.10),0 8px 18px rgba(28,38,76,.16);
+  --rcBar:max(60px,11.6vh);
+  /* one set of colours for the whole app */
+  --rcInk:#2b2458;        /* words */
+  --rcInkSoft:#6f68a0;    /* quieter words */
+  --rcBrand:#5b47c9;      /* the main purple: chosen things, main buttons */
+  --rcBrandDark:#3b2a8a;  /* headings */
+  --rcTint:#f4f2fd;       /* a pale purple surface */
+  --rcLine:#e5e0f7;       /* hairlines and borders */
+  --rcBack:#e5383b;       /* the Back button's red */
+  --rcGood:#2f8f3a;       /* right answers */
+  --rcGoodTint:#e7f7e2;
+  --rcGold:#ffb300;       /* stars */
+  --rcCard:#fff;
+  --rcRadius:16px;--rcRadiusLg:24px}
+
 /* ---------- the one Back button ---------- */
 /* a soft bar across the top of a menu screen: Back, the title and the round buttons
    sit on it instead of floating over the picture */
 #games::before,#levels::before,#rcCross::before,#rcDet::before,#rcLearn::before{
-  content:'';position:absolute;left:0;right:0;top:0;height:max(62px,13.5vh);
+  content:'';position:absolute;left:0;right:0;top:0;height:var(--rcBar);
   background:rgba(255,255,255,.80);box-shadow:0 2px 12px rgba(28,38,76,.12);z-index:0}
-#games .ttl,#levels .ttl,#rcCross .ttl,#rcDet .ttl,#rcLearn .ttl{position:relative;z-index:1;color:#3b2a8a;text-shadow:none}
+#games .ttl,#levels .ttl,#rcCross .ttl,#rcDet .ttl,#rcLearn .ttl{position:relative;z-index:1;color:var(--rcBrandDark);text-shadow:none}
 #games .rcBack,#levels .rcBack,#rcCross .rcBack,#rcDet .rcBack,#rcLearn .rcBack,
 #games .rcRound,#games #snd,#rcCrossSnd,#rcDetSnd{box-shadow:none}
 /* every screen keeps a strip at the top for Back, the title and the round buttons,
    so nothing in the screen is ever drawn under them */
 .rcTop{flex:none;display:flex;align-items:center;justify-content:center;min-height:max(60px,13vh);padding:0 118px}
-.rcBack{display:flex;flex:none;align-items:center;justify-content:center;gap:6px;min-width:104px;height:10vh;min-height:48px;padding:0 14px 0 10px;
-  border-radius:99px;border:1px solid rgba(197,39,45,.18);background:#fff;color:#c1272d;font:bold 20px/1 inherit;font-family:inherit;font-size:max(18px,3.6vh);
-  box-shadow:0 1px 2px rgba(28,38,76,.10),0 8px 18px rgba(28,38,76,.16)}
-.rcBack svg{width:24px;height:24px;flex:none}
+.rcBack{display:flex;flex:none;align-items:center;justify-content:center;gap:5px;height:var(--rcCtl);padding:0 16px 0 12px;
+  border-radius:99px;border:1px solid rgba(197,39,45,.18);background:var(--rcCard);color:#c1272d;font:bold 20px/1 inherit;font-family:inherit;font-size:var(--rcCtlFont);
+  box-shadow:var(--rcLift)}
+.rcBack svg{width:var(--rcIcon);height:var(--rcIcon);flex:none}
 .rcBack:active{transform:scale(.92)}
-.rcCorner{position:absolute;left:8px;left:calc(8px + env(safe-area-inset-left));top:1.5vh;z-index:5}
+.rcCorner{position:absolute;left:10px;left:calc(10px + env(safe-area-inset-left));top:calc((var(--rcBar) - var(--rcCtl))/2);z-index:5}
 #home .chead{flex-direction:column;align-items:flex-start;padding-top:2px}
 #home .chead .logo{flex:none;padding:1vh 0 0 4px}
 /* the tool rails are wide enough to hold Back */
@@ -23,15 +43,16 @@
 .tool.rcPic{background:#7b4fd6}
 .tool.rcPic svg{width:70%;height:70%}
 @media (orientation:portrait){#tools,#stools{width:auto;min-width:0}}
-#ssPause.rcBack{width:auto;height:11vmin;min-height:48px;font-size:max(18px,3.6vmin)}
-#hBack.rcBack{width:auto;height:10vh;min-height:48px;font-size:max(18px,3.6vh)}
+#ssPause.rcBack{width:auto;height:var(--rcCtl);font-size:var(--rcCtlFont)}
+#hBack.rcBack{width:auto;height:var(--rcCtl);font-size:var(--rcCtlFont)}
 #home #cats .cat{margin-top:1vh}
-.rcRound{position:absolute;right:calc(1.5vw + 9vh + 10px);right:calc(1.5vw + env(safe-area-inset-right) + 9vh + 10px);top:1.5vh;width:9vh;height:9vh;min-width:44px;min-height:44px;
-  border-radius:50%;background:#fff;font-size:4.4vh;line-height:1;border:1px solid rgba(28,38,76,.08);
-  box-shadow:0 1px 2px rgba(28,38,76,.10),0 8px 18px rgba(28,38,76,.16);z-index:7}
-.rcTopBtn{position:absolute;left:8px;left:calc(8px + env(safe-area-inset-left));top:1.5vh;height:10vh;min-height:48px;min-width:104px;padding:0 16px;border-radius:99px;
-  border:1px solid rgba(74,61,143,.18);background:#fff;color:#4a3d8f;font-family:inherit;font-weight:bold;font-size:max(18px,3.6vh);
-  box-shadow:0 1px 2px rgba(28,38,76,.10),0 8px 18px rgba(28,38,76,.16);z-index:7}
+.rcRound{position:absolute;right:calc(1.5vw + var(--rcCtl) + 10px);right:calc(1.5vw + env(safe-area-inset-right) + var(--rcCtl) + 10px);
+  top:calc((var(--rcBar) - var(--rcCtl))/2);width:var(--rcCtl);height:var(--rcCtl);
+  border-radius:50%;background:#fff;font-size:calc(var(--rcCtl)*.5);line-height:1;border:1px solid rgba(28,38,76,.08);
+  box-shadow:var(--rcLift);z-index:7}
+.rcTopBtn{position:absolute;left:10px;left:calc(10px + env(safe-area-inset-left));top:calc((var(--rcBar) - var(--rcCtl))/2);height:var(--rcCtl);padding:0 18px;border-radius:99px;
+  border:1px solid var(--rcLine);background:var(--rcCard);color:var(--rcBrandDark);font-family:inherit;font-weight:bold;font-size:var(--rcCtlFont);
+  box-shadow:var(--rcLift);z-index:7}
 #ssHome .ssTop{right:calc(13vmin + 56px);right:calc(13vmin + 56px + env(safe-area-inset-right))}
 .rcOver{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(20,16,60,.6);display:flex;align-items:center;justify-content:center;z-index:30}
 .rcPanel{background:#fff;border-radius:24px;width:min(92vw,560px);max-height:96vh;overflow-y:auto;padding:10px 18px 14px;color:#3b2a8a;-webkit-overflow-scrolling:touch}
@@ -63,7 +84,7 @@
 @media (max-height:420px){
   #rcSettings .rcPanel{width:min(96vw,680px);padding:6px 16px 8px}
   #rcSettings .rcHead{margin:0}
-  #rcSettings .rcHead .rcBack{height:44px;min-height:44px}
+  #rcSettings .rcHead .rcBack{height:44px}
   #rcSettings .rcRow{min-height:42px;font-size:18px}
   #rcSettings .rcSwitch{height:36px}
   #rcSettings .rcGrid{gap:6px;justify-content:space-between}
