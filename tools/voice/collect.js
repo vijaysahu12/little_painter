@@ -58,6 +58,7 @@ module.exports=function collect(){
     if(f!=='manifest.js'&&/\.js$/.test(f))vm.runInContext(fs.readFileSync(path.join(ASSETS,'content',f),'utf8'),sandbox);
   });
   sandbox.window.RC_CROSSWORD=sandbox.window.RC_CROSSWORD||[];
+  sandbox.window.RC_ART=sandbox.window.RC_ART||[];
   topics.forEach(function(t){
     t.questions.forEach(function(q){
       add(q.text.en.replace('____','blank'));
@@ -66,6 +67,11 @@ module.exports=function collect(){
       if(q.explain&&q.explain.en)add(q.explain.en);
     });
     (t.stories||[]).forEach(function(s){s.panels.forEach(function(p){add(p.caption.en)})});
+  });
+
+  /* the colour guide names */
+  [sandbox.window.RC_ART,sandbox.window.RC_FOLK].forEach(function(set){
+    (set||[]).forEach(function(p){(p.palette||[]).forEach(function(c){add(c[1])})});
   });
 
   /* the folk art of India */

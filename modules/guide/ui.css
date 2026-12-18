@@ -1,0 +1,13 @@
+/* ---------- the colour guide in the paint palette ---------- */
+#pGuide{flex:none;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  padding:.6vh .4vh .8vh;margin-bottom:.4vh;border-bottom:1px solid var(--rcLine)}
+#pGuide.hidden{display:none}
+#pGuide b{width:100%;text-align:center;font-size:max(11px,2vh);color:var(--rcInkSoft);padding-bottom:.4vh}
+#pGuide .sw{width:6.6vh;height:6.6vh;min-width:30px;min-height:30px;margin:.3vh}
+@media (orientation:portrait){
+  /* the palette is a bar across the bottom here, so the guide gets its own thin row */
+  #palette{height:34vh;min-height:215px}
+  #pGuide{padding:.3vh 0 .5vh}
+  #pGuide b{font-size:11px;padding-bottom:2px}
+  #pGuide .sw{width:38px;height:38px;min-width:38px;min-height:38px;margin:2px}
+}

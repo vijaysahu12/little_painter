@@ -366,6 +366,36 @@ def butterfly():
     return s
 
 
+# the colours each thing really has, offered as a hint before a child starts
+PALETTES = {
+    'apple': [['#e5383b', 'Apple red'], ['#c62828', 'Deep red'], ['#fdd835', 'Sunny yellow'],
+              ['#43a047', 'Leaf green'], ['#8d5a3b', 'Stalk brown']],
+    'banana': [['#fdd835', 'Banana yellow'], ['#f9a825', 'Ripe yellow'], ['#8d5a3b', 'Stalk brown'],
+               ['#43a047', 'Raw green']],
+    'mango': [['#fb8c00', 'Mango orange'], ['#fdd835', 'Golden'], ['#e5383b', 'Blushed red'],
+              ['#43a047', 'Leaf green']],
+    'strawberry': [['#e5383b', 'Berry red'], ['#f06292', 'Pink'], ['#fdd835', 'Seed yellow'],
+                   ['#2e9e48', 'Leaf green']],
+    'watermelon': [['#e5383b', 'Melon red'], ['#f06292', 'Pink'], ['#2e9e48', 'Rind green'],
+                   ['#9ccc65', 'Pale green'], ['#3a2a20', 'Seed black']],
+    'grapes': [['#8e24aa', 'Grape purple'], ['#b39ddb', 'Light purple'], ['#43a047', 'Leaf green'],
+               ['#8d5a3b', 'Stem brown']],
+    'cherry': [['#c62828', 'Cherry red'], ['#e5383b', 'Bright red'], ['#2e9e48', 'Stem green']],
+    'pineapple': [['#f9a825', 'Golden yellow'], ['#fb8c00', 'Orange'], ['#8d5a3b', 'Brown'],
+                  ['#2e9e48', 'Crown green']],
+    'cat': [['#fb8c00', 'Ginger'], ['#f5c98a', 'Cream'], ['#9e9e9e', 'Grey'], ['#3a2a20', 'Black'],
+            ['#f06292', 'Nose pink']],
+    'dog': [['#8d5a3b', 'Brown'], ['#d7a86e', 'Light brown'], ['#f5f0e6', 'Cream'], ['#3a2a20', 'Black']],
+    'elephant': [['#9e9e9e', 'Elephant grey'], ['#cfcfcf', 'Light grey'], ['#f06292', 'Ear pink'],
+                 ['#fff8e1', 'Tusk white']],
+    'butterfly': [['#fb8c00', 'Orange'], ['#8e24aa', 'Purple'], ['#1e88e5', 'Blue'],
+                  ['#fdd835', 'Yellow'], ['#3a2a20', 'Black']],
+    'parrot': [['#2e9e48', 'Parrot green'], ['#9ccc65', 'Light green'], ['#e5383b', 'Beak red'],
+               ['#fdd835', 'Yellow'], ['#1e88e5', 'Blue']],
+    'owl': [['#8d5a3b', 'Brown'], ['#d7a86e', 'Light brown'], ['#f9a825', 'Eye yellow'],
+            ['#f5f0e6', 'Cream']],
+}
+
 PICTURES = [
     ('apple', 'fruits', 'Apple', apple),
     ('banana', 'fruits', 'Banana', banana),
@@ -390,7 +420,8 @@ def main():
         shapes = wrap(fn())
         art = ''.join(shapes)
         n = art.count('<path d=') + art.count('<circle cx') + art.count('<ellipse cx')
-        out.append({'id': pid + '-d', 'cat': cat, 'name': name, 'replaces': pid, 'art': art})
+        out.append({'id': pid + '-d', 'cat': cat, 'name': name, 'replaces': pid, 'art': art,
+                    'palette': PALETTES.get(pid, [])})
         print('%-12s %-8s %3d shapes to colour' % (pid, cat, n))
     d = os.path.join(ROOT, 'content_src', 'art')
     os.makedirs(d, exist_ok=True)

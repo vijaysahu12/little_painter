@@ -221,6 +221,22 @@ def madhubani():
     return s
 
 
+# the colours each tradition really uses
+PALETTES = {
+    'odisha-jhoti': [['#ffffff', 'Rice white'], ['#b5502a', 'Earth red'], ['#e5383b', 'Red'],
+                     ['#fdd835', 'Turmeric yellow']],
+    'bengal-alpana': [['#ffffff', 'Rice white'], ['#b5502a', 'Earth red'], ['#fb8c00', 'Orange']],
+    'tamil-kolam': [['#ffffff', 'Rice white'], ['#e5383b', 'Kumkum red'], ['#fdd835', 'Yellow'],
+                    ['#8e24aa', 'Purple']],
+    'maharashtra-rangoli': [['#e5383b', 'Red'], ['#fdd835', 'Yellow'], ['#1e88e5', 'Blue'],
+                            ['#2e9e48', 'Green'], ['#8e24aa', 'Purple'], ['#fb8c00', 'Orange']],
+    'rajasthan-mandana': [['#ffffff', 'Chalk white'], ['#b5502a', 'Clay red'], ['#8d5a3b', 'Brown']],
+    'uttarakhand-aipan': [['#ffffff', 'Rice white'], ['#c62828', 'Geru red'], ['#fdd835', 'Yellow']],
+    'maharashtra-warli': [['#ffffff', 'Rice white'], ['#8d5a3b', 'Mud brown'], ['#b5502a', 'Earth red']],
+    'bihar-madhubani': [['#e5383b', 'Red'], ['#fdd835', 'Yellow'], ['#1e88e5', 'Blue'],
+                        ['#2e9e48', 'Green'], ['#3a2a20', 'Black']],
+}
+
 DESIGNS = [
     ('odisha-jhoti', 'Odisha', 'Jhoti Chita', jhoti),
     ('bengal-alpana', 'West Bengal', 'Alpana', alpana),
@@ -239,7 +255,7 @@ def main():
         shapes = fn()
         art = ''.join(x if x.startswith('<') else path(x) for x in shapes)
         out.append({'id': pid, 'cat': 'india', 'state': state, 'name': name,
-                    'say': name + ' from ' + state, 'art': art})
+                    'say': name + ' from ' + state, 'art': art, 'palette': PALETTES.get(pid, [])})
         print('%-22s %s, %d shapes' % (pid, state, sum(1 for x in shapes if 'class="xl"' not in str(x))))
     d = os.path.join(ROOT, 'content_src', 'folk')
     os.makedirs(d, exist_ok=True)
