@@ -75,7 +75,7 @@ module.exports=function collect(){
 
   /* detective: what the child is told, and the names to choose from */
   (sandbox.window.RC_DETECTIVE||[]).forEach(function(c){
-    add(c.title);add(c.intro);add('Detective');
+    add(c.title);add(c.intro);add('Detective VJ');
     c.suspects.forEach(function(s){add(s.name);add('Not '+s.name+'.');add('Yes! '+s.name+'.')});
     c.clues.forEach(function(k){add(k.text);add(k.text+' Now, who did it?')});
     add(c.explain);

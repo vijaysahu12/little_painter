@@ -24,14 +24,16 @@
 #rcCrossBtns button{min-height:44px;margin:0 5px;padding:0 18px;border-radius:99px;background:#7b4fd6;color:#fff;font-family:inherit;font-weight:bold;font-size:18px}
 #rcCrossBtns button.hidden{display:none}
 #rcCrossParty{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:4}
-/* the Games screen now holds more than two cards */
-#glist{flex-wrap:wrap;align-content:center}
-#glist .gcard{width:23vw;max-width:46vh;height:50vh;margin:1vh 1vw;font-size:5vh;text-align:center}
+/* the Games screen now holds four cards: they share the width and never wrap */
+#glist{flex-wrap:nowrap;align-content:center}
+#glist .gcard{flex:0 1 auto;width:21vw;max-width:40vh;height:46vh;margin:1vh .8vw;font-size:4.4vh;text-align:center}
+#glist .gcard.ssCard{margin-left:.8vw}
+#glist .gprev,#glist .ssPrev{margin-bottom:1.5vh}
 @media (min-height:600px) and (min-width:600px){#rcCross .ttl{font-size:40px}#rcClue{font-size:26px}.rcLetter{width:64px;height:64px;font-size:32px}.rcPuz{width:200px;min-height:130px;font-size:24px}#rcCrossBtns button{font-size:22px;min-height:60px}}
 @media (orientation:portrait){
   #rcCrossPlay{flex-direction:column}
   #rcCross .ttl{padding-left:114px;padding-right:58px;font-size:20px;min-height:64px;line-height:64px;margin:0}
   #rcCrossSide{flex:none;width:100%;max-width:none;padding:8px 0 0}
-  #glist{flex-direction:row}
-  #glist .gcard{width:44vw;max-width:none;height:34vh;font-size:3.2vh}
+  #glist{flex-direction:row;flex-wrap:wrap}
+  #glist .gcard{width:43vw;max-width:none;height:30vh;font-size:3vh}
 }

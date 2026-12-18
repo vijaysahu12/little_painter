@@ -19,7 +19,7 @@
 
   function list(){
     var box=$('rcDetList'),done=saved();
-    game=null;box.textContent='';show_('list');$('rcDetTitle').textContent='🔍 Detective';
+    game=null;box.textContent='';show_('list');$('rcDetTitle').textContent='🔍 Detective VJ';
     cases.forEach(function(c,i){
       var b=el('button','rcCase'),n=done[c.id]||0,s=el('span','rcStarsBit','★★★'.slice(0,n));
       s.appendChild(el('i','','★★★'.slice(n)));
@@ -131,9 +131,9 @@
   RC.inits.push(function(){
     RC.addScreen('rcDet','games',leave);
     var card=el('button','gcard'),pic=el('div','ssPrev','🔍');
-    card.setAttribute('aria-label','Detective');
-    card.appendChild(pic);card.appendChild(el('span','','Detective'));
-    card.onclick=function(){tone(520,0,.12);say('Detective');open()};
+    card.setAttribute('aria-label','Detective VJ');
+    card.appendChild(pic);card.appendChild(el('span','','Detective VJ'));
+    card.onclick=function(){tone(520,0,.12);say('Detective VJ');open()};
     $('glist').appendChild(card);
     $('rcDetBack').onclick=function(){tone(440,0,.12);leave()};
     $('rcDetSnd').onclick=function(){RC.audio.setMuted(!RC.settings.muted);sound()};

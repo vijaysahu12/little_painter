@@ -18,7 +18,7 @@ Play
 • Colour Sort, a sorting puzzle
 • Shooting Star, a space game with a Parents' Zone and a daily play limit
 • Crossword, 16 picture and clue puzzles in five sets
-• Little Detective, five gentle cases to solve by finding clues
+• Detective VJ, five gentle cases to solve by finding clues
 
 Learn
 • Ten topics of class 3 Maths and General Knowledge
@@ -36,7 +36,7 @@ For parents
 **What's new in 3.0:**
 • A real child's voice reads everything aloud
 • Learn: ten class 3 topics in Maths and General Knowledge, told as picture stories
-• Two new games: Crossword and Little Detective
+• Two new games: Crossword and Detective VJ
 • Parents can rate the app from the Parents' area
 • The app now tells you when a newer version is in the store
 

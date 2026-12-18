@@ -8861,13 +8861,6 @@
 "heard": "जितने चाहू उतने तारी फोड़ दो।",
 "take": 1
 },
-"detective": {
-"file": "ef09700897d1.m4a",
-"text": "Detective",
-"score": 0.9,
-"heard": "Un detective.",
-"take": 1
-},
 "who took the mango": {
 "file": "7f8f3a933ea1.m4a",
 "text": "Who took the mango?",
@@ -9475,6 +9468,13 @@
 "text": "Look again! 4 clues are still hidden.",
 "score": 1.0,
 "heard": "Look again, four clues are still hidden.",
+"take": 0
+},
+"detective vj": {
+"file": "a3919e8ddf9d.m4a",
+"text": "Detective VJ",
+"score": 1.0,
+"heard": "Detective VJ",
 "take": 0
 }
 }
