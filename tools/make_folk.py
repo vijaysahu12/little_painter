@@ -221,6 +221,121 @@ def madhubani():
     return s
 
 
+def pookalam():
+    """Kerala: the Onam flower carpet, ring upon ring of petals."""
+    s = [circle(CX, CY, 16)]
+    s += ring(8, 15, 38, 0, .95)
+    s += ring(16, 36, 58, math.pi / 16, .95)
+    s += ring(16, 56, 80, 0, .95)
+    s += ring(24, 78, 102, math.pi / 24, .95)
+    s += leafring(28, 114, 8)
+    s += scallops(30, 128, 7)
+    return s
+
+
+def muggu():
+    """Andhra Pradesh: a muggu, curved loops threaded around a grid of dots."""
+    s = []
+    step = 40
+    for r in range(-2, 3):
+        for c in range(-2, 3):
+            if abs(r) + abs(c) > 3:
+                continue
+            s.append(circle(CX + c * step, CY + r * step, 3.4))
+    for i in range(4):
+        a = math.pi / 4 + i * math.pi / 2
+        x, y = pt(CX, CY, 56, a)
+        s.append(petal(x, y, 0, 34, a, .7))
+    s += ring(8, 58, 92, 0, .8, 1.8)
+    s += leafring(20, 106, 8)
+    s += scallops(24, 122, 7)
+    return s
+
+
+def phulkari():
+    """Punjab: the phulkari, flower upon flower stitched in bands."""
+    s = []
+    for row in range(-2, 3):
+        y = CY + row * 46
+        for col in range(-3, 4):
+            x = CX + col * 46 + (23 if row % 2 else 0)
+            if (x - CX) ** 2 / 1.6 + (y - CY) ** 2 > 130 ** 2:
+                continue
+            s += ring(6, 5, 19, 0, .92, 1.5, x, y)
+            s.append(circle(x, y, 5))
+    s += scallops(28, 140, 7)
+    return s
+
+
+def gond():
+    """Madhya Pradesh: a Gond peacock, its body filled with rows of marks."""
+    body = 'M168 206 C140 198 134 164 156 146 C180 128 214 140 220 168 C226 196 198 214 168 206 Z'
+    s = [body]
+    s += [circle(150, 128, 20)]
+    s += ['M140 112 L132 92 L150 98 Z']
+    s += ['M136 126 L108 118 L112 134 Z']
+    for i in range(7):
+        a = -2.5 + i * .36
+        x, y = pt(226, 176, 96, a)
+        s.append(petal(226, 176, 52, 104, a, .17))
+        s.append(circle(x, y, 9))
+        s.append(circle(x, y, 4))
+    s += ['M172 206 L168 240 L182 240 Z', 'M196 204 L196 240 L210 240 Z']
+    s += scallops(26, 138, 6)
+    return s
+
+
+def sohrai():
+    """Jharkhand: a Sohrai wall, the tree of life with its birds."""
+    s = ['M190 250 L190 150 L210 150 L210 250 Z']
+    for side in (-1, 1):
+        s += ['M200 186 C%s %s %s %s %s %s' % (f(200 + 30 * side), f(184), f(200 + 48 * side),
+                                               f(172), f(200 + 58 * side), f(152))]
+        s += [circle(200 + 58 * side, 146, 9)]
+    for i in range(5):
+        a = math.pi + .5 + i * .52
+        x, y = pt(200, 150, 70, a)
+        s.append(petal(200, 150, 18, 76, a, .2))
+        s.append(circle(x, y, 13))
+    s += [circle(200, 70, 26)]
+    s += ring(10, 25, 42, 0, .9, 1.4, 200, 70)
+    for x, turn in ((112, 1), (288, -1)):
+        # a bird beside the tree: body, wing, head, beak, tail and two legs
+        s += ['M%s %s C%s %s %s %s %s %s C%s %s %s %s %s %s Z'
+              % (f(x - 26 * turn), f(228), f(x - 30 * turn), f(204), f(x - 2 * turn), f(196),
+                 f(x + 16 * turn), f(206), f(x + 26 * turn), f(214), f(x + 10 * turn), f(234),
+                 f(x - 26 * turn), f(228))]
+        s += ['M%s %s C%s %s %s %s %s %s Z'
+              % (f(x - 14 * turn), f(216), f(x - 4 * turn), f(204), f(x + 10 * turn), f(208),
+                 f(x + 6 * turn), f(222))]
+        s += [circle(x + 24 * turn, 196, 11)]
+        s += [circle(x + 24 * turn, 196, 4)]
+        s += ['M%s %s L%s %s L%s %s Z' % (f(x + 34 * turn), f(193), f(x + 48 * turn), f(197),
+                                          f(x + 34 * turn), f(201))]
+        s += ['M%s %s L%s %s L%s %s Z' % (f(x - 26 * turn), f(228), f(x - 48 * turn), f(214),
+                                          f(x - 44 * turn), f(234))]
+        for leg in (-8, 6):
+            s += ['M%s %s L%s %s' % (f(x + leg * turn), f(232), f(x + leg * turn), f(248))]
+    s += scallops(26, 138, 6)
+    return s
+
+
+def sathiya():
+    """Gujarat: a sathiya at the doorstep at Diwali, lamps around a flower."""
+    s = [circle(CX, CY, 14)]
+    s += ring(8, 13, 46, 0, .9)
+    s += ring(8, 44, 70, math.pi / 8, .85)
+    for i in range(8):
+        a = i * math.pi / 4
+        x, y = pt(CX, CY, 98, a)
+        s.append('M%s %s Q%s %s %s %s Q%s %s %s %s Z' % (f(x - 15), f(y + 6), f(x), f(y + 18), f(x + 15), f(y + 6),
+                                                         f(x), f(y - 2), f(x - 15), f(y + 6)))
+        s.append(petal(x, y - 8, 0, 16, -math.pi / 2, .45))
+    s += leafring(24, 120, 7)
+    s += scallops(28, 134, 6)
+    return s
+
+
 # the colours each tradition really uses
 PALETTES = {
     'odisha-jhoti': [['#ffffff', 'Rice white'], ['#b5502a', 'Earth red'], ['#e5383b', 'Red'],
@@ -235,6 +350,17 @@ PALETTES = {
     'maharashtra-warli': [['#ffffff', 'Rice white'], ['#8d5a3b', 'Mud brown'], ['#b5502a', 'Earth red']],
     'bihar-madhubani': [['#e5383b', 'Red'], ['#fdd835', 'Yellow'], ['#1e88e5', 'Blue'],
                         ['#2e9e48', 'Green'], ['#3a2a20', 'Black']],
+    'kerala-pookalam': [['#fdd835', 'Marigold yellow'], ['#fb8c00', 'Marigold orange'],
+                        ['#e5383b', 'Red'], ['#8e24aa', 'Purple'], ['#2e9e48', 'Leaf green']],
+    'andhra-muggu': [['#ffffff', 'Rice white'], ['#e5383b', 'Kumkum red'], ['#fdd835', 'Yellow']],
+    'punjab-phulkari': [['#fb8c00', 'Orange'], ['#e5383b', 'Red'], ['#fdd835', 'Golden'],
+                        ['#f06292', 'Pink'], ['#8e24aa', 'Purple']],
+    'mp-gond': [['#1e88e5', 'Peacock blue'], ['#2e9e48', 'Green'], ['#fdd835', 'Yellow'],
+                ['#c62828', 'Deep red'], ['#3a2a20', 'Black']],
+    'jharkhand-sohrai': [['#ffffff', 'Clay white'], ['#b5502a', 'Earth red'], ['#3a2a20', 'Soot black'],
+                         ['#f9a825', 'Ochre']],
+    'gujarat-sathiya': [['#e5383b', 'Red'], ['#fdd835', 'Yellow'], ['#fb8c00', 'Lamp orange'],
+                        ['#2e9e48', 'Green'], ['#ffffff', 'White']],
 }
 
 DESIGNS = [
@@ -246,6 +372,12 @@ DESIGNS = [
     ('uttarakhand-aipan', 'Uttarakhand', 'Aipan', aipan),
     ('maharashtra-warli', 'Maharashtra', 'Warli', warli),
     ('bihar-madhubani', 'Bihar', 'Madhubani', madhubani),
+    ('kerala-pookalam', 'Kerala', 'Pookalam', pookalam),
+    ('andhra-muggu', 'Andhra Pradesh', 'Muggu', muggu),
+    ('punjab-phulkari', 'Punjab', 'Phulkari', phulkari),
+    ('mp-gond', 'Madhya Pradesh', 'Gond', gond),
+    ('jharkhand-sohrai', 'Jharkhand', 'Sohrai', sohrai),
+    ('gujarat-sathiya', 'Gujarat', 'Sathiya', sathiya),
 ]
 
 
