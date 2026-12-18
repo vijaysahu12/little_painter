@@ -45,7 +45,7 @@ button{font:inherit;border:0;padding:0;margin:0;background:none;color:inherit;cu
 .tool:active{transform:scale(.88)}
 .tool svg{width:60%;height:60%}
 #stage{flex:1;position:relative;min-width:0;min-height:0}
-#canvas{position:absolute;background:var(--rcCard);border-radius:var(--rcRadiusLg);overflow:hidden;border:1px solid var(--rcLine);box-shadow:0 2px 6px rgba(28,38,76,.08),0 18px 40px rgba(28,38,76,.16)}
+#canvas{position:absolute;background:var(--rcCard);border-radius:var(--rcRadiusLg);overflow:hidden;touch-action:none;border:1px solid var(--rcLine);box-shadow:0 2px 6px rgba(28,38,76,.08),0 18px 40px rgba(28,38,76,.16)}
 #canvas:after{content:'';display:none;position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:url(data:image/png;base64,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);mix-blend-mode:multiply;opacity:.22}
 #canvas svg{display:block;width:100%;height:100%}
 #palette{width:37vh;width:calc(37vh + env(safe-area-inset-right));min-width:156px;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;
@@ -577,6 +577,10 @@ button.ssPill:active{transform:scale(.94)}
   #rcDetClues{max-height:22vh}
 }
 /* RC-DETECTIVE-CSS-END */
+/* RC-FOLK-CSS-BEGIN */
+/* ---------- Indian folk art ---------- */
+.card small{display:block;font-size:2.4vh;font-weight:bold;color:var(--rcInkSoft);padding-bottom:.5vh;margin-top:-.4vh}
+/* RC-FOLK-CSS-END */
 </style>
 <script>
 /* Squarer screens (iPad, 4:3 tablets): the layout is sized for wide phones, so shrink it to fit the width. */
@@ -882,6 +886,9 @@ button.ssPill:active{transform:scale(.94)}
 </div>
 <script src="content/detective.js"></script>
 <!-- RC-DETECTIVE-HTML-END -->
+<!-- RC-FOLK-HTML-BEGIN -->
+<script src="content/folk.js"></script>
+<!-- RC-FOLK-HTML-END -->
 
 <script>
 /* =====================================================================
@@ -1307,6 +1314,7 @@ function showCat(id){
     var b=document.createElement('button');b.className='card';
     b.appendChild(svgFor(p,fills[p.id]));
     var s=document.createElement('span');s.textContent=p.name;b.appendChild(s);
+    if(p.state){var sm=document.createElement('small');sm.textContent=p.state;s.appendChild(sm)}
     b.onclick=function(){openPic(p)};
     g.appendChild(b);
   });
@@ -1356,23 +1364,52 @@ function sparkle(x,y,c){
     (function(n){setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},470)})(d);
   }
 }
-function tap(e){
-  var t=e.target;if(!t||!t.getAttribute)return;
-  var i=t.getAttribute('data-i');if(i===null||!cur)return;
-  e.preventDefault();
-  i=+i;var f=fills[cur.id]||(fills[cur.id]=[]);
+/* ---------- painting with a finger ---------- */
+/* A touch colours the shape under it. Keeping the finger down and sliding colours every
+   shape it crosses, so a child can sweep across a picture instead of tapping each part. */
+var stroke=null;
+function paintPart(el,x,y){
+  if(!el||!el.getAttribute||!cur)return;
+  var i=el.getAttribute('data-i');
+  if(i===null)return;
+  i=+i;
+  var f=fills[cur.id]||(fills[cur.id]=[]);
   if((f[i]||'#ffffff')===color)return;
-  hist.push([i,f[i]||'']);if(hist.length>200)hist.shift();
-  f[i]=color;setFill(t,color);save();
-  if(e.clientX!==undefined)sparkle(e.clientX,e.clientY,color);
+  if(stroke)stroke.push([i,f[i]||'']);
+  f[i]=color;setFill(el,color);save();
+  if(x!==undefined)sparkle(x,y,color);
   fillFeel();
   if(!cheered&&isDone(cur)){cheered=true;party()}
   if(color==='#ffffff')cheered=false;
 }
+function at(e){return e.touches&&e.touches[0]?e.touches[0]:e}
+function tap(e){
+  if(!cur)return;
+  e.preventDefault();
+  stroke=[];
+  var t=at(e);
+  paintPart(document.elementFromPoint(t.clientX,t.clientY)||e.target,t.clientX,t.clientY);
+}
+function drag(e){
+  if(!stroke||!cur)return;
+  e.preventDefault();
+  var t=at(e);
+  paintPart(document.elementFromPoint(t.clientX,t.clientY),t.clientX,t.clientY);
+}
+/* the whole sweep is one step, so Undo takes back the whole sweep */
+function lift(){
+  if(!stroke)return;
+  if(stroke.length===1)hist.push(stroke[0]);
+  else if(stroke.length)hist.push(['stroke',stroke]);
+  if(hist.length>200)hist.shift();
+  stroke=null;
+}
 function undo(){
   if(!hist.length||!cur)return;
   var h=hist.pop();
-  if(h[0]==='all'){fills[cur.id]=h[1]}else{fills[cur.id][h[0]]=h[1]}
+  if(h[0]==='all')fills[cur.id]=h[1];
+  else if(h[0]==='stroke'){for(var k=h[1].length-1;k>=0;k--)fills[cur.id][h[1][k][0]]=h[1][k][1]}
+  else fills[cur.id][h[0]]=h[1];
   paintAll(curSvg,fills[cur.id]);save();cheered=isDone(cur);tone(300,0,.12);
 }
 function clean(){
@@ -1467,7 +1504,11 @@ function partyNoise(){
   }catch(e){}
 }
 var fillCount=0;
+var lastFeel=0;
 function fillFeel(){
+  var now=Date.now();
+  if(now-lastFeel<90)return;          /* a sweep fills many shapes; do not machine-gun the sound */
+  lastFeel=now;
   bloop();vib('ok');fillCount++;
   if(fillCount%3===0)setTimeout(function(){kid(pick(PRAISE))},150);
 }
@@ -4832,6 +4873,16 @@ var RCDet=(function(){
   });
 })();
 /* RC-DETECTIVE-UI-END */
+/* RC-FOLK-UI-BEGIN */
+/* The folk art of India: one colouring page per tradition, named by its state.
+   The designs come from content_src/folk and are built by tools/make_folk.py. */
+(function(){
+  var list=window.RC_FOLK;
+  if(!list||!list.length)return;
+  CATS.push({id:'india',name:'India',em:'🪔',col:'#e5383b',say:'Indian art'});
+  list.forEach(function(d){PICS.push(d)});
+})();
+/* RC-FOLK-UI-END */
 /* Android back button: returns true when the page handled it */
 window.onBack=function(){
   if(scr.indexOf('ss')===0||(window.SS&&$('ssBreak').className.indexOf('hidden')<0))return SS.back();
@@ -4849,8 +4900,14 @@ $('lBack').onclick=function(){tone(440,0,.12);show('games')};
 $('sBack').onclick=function(){tone(440,0,.12);openLevels()};
 $('sUndo').onclick=sortUndo;$('sPlus').onclick=extraTube;
 $('sAgain').onclick=function(){startLevel(sLv)};
-$('canvas').addEventListener(window.PointerEvent?'pointerdown':'touchstart',tap,false);
-if(!window.PointerEvent)$('canvas').addEventListener('mousedown',tap,false);
+(function(){
+  var c=$('canvas'),PE=window.PointerEvent;
+  c.addEventListener(PE?'pointerdown':'touchstart',tap,{passive:false});
+  c.addEventListener(PE?'pointermove':'touchmove',drag,{passive:false});
+  window.addEventListener(PE?'pointerup':'touchend',lift,false);
+  window.addEventListener(PE?'pointercancel':'touchcancel',lift,false);
+  if(!PE)c.addEventListener('mousedown',tap,false);
+})();
 $('bHome').onclick=goHome;$('bUndo').onclick=undo;$('bClean').onclick=clean;
 $('bPrev').onclick=function(){step(-1)};$('bNext').onclick=function(){step(1)};
 function sndIcon(){$('snd').textContent=soundOn?'🔊':'🔇'}

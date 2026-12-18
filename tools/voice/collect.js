@@ -68,6 +68,9 @@ module.exports=function collect(){
     (t.stories||[]).forEach(function(s){s.panels.forEach(function(p){add(p.caption.en)})});
   });
 
+  /* the folk art of India */
+  (sandbox.window.RC_FOLK||[]).forEach(function(d){add(d.say||d.name);add(d.name);add('Indian art')});
+
   /* crossword: each clue, and each word said as a word rather than as letters */
   (sandbox.window.RC_CROSSWORD||[]).forEach(function(p){p.words.forEach(function(w){
     add(w.clue);add(w.w.charAt(0)+w.w.slice(1).toLowerCase());

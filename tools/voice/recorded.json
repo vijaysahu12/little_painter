@@ -9476,5 +9476,124 @@
 "score": 1.0,
 "heard": "Detective VJ",
 "take": 0
+},
+"jhoti chita from odisha": {
+"file": "0b516e4d9768.m4a",
+"text": "Jhoti Chita from Odisha",
+"score": 0.7,
+"heard": "Jody Cheta from Addissa",
+"take": 0
+},
+"jhoti chita": {
+"file": "e09b6565b759.m4a",
+"text": "Jhoti Chita",
+"score": 0.84,
+"heard": "Jodichita",
+"take": 0
+},
+"indian art": {
+"file": "5498a9f9fc8a.m4a",
+"text": "Indian art",
+"score": 1.0,
+"heard": "Indian art",
+"take": 0
+},
+"alpana from west bengal": {
+"file": "d7eb6b2e64eb.m4a",
+"text": "Alpana from West Bengal",
+"score": 0.98,
+"heard": "Aalpana from West Bengal.",
+"take": 0
+},
+"alpana": {
+"file": "1d8681f7ea4f.m4a",
+"text": "Alpana",
+"score": 0.83,
+"heard": "Alpane.",
+"take": 0
+},
+"kolam from tamil nadu": {
+"file": "326cd37bb69d.m4a",
+"text": "Kolam from Tamil Nadu",
+"score": 0.92,
+"heard": "Ikalam from Tamil Nadu",
+"take": 1
+},
+"kolam": {
+"file": "50b7ceb017b0.m4a",
+"text": "Kolam",
+"score": 0.73,
+"heard": "A.K.L.A.M.E.",
+"take": 0
+},
+"rangoli from maharashtra": {
+"file": "a35ea7e46f08.m4a",
+"text": "Rangoli from Maharashtra",
+"score": 0.95,
+"heard": "Rangali from Maharashtra",
+"take": 0
+},
+"rangoli": {
+"file": "8ba3bee04302.m4a",
+"text": "Rangoli",
+"score": 0.35,
+"heard": "Varane calorie egg.",
+"take": 0
+},
+"mandana from rajasthan": {
+"file": "ff6017fb7d41.m4a",
+"text": "Mandana from Rajasthan",
+"score": 0.95,
+"heard": "Mendana from Rajasthan.",
+"take": 0
+},
+"mandana": {
+"file": "11b174bf2855.m4a",
+"text": "Mandana",
+"score": 0.67,
+"heard": "You man Donna",
+"take": 2
+},
+"aipan from uttarakhand": {
+"file": "157518e0ba60.m4a",
+"text": "Aipan from Uttarakhand",
+"score": 0.93,
+"heard": "A-e-e Pan from Uttarakhand",
+"take": 0
+},
+"aipan": {
+"file": "35033c49ba2c.m4a",
+"text": "Aipan",
+"score": 0.8,
+"heard": "A-A-Pan",
+"take": 1
+},
+"warli from maharashtra": {
+"file": "f0d52d0f1927.m4a",
+"text": "Warli from Maharashtra",
+"score": 0.95,
+"heard": "Wurli from Maharashtra",
+"take": 0
+},
+"warli": {
+"file": "bc99feb53b17.m4a",
+"text": "Warli",
+"score": 0.44,
+"heard": "When worldly is",
+"take": 0
+},
+"madhubani from bihar": {
+"file": "4e50323c93d0.m4a",
+"text": "Madhubani from Bihar",
+"score": 0.84,
+"heard": "Matthew Bani from Bihar",
+"take": 0
+},
+"madhubani": {
+"file": "ca081dd3c555.m4a",
+"text": "Madhubani",
+"score": 0.55,
+"heard": "Matthew Bonnie",
+"take": 0
 }
 }
