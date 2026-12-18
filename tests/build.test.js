@@ -32,6 +32,19 @@ test('the checked-in page matches the module sources',function(){
   assert.strictEqual(fs.readFileSync(h.buildCopy(),'utf8'),fs.readFileSync(h.INDEX,'utf8'));
 });
 
+test('the version the page compares against is the version that ships',function(){
+  /* the update prompt asks the store for its version and compares it with
+     RC.config.version. If that drifts from the version actually shipped, the
+     prompt either never comes or never stops coming. */
+  var read=function(p){return fs.readFileSync(path.join(h.ROOT,p),'utf8')};
+  var shipped=(read('android/app/build.gradle').match(/versionName '([\d.]+)'/)||[])[1];
+  var ios=(read('ios/LittlePainter.xcodeproj/project.pbxproj').match(/MARKETING_VERSION = ([\d.]+);/)||[])[1];
+  var page=(read('modules/shell/ui.js').match(/RC\.config=\{[^}]*version:'([\d.]+)'/)||[])[1];
+  assert.ok(shipped&&ios&&page,'a version is missing: '+[shipped,ios,page].join(' / '));
+  assert.strictEqual(page,shipped,'the page says '+page+' but Android ships '+shipped);
+  assert.strictEqual(ios,shipped,'iOS ships '+ios+' but Android ships '+shipped);
+});
+
 test('release 3.0: both stores and the pages say the same',function(){
   var read=function(p){return fs.readFileSync(path.join(h.ROOT,p),'utf8')};
   var gradle=read('android/app/build.gradle'),ios=read('ios/LittlePainter.xcodeproj/project.pbxproj');
