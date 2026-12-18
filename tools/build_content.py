@@ -112,7 +112,7 @@ def check_topic(t):
 
 # games keep their own content beside the lessons: <src>/<game>/<file>.json -> <out>/<game>.js
 GAMES = {'crossword': ('puzzles.json', 'RC_CROSSWORD'), 'detective': ('cases.json', 'RC_DETECTIVE'),
-         'folk': ('designs.json', 'RC_FOLK')}
+         'folk': ('designs.json', 'RC_FOLK'), 'art': ('pictures.json', 'RC_ART')}
 
 
 def read_games(src):

@@ -10,7 +10,7 @@ import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, 'android/app/src/main/assets/index.html')
-MODULES = ['voice', 'folk', 'shell', 'quiz', 'story', 'learn', 'crossword', 'detective']          # load order
+MODULES = ['voice', 'folk', 'art', 'shell', 'quiz', 'story', 'learn', 'crossword', 'detective']          # load order
 
 CSS_ANCHOR = '</style>'
 HTML_ANCHOR = '\n<script>\n/* ==========='
