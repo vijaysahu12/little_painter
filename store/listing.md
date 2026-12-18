@@ -34,11 +34,15 @@ For parents
 • Rating and feedback sit behind a question for grown-ups
 
 **What's new in 3.0:**
-• A real child's voice reads everything aloud
+• A warm child's voice now reads everything aloud
 • Learn: ten class 3 topics in Maths and General Knowledge, told as picture stories
 • Two new games: Crossword and Detective VJ
+• Colouring pages redrawn with far more to fill, and a colour guide that names the colours each picture really has
+• India: fourteen traditional floor and wall designs from thirteen states, from Odia jhoti to Kerala pookalam
+• Colour by sweeping a finger across the picture, not tap by tap
+• A calmer, more uniform look all through the app
 • Parents can rate the app from the Parents' area
-• The app now tells you when a newer version is in the store
+• The app tells you when a newer version is in the store
 
 **Category:** Education
 **Tags:** colouring, kids, tracing, learning
@@ -47,5 +51,5 @@ For parents
 **In-app purchases:** No
 **Data safety:** No data collected, no data shared
 **Permissions:** Vibration only
-**Contact email:** (to be filled)
+**Contact email:** (left empty on purpose: feedback is saved on the phone and never emailed)
 **Privacy policy URL:** https://vijaysahu12.github.io/little_painter/
