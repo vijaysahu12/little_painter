@@ -1,8 +1,8 @@
 #!/bin/bash
 # Archive the iOS app and (with "upload" as $1 or when .appstore/UPLOAD exists) send it to App Store Connect.
 cd "$(dirname "$0")"
-K=.appstore/AuthKey_G5UJDCJDY9.p8
-AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$PWD/$K" -authenticationKeyID G5UJDCJDY9 -authenticationKeyIssuerID 6b349ab1-c0cc-4c9e-ae9a-cefbee87bc98)
+K=.appstore/AuthKey_8FPGJJV99S.p8
+AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$PWD/$K" -authenticationKeyID 8FPGJJV99S -authenticationKeyIssuerID 6b349ab1-c0cc-4c9e-ae9a-cefbee87bc98)
 A="$PWD/ios/build/RainbowChamps.xcarchive"
 {
 echo "== archive $(date)"
