@@ -789,7 +789,7 @@ i[data-ic]{display:inline-flex;line-height:0}
 
 <div id="rcUpdate" class="rcOver hidden" role="dialog" aria-modal="true" aria-labelledby="rcUpT">
   <div class="rcBox"><h2 id="rcUpT">A new version is ready! 🎉</h2>
-    <p>Ask a grown-up to update Rainbow Champs.</p>
+    <p id="rcUpNote">Ask a grown-up to update Rainbow Champs.</p>
     <div class="rcBtns"><button class="rcBtn go" id="rcUpGo"><i data-ic="down"></i> Update</button><button class="rcBtn plain" id="rcUpLater">Later</button></div>
   </div>
 </div>
@@ -3543,25 +3543,42 @@ RC.parentLeft=function(){
 };
 
 /* ---------- a newer version in the store (iPhone and iPad; on Android Google Play shows its own page) ---------- */
-var here='start',newVersion=null,updateTold=false;
-function closeUpdate(){visible('rcUpdate',false);RC.nav.removeOverlay(closeUpdate)}
-function openUpdate(){RC.nav.pushOverlay(closeUpdate);visible('rcUpdate',true)}
-/* never over a game: it waits for a menu */
+var here='start',newVersion=null,updateTold=false,updateForced=false;
+function closeUpdate(){
+  if(updateForced)return;                 /* the old version is not allowed to carry on */
+  visible('rcUpdate',false);RC.nav.removeOverlay(closeUpdate);
+}
+function openUpdate(){
+  if(!updateForced)RC.nav.pushOverlay(closeUpdate);   /* forced: the back button must not dismiss it */
+  visible('rcUpdate',true);
+}
+/* never over a game, unless the update has to happen before anything else */
 function offerUpdate(){
-  if(!newVersion||!MENUS[here])return;
+  if(!newVersion||(!updateForced&&!MENUS[here]))return;
   newVersion=null;openUpdate();
 }
 RC.updateAvailable=function(version){
   if(updateTold||!RCUpdate.newer(version,RC.config.version))return;
-  updateTold=true;newVersion=version;offerUpdate();
+  updateTold=true;newVersion=version;
+  /* On Android, Google Play shows its own full-screen update and the app cannot
+     be used until it is done. iPhones have nothing like that, so the app does the
+     same thing itself: the window stays until the new version is installed. */
+  updateForced=RC.platform()==='ios';
+  if(updateForced){
+    visible('rcUpLater',false);
+    $('rcUpNote').textContent='Ask a grown-up to update Rainbow Champs before playing.';
+    RC.hush();
+  }
+  offerUpdate();
 };
 function wireUpdate(){
   $('rcUpLater').onclick=closeUpdate;
   $('rcUpGo').onclick=function(){
-    closeUpdate();
+    var forced=updateForced;
+    updateForced=false;closeUpdate();updateForced=forced;  /* let the grown-up's PIN pad have the screen */
     RC.ui.parentGate().then(function(passed){
-      if(!passed){openUpdate();return}
-      try{Android.openUpdatePage()}catch(e){}
+      if(passed)try{Android.openUpdatePage()}catch(e){}
+      if(!passed||forced)openUpdate();   /* forced: it comes back until the new version is in */
     });
   };
   if(bridge('checkForUpdate'))try{Android.checkForUpdate()}catch(e){}
